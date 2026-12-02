@@ -1,0 +1,251 @@
+{
+  "normalization": "Oxygen flux into the liquid divided by interfacial saturation minus the initially stripped liquid concentration.",
+  "species_spacing_um": 0.1,
+  "averaging_oxygen_age_ms": [
+    0.1,
+    0.2
+  ],
+  "native_window_t_star": [
+    1.875,
+    2.125
+  ],
+  "comparisons": [
+    {
+      "n": 40,
+      "moving": {
+        "continuity": {
+          "nose_mm_s": 1.8820578407810027,
+          "film_mm_s": 2.3220013965512956,
+          "film_excess_percent": 23.375666052204224
+        },
+        "normal": {
+          "nose_mm_s": 2.1552405558626906,
+          "film_mm_s": 2.284842949365854,
+          "film_excess_percent": 6.013360928580291
+        },
+        "spread_percentage_points": 17.362305123623933
+      },
+      "frozen": {
+        "continuity": {
+          "nose_mm_s": 1.8883859716290616,
+          "film_mm_s": 2.3230496232318063,
+          "film_excess_percent": 23.017733563640675
+        },
+        "normal": {
+          "nose_mm_s": 2.2594900447706467,
+          "film_mm_s": 2.2734485966823414,
+          "film_excess_percent": 0.6177744373780492
+        },
+        "spread_percentage_points": 22.399959126262626
+      },
+      "motion_flux_change_percent": {
+        "continuity": {
+          "nose": -0.33510791454354205,
+          "wall_film": -0.04512287081721578
+        },
+        "normal": {
+          "nose": -4.613850330928903,
+          "wall_film": 0.5011924483421692
+        }
+      },
+      "alternative_taper_film_excess_percent": {
+        "0.5": 8.173379088328293,
+        "2.0": 4.8941485095227
+      },
+      "phase_level_film_excess_percent": {
+        "0.45": {
+          "continuity": 23.127952226918413,
+          "normal": 0.6309698762995142
+        },
+        "0.55": {
+          "continuity": 23.10295152006876,
+          "normal": 10.812582350337575
+        }
+      },
+      "moving_at_005_um": {
+        "continuity": {
+          "nose_mm_s": 1.8775096870396035,
+          "film_mm_s": 2.3181270166747163,
+          "film_excess_percent": 23.46817876236176
+        },
+        "normal": {
+          "nose_mm_s": 2.151510104743978,
+          "film_mm_s": 2.28095114547026,
+          "film_excess_percent": 6.016287836197964
+        }
+      },
+      "finer_oxygen_mesh_change_percentage_points": {
+        "continuity": 0.0925127101575356,
+        "normal": 0.0029269076176730024
+      },
+      "near_surface_compressive_strain_s_inverse": {
+        "continuity": {
+          "nose": -1564.001528215403,
+          "wall_film": 1319.0448072222118
+        },
+        "normal": {
+          "nose": 256.62588262196476,
+          "wall_film": 1198.9888126400126
+        }
+      }
+    },
+    {
+      "n": 64,
+      "moving": {
+        "continuity": {
+          "nose_mm_s": 1.882719483653779,
+          "film_mm_s": 2.3102618508224313,
+          "film_excess_percent": 22.708766275628278
+        },
+        "normal": {
+          "nose_mm_s": 2.141139622777157,
+          "film_mm_s": 2.2943398949615244,
+          "film_excess_percent": 7.155080899659394
+        },
+        "spread_percentage_points": 15.553685375968884
+      },
+      "frozen": {
+        "continuity": {
+          "nose_mm_s": 1.8893280251707076,
+          "film_mm_s": 2.309527985305686,
+          "film_excess_percent": 22.240709635216028
+        },
+        "normal": {
+          "nose_mm_s": 2.291928402173063,
+          "film_mm_s": 2.2894794771771703,
+          "film_excess_percent": -0.10684997810449515
+        },
+        "spread_percentage_points": 22.347559613320524
+      },
+      "motion_flux_change_percent": {
+        "continuity": {
+          "nose": -0.3497826438228713,
+          "wall_film": 0.03177556286022565
+        },
+        "normal": {
+          "nose": -6.5791225961918105,
+          "wall_film": 0.212293572962996
+        }
+      },
+      "alternative_taper_film_excess_percent": {
+        "0.5": 11.448266258674789,
+        "2.0": 4.96463469849453
+      },
+      "phase_level_film_excess_percent": {
+        "0.45": {
+          "continuity": 22.32936233094516,
+          "normal": 2.8200072341420857
+        },
+        "0.55": {
+          "continuity": 22.30170367627926,
+          "normal": 10.645312679308683
+        }
+      },
+      "moving_at_005_um": {
+        "continuity": {
+          "nose_mm_s": 1.8781759851267383,
+          "film_mm_s": 2.306444835860315,
+          "film_excess_percent": 22.802381359629486
+        },
+        "normal": {
+          "nose_mm_s": 2.1375747794796993,
+          "film_mm_s": 2.290487460059694,
+          "film_excess_percent": 7.153559353709005
+        }
+      },
+      "finer_oxygen_mesh_change_percentage_points": {
+        "continuity": 0.09361508400120755,
+        "normal": -0.0015215459503892248
+      },
+      "near_surface_compressive_strain_s_inverse": {
+        "continuity": {
+          "nose": -1559.3124453990017,
+          "wall_film": 1213.8082160112322
+        },
+        "normal": {
+          "nose": 199.07620141947487,
+          "wall_film": 1179.2920929112488
+        }
+      }
+    },
+    {
+      "n": 88,
+      "moving": {
+        "continuity": {
+          "nose_mm_s": 1.8841695026867833,
+          "film_mm_s": 2.295703841789209,
+          "film_excess_percent": 21.841683485248375
+        },
+        "normal": {
+          "nose_mm_s": 2.1687246925436603,
+          "film_mm_s": 2.2899972301375118,
+          "film_excess_percent": 5.591882547877147
+        },
+        "spread_percentage_points": 16.249800937371226
+      },
+      "frozen": {
+        "continuity": {
+          "nose_mm_s": 1.889625741504551,
+          "film_mm_s": 2.295156020288807,
+          "film_excess_percent": 21.460878198101074
+        },
+        "normal": {
+          "nose_mm_s": 2.3425961747622255,
+          "film_mm_s": 2.291219121095122,
+          "film_excess_percent": -2.1931673166980414
+        },
+        "spread_percentage_points": 23.654045514799115
+      },
+      "motion_flux_change_percent": {
+        "continuity": {
+          "nose": -0.28874706233750214,
+          "wall_film": 0.023868595230980283
+        },
+        "normal": {
+          "nose": -7.422170500052716,
+          "wall_film": -0.05332929296723021
+        }
+      },
+      "alternative_taper_film_excess_percent": {
+        "0.5": 9.689327177501372,
+        "2.0": 3.4813738228650637
+      },
+      "phase_level_film_excess_percent": {
+        "0.45": {
+          "continuity": 21.981151873730575,
+          "normal": 3.1406352504227852
+        },
+        "0.55": {
+          "continuity": 22.623367515747937,
+          "normal": 9.702778012122426
+        }
+      },
+      "moving_at_005_um": {
+        "continuity": {
+          "nose_mm_s": 1.8796317818030845,
+          "film_mm_s": 2.2918916233149083,
+          "film_excess_percent": 21.93301078982357
+        },
+        "normal": {
+          "nose_mm_s": 2.1650846636260126,
+          "film_mm_s": 2.28619847681645,
+          "film_excess_percent": 5.593952755066867
+        }
+      },
+      "finer_oxygen_mesh_change_percentage_points": {
+        "continuity": 0.091327304575195,
+        "normal": 0.0020702071897193974
+      },
+      "near_surface_compressive_strain_s_inverse": {
+        "continuity": {
+          "nose": -1547.376350705299,
+          "wall_film": 1231.1252314691055
+        },
+        "normal": {
+          "nose": 372.17648090663846,
+          "wall_film": 1225.9627301142916
+        }
+      }
+    }
+  ]
+}

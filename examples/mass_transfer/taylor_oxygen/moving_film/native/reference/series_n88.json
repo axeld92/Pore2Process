@@ -1,0 +1,133 @@
+{
+  "n": 88,
+  "source_run": "20261202T153410Z-n88-7acb44eb",
+  "binary_sha256": "80273c8cdc1478760e5f929356e2537cccdf3b88cb5fddca17b55ede091ac0e7",
+  "observed_header_sha256": "730d635e4a316a3ac15ea8eeae0aedb6947c7cc53f0fe8f6a84141740b5a12ab",
+  "manifest_sha256": "6dcfa4022f5ceeca1c1cf5c24946ee0525046b24980781b71e93c41209ef7425",
+  "history_sha256": "d0f83ce942979dfea799d8d598f373176b6d8614c104e59670a4b55beb95bad4",
+  "thread_count": 8,
+  "final_step": 46383,
+  "wall_seconds": 7008.42951258301,
+  "n_frames": 11,
+  "frames": [
+    {
+      "step": 39661,
+      "t_star": 1.8437448347107435,
+      "t_s": 0.0014749958677685948,
+      "centre_x_lattice": -93.24741064666141,
+      "gas_volume": 576541.8903590238,
+      "filename": "slice_39661.bin",
+      "sha256": "fd0855bb847ff9989f1a8a6b8964ccaf7eb90bc600b2e48d6bc37801908dd22f"
+    },
+    {
+      "step": 40333,
+      "t_star": 1.874984504132231,
+      "t_s": 0.001499987603305785,
+      "centre_x_lattice": -91.64151889013802,
+      "gas_volume": 576546.6323582443,
+      "filename": "slice_40333.bin",
+      "sha256": "362a7cf7c194147f49209afff090e09e32d92c47559a27f698a2994fdecda173"
+    },
+    {
+      "step": 41006,
+      "t_star": 1.9062706611570244,
+      "t_s": 0.0015250165289256196,
+      "centre_x_lattice": -90.03545082867947,
+      "gas_volume": 576551.4806674044,
+      "filename": "slice_41006.bin",
+      "sha256": "d790b6dc6e71d4caaf15c4205075dae46761e89e715c58d7ff84a80c655a12f4"
+    },
+    {
+      "step": 41678,
+      "t_star": 1.937510330578512,
+      "t_s": 0.0015500082644628098,
+      "centre_x_lattice": -88.4339736634228,
+      "gas_volume": 576556.4181220011,
+      "filename": "slice_41678.bin",
+      "sha256": "ef43513338fc412fba9c16e0e03c0cb6e2f74f0e921d71c9e31b4ea90c3d3512"
+    },
+    {
+      "step": 42350,
+      "t_star": 1.9687499999999996,
+      "t_s": 0.0015749999999999998,
+      "centre_x_lattice": -86.83464016198475,
+      "gas_volume": 576561.447155598,
+      "filename": "slice_42350.bin",
+      "sha256": "1cb64e0dd3d18a6af4b853cbf34edc621d21f78f6602357a3ab7b1b94de40546"
+    },
+    {
+      "step": 43022,
+      "t_star": 1.9999896694214871,
+      "t_s": 0.00159999173553719,
+      "centre_x_lattice": -85.23741655833939,
+      "gas_volume": 576566.5652432306,
+      "filename": "slice_43022.bin",
+      "sha256": "acfca284bf29ae333d8562ac46aca32915ec44a7f257603ff53a4dd44499db68"
+    },
+    {
+      "step": 43694,
+      "t_star": 2.0312293388429747,
+      "t_s": 0.00162498347107438,
+      "centre_x_lattice": -83.64223063633655,
+      "gas_volume": 576571.7701245168,
+      "filename": "slice_43694.bin",
+      "sha256": "aecd415a2cdcd5b924cafa05bd6190fa18f44416eb2316b52b4904e6403e2998"
+    },
+    {
+      "step": 44367,
+      "t_star": 2.062515495867768,
+      "t_s": 0.0016500123966942148,
+      "centre_x_lattice": -82.04666558285322,
+      "gas_volume": 576577.067924775,
+      "filename": "slice_44367.bin",
+      "sha256": "f2ecd8863d19bd56adadf89291a0133fde1a207d319264435791a342c3186245"
+    },
+    {
+      "step": 45039,
+      "t_star": 2.093755165289256,
+      "t_s": 0.0016750041322314048,
+      "centre_x_lattice": -80.45543193207375,
+      "gas_volume": 576582.440398519,
+      "filename": "slice_45039.bin",
+      "sha256": "45bc69366d6ed6a341ac874ffd2e61182d3b7696f8a495aa4a6af7f470d5371b"
+    },
+    {
+      "step": 45711,
+      "t_star": 2.1249948347107432,
+      "t_s": 0.0016999958677685948,
+      "centre_x_lattice": -78.86611371626466,
+      "gas_volume": 576587.8920330836,
+      "filename": "slice_45711.bin",
+      "sha256": "c3e3f08097df050fb95af2d77978a20f6f471b65b7229f71f020382c2903efb6"
+    },
+    {
+      "step": 46383,
+      "t_star": 2.156234504132231,
+      "t_s": 0.001724987603305785,
+      "centre_x_lattice": -77.27863986913445,
+      "gas_volume": 576593.4197629627,
+      "filename": "slice_46383.bin",
+      "sha256": "ae29dd07c7063b79216e60b41a667bbc9610b176954727276336a146a9595127"
+    }
+  ],
+  "late_ub_U0": 0.5819321875230098,
+  "late_fit_intervals_t_star": [
+    [
+      1.75,
+      1.95
+    ],
+    [
+      1.95,
+      2.15
+    ]
+  ],
+  "late_interval_ub_U0": [
+    0.5845112690688257,
+    0.5796695796253608
+  ],
+  "late_speed_relative_change": -0.008283312400765297,
+  "max_gas_volume_relative_drift": 0.0002788917290177384,
+  "peak_lattice_speed": 0.004569736044741287,
+  "max_reflection_asymmetry_phi": 0.10633195366797799,
+  "max_reflection_asymmetry_velocity_U0": 0.023575152751265593
+}

@@ -1,0 +1,115 @@
+{
+  "time_star": [
+    1.875,
+    2.125
+  ],
+  "number_of_times": 9,
+  "number_of_positions": 101,
+  "comparison_sha256": "4a3a6b5659f3c527ef022031d68c98d8f1fbe434eb2e72d4191497195ac3c344",
+  "pairs": [
+    {
+      "first_profile": "kinematics_n40.npz",
+      "second_profile": "kinematics_n64.npz",
+      "first_sha256": "5fecbb2e4deaa3a9da4e4f461adeb2ef671d24cdeef358ac8236305f3a21fd20",
+      "second_sha256": "6b6d9ac5829f392aa2e4ad4547602a0e3780bc44d9e15701a59956370ec7a5aa",
+      "cells_across_width": [
+        40,
+        64
+      ],
+      "phase_levels": [
+        0.5,
+        0.5
+      ],
+      "regions": {
+        "nose": {
+          "interface_lab": {
+            "mean_change_m_s": 0.003115360316827666,
+            "rms_change_m_s": 0.003520211634701474
+          },
+          "interface_frame": {
+            "mean_change_m_s": 0.0007063372302531529,
+            "rms_change_m_s": 0.0017266868512231693
+          },
+          "liquid_minus_interface": {
+            "mean_change_m_s": 0.002526596708983781,
+            "rms_change_m_s": 0.0047006133965446974
+          },
+          "diffuse_minus_interface": {
+            "mean_change_m_s": 0.005340294028109276,
+            "rms_change_m_s": 0.005818039199752586
+          }
+        },
+        "wall_film": {
+          "interface_lab": {
+            "mean_change_m_s": 0.0006962151343687523,
+            "rms_change_m_s": 0.0014028035660966136
+          },
+          "interface_frame": {
+            "mean_change_m_s": -0.0005107705591300174,
+            "rms_change_m_s": 0.001051329879196093
+          },
+          "liquid_minus_interface": {
+            "mean_change_m_s": 0.0027384988668764736,
+            "rms_change_m_s": 0.00645104807736781
+          },
+          "diffuse_minus_interface": {
+            "mean_change_m_s": 0.00032148584456034786,
+            "rms_change_m_s": 0.0014995103532461573
+          }
+        }
+      }
+    },
+    {
+      "first_profile": "kinematics_n64.npz",
+      "second_profile": "kinematics_n88.npz",
+      "first_sha256": "6b6d9ac5829f392aa2e4ad4547602a0e3780bc44d9e15701a59956370ec7a5aa",
+      "second_sha256": "2422d18836d727fe2321f31de9f89f1d4f47a458ddb7eda05e1e9b44dbeb1793",
+      "cells_across_width": [
+        64,
+        88
+      ],
+      "phase_levels": [
+        0.5,
+        0.5
+      ],
+      "regions": {
+        "nose": {
+          "interface_lab": {
+            "mean_change_m_s": 0.0028649938567624697,
+            "rms_change_m_s": 0.0029457536198767417
+          },
+          "interface_frame": {
+            "mean_change_m_s": 0.0010030275261826065,
+            "rms_change_m_s": 0.0012239805432306503
+          },
+          "liquid_minus_interface": {
+            "mean_change_m_s": 0.00023304684644904323,
+            "rms_change_m_s": 0.0012925394398328961
+          },
+          "diffuse_minus_interface": {
+            "mean_change_m_s": 0.0013745635602812095,
+            "rms_change_m_s": 0.0017060568998216838
+          }
+        },
+        "wall_film": {
+          "interface_lab": {
+            "mean_change_m_s": -0.00011144810893022166,
+            "rms_change_m_s": 0.0009963997703219694
+          },
+          "interface_frame": {
+            "mean_change_m_s": 2.8430569287996386e-05,
+            "rms_change_m_s": 0.0009686794243856777
+          },
+          "liquid_minus_interface": {
+            "mean_change_m_s": 0.001869319406647104,
+            "rms_change_m_s": 0.004518382559766312
+          },
+          "diffuse_minus_interface": {
+            "mean_change_m_s": 0.00010072130988858345,
+            "rms_change_m_s": 0.0012154544440829672
+          }
+        }
+      }
+    }
+  ]
+}

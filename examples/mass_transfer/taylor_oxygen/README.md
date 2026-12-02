@@ -2,6 +2,8 @@
 
 This standalone example starts with a liquid film with a known analytical solution and a three-dimensional bubble in a periodic square channel. A follow-on study resolves the oxygen layer at physical diffusivity in a flowing film and along the nose and wall-film side of the frozen bubble. [Original unit-cell results](REPORT.md) · [Resolved-layer results and figure](LAYERS.md)
 
+The moving-interface study follows the bubble through a 0.20 ms absorption interval. It compares the original flow grid with two finer grids and measures liquid velocity relative to the moving gas surface. [Moving-interface results and reproduction](moving_film/README.md)
+
 ## Reproduce the flowing film and local bubble transfer
 
 Use the native toolchain described below for the new OpenLB film. The local bubble transport runs directly from compact, tracked OpenLB velocity and geometry profiles. From the repository root, run

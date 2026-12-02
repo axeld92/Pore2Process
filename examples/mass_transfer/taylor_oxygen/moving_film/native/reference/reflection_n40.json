@@ -1,0 +1,224 @@
+{
+  "n": 40,
+  "source_run": "20261202T152929Z-n40-bfe485a6",
+  "native_series_sha256": "317e74d3c373e6887f54de41a8cefe6fb20c62b6cc9a749383168fff187dff4c",
+  "dose_window_t_star": [
+    1.875,
+    2.125
+  ],
+  "level": 0.5,
+  "grid_centres_to_symmetry_plane": [
+    0.5,
+    1.5
+  ],
+  "all_frame_global_maxima": {
+    "absolute_phase_difference": {
+      "value": 0.0008333130926164722,
+      "step": 9583,
+      "t_star": 2.1561749999999997,
+      "centroid_relative_x_H": -1.1673530579812006,
+      "y_H": 0.38749999999999996,
+      "abs_z_H": 0.0375,
+      "phase_minus": 0.9987427493769676,
+      "phase_plus": 0.9979094362843511
+    },
+    "velocity_difference_m_s": {
+      "value": 0.0001436062621951668,
+      "step": 9583,
+      "t_star": 2.1561749999999997,
+      "centroid_relative_x_H": -1.5173530579812011,
+      "y_H": 0.36250000000000004,
+      "abs_z_H": 0.0375,
+      "phase_minus": 0.902968090503694,
+      "phase_plus": 0.9022918999454198
+    }
+  },
+  "global_maxima_on_frames_inside_exposure": {
+    "absolute_phase_difference": {
+      "value": 0.0007884968440696749,
+      "step": 9444,
+      "t_star": 2.1249,
+      "centroid_relative_x_H": -1.1495207702848314,
+      "y_H": 0.38749999999999996,
+      "abs_z_H": 0.0375,
+      "phase_minus": 0.998784270171602,
+      "phase_plus": 0.9979957733275323
+    },
+    "velocity_difference_m_s": {
+      "value": 9.474279712900154e-05,
+      "step": 9444,
+      "t_star": 2.1249,
+      "centroid_relative_x_H": -1.0245207702848314,
+      "y_H": 0.012499999999999956,
+      "abs_z_H": 0.0125,
+      "phase_minus": 0.8316187661096089,
+      "phase_plus": 0.8318908171568677
+    }
+  },
+  "surface_dose_regions": {
+    "nose": {
+      "beta": {
+        "mean": 1.8760402470660233e-08,
+        "rms": 2.428619446786083e-08,
+        "max_abs": 6.619512702983745e-08
+      },
+      "normal_z": {
+        "mean": 1.8760402470660223e-08,
+        "rms": 2.428619446786081e-08,
+        "max_abs": 6.619512702983731e-08
+      },
+      "normal_z_four_planes": {
+        "mean": 1.880967149445163e-08,
+        "rms": 2.4433481364204565e-08,
+        "max_abs": 6.645435925575593e-08
+      },
+      "angle_degrees": {
+        "mean": 1.0748918835356333e-06,
+        "rms": 1.391496443442393e-06,
+        "max_abs": 3.7927014031420375e-06
+      },
+      "four_plane_minus_two_plane_beta": {
+        "mean": 4.926902379140541e-11,
+        "rms": 3.251879818767938e-10,
+        "max_abs": 9.364179213765417e-10
+      },
+      "three_dimensional_to_planar_area_ratio_minus_one": {
+        "mean": 2.9496468814634407e-16,
+        "rms": 5.103724105399005e-16,
+        "max_abs": 2.190897421248156e-15
+      },
+      "phase_difference_inner": {
+        "mean": 4.091090311653391e-09,
+        "rms": 5.2696118041236e-09,
+        "max_abs": 1.4098022042505435e-08
+      },
+      "phase_difference_outer": {
+        "mean": 1.2022480476202041e-08,
+        "rms": 1.5135628846499864e-08,
+        "max_abs": 4.096901573213675e-08
+      },
+      "velocity_reflection_inner_m_s": {
+        "mean": 2.6215509223506538e-08,
+        "rms": 2.8447285709934932e-08,
+        "max_abs": 4.885085231890063e-08
+      },
+      "uz_surface_liquid_m_s": {
+        "mean": 1.1441011781920777e-08,
+        "rms": 1.3039267551112826e-08,
+        "max_abs": 2.3112992847893957e-08
+      },
+      "uz_surface_all_donors_m_s": {
+        "mean": 1.0728284043283871e-08,
+        "rms": 1.2446678840890776e-08,
+        "max_abs": 2.4389698739839034e-08
+      },
+      "uz_nz_surface_liquid_m_s": {
+        "mean": 2.1358290142428024e-16,
+        "rms": 3.099071559952674e-16,
+        "max_abs": 7.951057934389481e-16
+      },
+      "uz_nz_surface_all_donors_m_s": {
+        "mean": 2.1787099229725833e-16,
+        "rms": 3.2518080203423847e-16,
+        "max_abs": 9.143256782059534e-16
+      },
+      "beta_uz_surface_liquid_m_s": {
+        "mean": 2.1358290142428036e-16,
+        "rms": 3.099071559952676e-16,
+        "max_abs": 7.951057934389498e-16
+      },
+      "max_abs_beta_uz_in_12um_ribbon_m_s": {
+        "mean": 2.4385600543541973e-16,
+        "rms": 3.2101714622542655e-16,
+        "max_abs": 7.951057934389498e-16
+      },
+      "max_abs_uz_in_12um_ribbon_m_s": {
+        "mean": 1.3083270059868248e-08,
+        "rms": 1.427497981922474e-08,
+        "max_abs": 2.4251773054626364e-08
+      }
+    },
+    "wall_film": {
+      "beta": {
+        "mean": -6.933227882355636e-09,
+        "rms": 7.375563130481733e-09,
+        "max_abs": 1.464078067618438e-08
+      },
+      "normal_z": {
+        "mean": -6.933227882355636e-09,
+        "rms": 7.375563130481733e-09,
+        "max_abs": 1.464078067618438e-08
+      },
+      "normal_z_four_planes": {
+        "mean": -6.920414738126625e-09,
+        "rms": 7.361869905271698e-09,
+        "max_abs": 1.4605843962847363e-08
+      },
+      "angle_degrees": {
+        "mean": -3.9724469606140313e-07,
+        "rms": 4.225886389089006e-07,
+        "max_abs": 8.388549415220564e-07
+      },
+      "four_plane_minus_two_plane_beta": {
+        "mean": 1.2813144229010759e-11,
+        "rms": 1.3883885871714183e-11,
+        "max_abs": 3.4936713337017344e-11
+      },
+      "three_dimensional_to_planar_area_ratio_minus_one": {
+        "mean": 2.7199480736099378e-17,
+        "rms": 3.340417776269296e-17,
+        "max_abs": 1.071835122227249e-16
+      },
+      "phase_difference_inner": {
+        "mean": -1.5298363376174113e-09,
+        "rms": 1.624928622127918e-09,
+        "max_abs": 3.1770321815466726e-09
+      },
+      "phase_difference_outer": {
+        "mean": -4.6572821098683265e-09,
+        "rms": 4.947022657016649e-09,
+        "max_abs": 9.71304595846442e-09
+      },
+      "velocity_reflection_inner_m_s": {
+        "mean": 9.513057778175964e-09,
+        "rms": 1.0749257582832328e-08,
+        "max_abs": 2.453414701425065e-08
+      },
+      "uz_surface_liquid_m_s": {
+        "mean": 3.21422948074083e-09,
+        "rms": 3.6553872518928172e-09,
+        "max_abs": 7.857535242502977e-09
+      },
+      "uz_surface_all_donors_m_s": {
+        "mean": 4.743482273673915e-09,
+        "rms": 5.362076107459823e-09,
+        "max_abs": 1.2238377231743426e-08
+      },
+      "uz_nz_surface_liquid_m_s": {
+        "mean": -2.5515331349966388e-17,
+        "rms": 3.1995448882478165e-17,
+        "max_abs": 1.150431235084184e-16
+      },
+      "uz_nz_surface_all_donors_m_s": {
+        "mean": -3.8495602272421295e-17,
+        "rms": 4.920024568015711e-17,
+        "max_abs": 1.7918531604256317e-16
+      },
+      "beta_uz_surface_liquid_m_s": {
+        "mean": -2.5515331349966388e-17,
+        "rms": 3.1995448882478165e-17,
+        "max_abs": 1.150431235084184e-16
+      },
+      "max_abs_beta_uz_in_12um_ribbon_m_s": {
+        "mean": 2.5515822012832914e-17,
+        "rms": 3.199578931785232e-17,
+        "max_abs": 1.150431235084184e-16
+      },
+      "max_abs_uz_in_12um_ribbon_m_s": {
+        "mean": 3.21429048976713e-09,
+        "rms": 3.6554229733997665e-09,
+        "max_abs": 7.857535242502977e-09
+      }
+    }
+  }
+}

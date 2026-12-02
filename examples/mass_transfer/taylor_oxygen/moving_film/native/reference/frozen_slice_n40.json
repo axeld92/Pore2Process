@@ -1,0 +1,23 @@
+{
+  "n": 40,
+  "step": 8889,
+  "source_run": "20261202T143909Z-carrier-n40-5748d0f4",
+  "source_binary_sha256": "8dbac637b073856141cdecb6dd730c72153b789d1651aa8d49152d9e9225f546",
+  "source_hydro_sha256": "293f1689261d588f2371fe63c61127488f881197f524480235fb45274a2cc1fc",
+  "source_history_sha256": "fec8ffb90bdc84330a1fe1993a96a95c44de625be61c3ceeb6d5ec21ed83f874",
+  "slice_sha256": "a08482703620b5fdb4bd8955d02e700c725577ae5cfb422464b38c53391c0cc3",
+  "shape": [
+    160,
+    40,
+    4,
+    4
+  ],
+  "z_indices_zero_based": [
+    18,
+    19,
+    20,
+    21
+  ],
+  "centre_x_lattice": -39.872880570018545,
+  "gas_volume": 54999.48005137982
+}

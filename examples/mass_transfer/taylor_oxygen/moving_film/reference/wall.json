@@ -1,0 +1,97 @@
+{
+  "age_range": [
+    1.875,
+    2.125
+  ],
+  "region_x_over_H": [
+    0.1,
+    0.3
+  ],
+  "source_sha256": "1d1314dd9a74757dc322074f50dc654f635580c0946e5517133eea9fac7859ed",
+  "cases": [
+    {
+      "n": 40,
+      "compact_file": "kinematic_input_n40.npz",
+      "compact_sha256": "c676dae1a3830139a70a01d4bcf0e8f7b9c43127074b465799ff703f5a03c620",
+      "series_sha256": "317e74d3c373e6887f54de41a8cefe6fb20c62b6cc9a749383168fff187dff4c",
+      "mid_body_at_age_2": {
+        "gap_um": 20.205202479440786,
+        "half_gap_axial_speed_m_s": 0.028225977936367757,
+        "shear_linear_s_inverse": 2503.085980945898,
+        "shear_quadratic_s_inverse": 2311.1382342327674,
+        "liquid_centres_nearest_frame": 2,
+        "centres_above_phi90_nearest_frame": 0
+      },
+      "wall_region_space_time_mean": {
+        "gap_um": 24.009189074601082,
+        "half_gap_axial_speed_m_s": 0.04540165132101176,
+        "shear_linear_s_inverse": 3510.3693216958986,
+        "shear_quadratic_s_inverse": 3368.612225707337,
+        "liquid_centres_range": [
+          2,
+          3
+        ],
+        "centres_above_phi90_range": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "n": 64,
+      "compact_file": "kinematic_input_n64.npz",
+      "compact_sha256": "aef0424784e06bb61896684c7751b9ffabd3b4bdecb72edc1ee0c6072aa4cac2",
+      "series_sha256": "53dbacf6a8a75112ba6a3fe0ed3b3bffc10556fba936c8e3edb26a5e2592165c",
+      "mid_body_at_age_2": {
+        "gap_um": 19.01485911651128,
+        "half_gap_axial_speed_m_s": 0.02553459906444137,
+        "shear_linear_s_inverse": 2681.2610925890986,
+        "shear_quadratic_s_inverse": 2678.459177632654,
+        "liquid_centres_nearest_frame": 3,
+        "centres_above_phi90_nearest_frame": 1
+      },
+      "wall_region_space_time_mean": {
+        "gap_um": 23.18945561778755,
+        "half_gap_axial_speed_m_s": 0.04295000833126547,
+        "shear_linear_s_inverse": 3970.733316251283,
+        "shear_quadratic_s_inverse": 4062.3407754347204,
+        "liquid_centres_range": [
+          3,
+          4
+        ],
+        "centres_above_phi90_range": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "n": 88,
+      "compact_file": "kinematic_input_n88.npz",
+      "compact_sha256": "73dfca058226458aec9076ec0b79f05cb5a81bd9aba0327d77ad8cdb7d0706ca",
+      "series_sha256": "6dcfa4022f5ceeca1c1cf5c24946ee0525046b24980781b71e93c41209ef7425",
+      "mid_body_at_age_2": {
+        "gap_um": 18.82222470962339,
+        "half_gap_axial_speed_m_s": 0.02411170855975726,
+        "shear_linear_s_inverse": 2777.3443021778244,
+        "shear_quadratic_s_inverse": 2841.3087865444522,
+        "liquid_centres_nearest_frame": 4,
+        "centres_above_phi90_nearest_frame": 2
+      },
+      "wall_region_space_time_mean": {
+        "gap_um": 23.00253009864426,
+        "half_gap_axial_speed_m_s": 0.04169183000494659,
+        "shear_linear_s_inverse": 4088.2441730683195,
+        "shear_quadratic_s_inverse": 4202.34637574062,
+        "liquid_centres_range": [
+          4,
+          6
+        ],
+        "centres_above_phi90_range": [
+          2,
+          4
+        ]
+      }
+    }
+  ]
+}

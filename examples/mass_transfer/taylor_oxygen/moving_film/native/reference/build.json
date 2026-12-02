@@ -1,0 +1,28 @@
+{
+  "platform": "CPU_SISD",
+  "threading": "OpenMP using stock PARALLEL_MODE_OMP",
+  "compiler": "g++-15 (Homebrew GCC 15.2.0) 15.2.0",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-std=c++20",
+    "-pthread",
+    "-fopenmp",
+    "-DPARALLEL_MODE_OMP",
+    "-DPLATFORM_CPU_SISD",
+    "-DOLB_VERSION=\"1.9r0\""
+  ],
+  "vendor": {
+    "archive_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+    "original_files_checked": 2070,
+    "preexisting_vendor_config_ignored": true
+  },
+  "source_sha256": {
+    "carrier.h": "966faf91dc34db6fcb4e8148e89bae2a0a1f482ecabbbca61261a65d15643b9b",
+    "main.cpp": "638a4531ea55580e6675545dfc26e145898f26af9c509af337a41d2e47c476bc",
+    "moving_observer.h": "84d64a28ef6daafece25ef28d7efffd07672837ec5d3969456142862402f74c3",
+    "carrier.py": "5b0dda7b851904e8626e300e78add95d182d69bbeeb51fc783e555b7165d32c3"
+  },
+  "binary_sha256": "80273c8cdc1478760e5f929356e2537cccdf3b88cb5fddca17b55ede091ac0e7",
+  "observed_header_sha256": "730d635e4a316a3ac15ea8eeae0aedb6947c7cc53f0fe8f6a84141740b5a12ab"
+}

@@ -1,0 +1,391 @@
+{
+  "run_id": "20261202T173426Z-c0f115",
+  "stage": "carrier",
+  "sources": {
+    "moving_film/oxygen_ale.py": "5ce9d1bb8a385fbfc8326937f1509a61109554ee04007c0d15513dda961a7b13",
+    "moving_film/oxygen_study.py": "0cde0208c983dacac05587c96c70be0811a7cc6d8181e8cbc9d3d179e593690a",
+    "bubble_patches/transport.py": "79d3d07f90d4a50662a420944ccf8fc9c231ba522c6fcc7f0172d3746ad7b693",
+    "bubble_patches/study.py": "1841b89d4fc894a700dc3e75860642683658856d500667a450d244dbf98e5205"
+  },
+  "physical_scaling": {
+    "H_m": 0.0004,
+    "U0_m_s": 0.5,
+    "D_m2_s": 2e-09
+  },
+  "oxygen_interval_s": [
+    0.0001,
+    0.0002
+  ],
+  "cases": {
+    "moving_continuity_0.1": {
+      "regions": {
+        "nose": {
+          "mean_flux_m_s": 0.0018856263111141382,
+          "mean_arclength_m": 7.999999999999995e-05,
+          "integrated_uptake_m2": 1.5085010488913096e-11,
+          "raw_residual_rms_m_s": 0.0019096807015753163,
+          "raw_residual_mean_abs_m_s": 0.0015316412587453683,
+          "raw_residual_peak_m_s": 0.0040831994052147064,
+          "grid_normal_speed_rms_m_s": 0.005000852623752403,
+          "near_surface_compressive_strain_mean_s_inverse": -1538.2585380098733,
+          "near_surface_compressive_strain_rms_s_inverse": 1620.6620962020202
+        },
+        "wall_film": {
+          "mean_flux_m_s": 0.00230010869433116,
+          "mean_arclength_m": 8.024098346184716e-05,
+          "integrated_uptake_m2": 1.845629837022775e-11,
+          "raw_residual_rms_m_s": 0.0031743356313393345,
+          "raw_residual_mean_abs_m_s": 0.0025658841886456577,
+          "raw_residual_peak_m_s": 0.00734721020748676,
+          "grid_normal_speed_rms_m_s": 0.0003941293416754897,
+          "near_surface_compressive_strain_mean_s_inverse": 1188.7254752574222,
+          "near_surface_compressive_strain_rms_s_inverse": 1395.1552724657824
+        },
+        "whole_strip": {
+          "mean_flux_m_s": 0.002221216135015934,
+          "mean_arclength_m": 0.0004288494810013106,
+          "integrated_uptake_m2": 9.525673866933203e-11,
+          "raw_residual_rms_m_s": 0.0029326741109099302,
+          "raw_residual_mean_abs_m_s": 0.002254937590864282,
+          "raw_residual_peak_m_s": 0.008607725312892488,
+          "grid_normal_speed_rms_m_s": 0.0026673074430544515,
+          "near_surface_compressive_strain_mean_s_inverse": 693.0905556967014,
+          "near_surface_compressive_strain_rms_s_inverse": 1618.6269750292026
+        }
+      },
+      "steps": 324,
+      "dt_range_s": [
+        4.1322314052775425e-09,
+        6.247933884297554e-07
+      ],
+      "normal_advection_order": 2,
+      "limit_skew_diffusion": true,
+      "peak_total_step_weight": 0.5257823045706821,
+      "peak_gcl_residual_scaled": 6.384930327563249e-10,
+      "peak_gcl_residual_m2_s": 1.0421393093842682e-17,
+      "peak_gcl_error_fraction_of_cell_volume": 5.406287076078544e-14,
+      "max_mesh_skew_cosine": 0.030947053198481782,
+      "peak_relative_cell_volume_change": 0.010665076514581928,
+      "concentration_bounds": [
+        0.0,
+        0.9642849886548749
+      ],
+      "budgets_m2": [
+        3.143412210200976e-10,
+        9.295829246071657e-12,
+        9.297042540323092e-12,
+        9.865553150180596e-16,
+        2.220523115359122e-11,
+        4.149308577113178e-12,
+        4.744112444838291e-17,
+        1.7044190420416774e-13,
+        -1.162148582465476e-13,
+        4.09534910977882e-26,
+        8.663962107685397e-12
+      ],
+      "initial_fine_mass_m2": 0.0,
+      "initial_bulk_mass_m2": 0.0,
+      "final_fine_mass_m2": 2.7868986548800654e-10,
+      "final_bulk_mass_m2": 9.241554758989551e-12,
+      "budget_scale_m2": 3.143412210200976e-10,
+      "peak_inventory_error_scaled": [
+        3.906093568555227e-16,
+        1.1503863151635203e-17,
+        3.917637584806868e-16
+      ],
+      "fine_velocity_projection_rms_m_s": 0.002679416989379765,
+      "lateral_velocity_divergence_projection_rms_s_inverse": 2.8335504129214458e-14,
+      "gas_mesh_tangent_rms_m_s": 0.0017197556058950818,
+      "gas_mesh_normal_rms_m_s": 0.0026673249071099835,
+      "gas_raw_residual_signed_mean_m_s": -0.0019116832817275965,
+      "dx_um": 0.1,
+      "requested_ds_um": 2.0,
+      "all_phase_donors": false,
+      "native_series_stride": 1,
+      "frozen_at_age_s": null,
+      "closure": "continuity",
+      "taper_length_um": 4.545454545454546
+    },
+    "moving_normal_0.1": {
+      "regions": {
+        "nose": {
+          "mean_flux_m_s": 0.0021709704709869837,
+          "mean_arclength_m": 7.999999999999995e-05,
+          "integrated_uptake_m2": 1.736776376789586e-11,
+          "raw_residual_rms_m_s": 0.0019096807015753163,
+          "raw_residual_mean_abs_m_s": 0.0015316412587453683,
+          "raw_residual_peak_m_s": 0.0040831994052147064,
+          "grid_normal_speed_rms_m_s": 0.005000852623752403,
+          "near_surface_compressive_strain_mean_s_inverse": 411.088011668385,
+          "near_surface_compressive_strain_rms_s_inverse": 542.5754898428227
+        },
+        "wall_film": {
+          "mean_flux_m_s": 0.0022391527348750704,
+          "mean_arclength_m": 8.024098346184716e-05,
+          "integrated_uptake_m2": 1.7967181756766037e-11,
+          "raw_residual_rms_m_s": 0.0031743356313393345,
+          "raw_residual_mean_abs_m_s": 0.0025658841886456577,
+          "raw_residual_peak_m_s": 0.00734721020748676,
+          "grid_normal_speed_rms_m_s": 0.0003941293416754897,
+          "near_surface_compressive_strain_mean_s_inverse": 789.6471870455218,
+          "near_surface_compressive_strain_rms_s_inverse": 1043.6705768424263
+        },
+        "whole_strip": {
+          "mean_flux_m_s": 0.0022426749692889374,
+          "mean_arclength_m": 0.0004288494810013106,
+          "integrated_uptake_m2": 9.61769996634191e-11,
+          "raw_residual_rms_m_s": 0.0029326741109099302,
+          "raw_residual_mean_abs_m_s": 0.002254937590864282,
+          "raw_residual_peak_m_s": 0.008607725312892488,
+          "grid_normal_speed_rms_m_s": 0.0026673074430544515,
+          "near_surface_compressive_strain_mean_s_inverse": 926.6337156361207,
+          "near_surface_compressive_strain_rms_s_inverse": 1209.615557996988
+        }
+      },
+      "steps": 324,
+      "dt_range_s": [
+        4.1322314052775425e-09,
+        6.247933884297554e-07
+      ],
+      "normal_advection_order": 2,
+      "limit_skew_diffusion": true,
+      "peak_total_step_weight": 0.5177729670125566,
+      "peak_gcl_residual_scaled": 6.384930327563249e-10,
+      "peak_gcl_residual_m2_s": 1.0421393093842682e-17,
+      "peak_gcl_error_fraction_of_cell_volume": 5.406287076078544e-14,
+      "max_mesh_skew_cosine": 0.030947053198481782,
+      "peak_relative_cell_volume_change": 0.010665076514581928,
+      "concentration_bounds": [
+        0.0,
+        0.9540422875925205
+      ],
+      "budgets_m2": [
+        3.156898597600178e-10,
+        6.711966957532527e-12,
+        6.711966957532527e-12,
+        8.405555533941794e-16,
+        2.200359992881449e-11,
+        1.4291515851590369e-11,
+        1.392861485433252e-17,
+        1.592082051372802e-13,
+        2.404213845344118e-13,
+        9.680122497060929e-32,
+        7.924908026465878e-12
+      ],
+      "initial_fine_mass_m2": 0.0,
+      "initial_bulk_mass_m2": 0.0,
+      "final_fine_mass_m2": 2.72681936466527e-10,
+      "final_bulk_mass_m2": 6.312323439245982e-12,
+      "budget_scale_m2": 3.156898597600178e-10,
+      "peak_inventory_error_scaled": [
+        6.755285134465271e-16,
+        8.636017927583442e-18,
+        6.681719055822893e-16
+      ],
+      "fine_velocity_projection_rms_m_s": 0.00240274806872365,
+      "lateral_velocity_divergence_projection_rms_s_inverse": 828.295624606726,
+      "gas_mesh_tangent_rms_m_s": 0.0017197556058950818,
+      "gas_mesh_normal_rms_m_s": 0.0026673249071099835,
+      "gas_raw_residual_signed_mean_m_s": -0.0019116832817275965,
+      "dx_um": 0.1,
+      "requested_ds_um": 2.0,
+      "all_phase_donors": false,
+      "native_series_stride": 1,
+      "frozen_at_age_s": null,
+      "closure": "normal",
+      "taper_length_um": 4.545454545454546
+    },
+    "frozen_continuity_0.1": {
+      "regions": {
+        "nose": {
+          "mean_flux_m_s": 0.001891727356892036,
+          "mean_arclength_m": 7.999999999999979e-05,
+          "integrated_uptake_m2": 1.5133818855136248e-11,
+          "raw_residual_rms_m_s": 0.006364285293532108,
+          "raw_residual_mean_abs_m_s": 0.006273733646212318,
+          "raw_residual_peak_m_s": 0.007641415814797476,
+          "grid_normal_speed_rms_m_s": 0.0,
+          "near_surface_compressive_strain_mean_s_inverse": -1495.1950175403301,
+          "near_surface_compressive_strain_rms_s_inverse": 1598.3851208060814
+        },
+        "wall_film": {
+          "mean_flux_m_s": 0.0023016423920804285,
+          "mean_arclength_m": 8.023860292517104e-05,
+          "integrated_uptake_m2": 1.8468056997388234e-11,
+          "raw_residual_rms_m_s": 0.0027915353172129577,
+          "raw_residual_mean_abs_m_s": 0.0021848195035986382,
+          "raw_residual_peak_m_s": 0.006094976424885891,
+          "grid_normal_speed_rms_m_s": 0.0,
+          "near_surface_compressive_strain_mean_s_inverse": 1186.3556205620905,
+          "near_surface_compressive_strain_rms_s_inverse": 1414.6925545397767
+        },
+        "whole_strip": {
+          "mean_flux_m_s": 0.0022231299051808187,
+          "mean_arclength_m": 0.0004290850972652053,
+          "integrated_uptake_m2": 9.539119115976982e-11,
+          "raw_residual_rms_m_s": 0.004395240531420456,
+          "raw_residual_mean_abs_m_s": 0.0036666869608365585,
+          "raw_residual_peak_m_s": 0.009480297963698687,
+          "grid_normal_speed_rms_m_s": 0.0,
+          "near_surface_compressive_strain_mean_s_inverse": 705.5798759029136,
+          "near_surface_compressive_strain_rms_s_inverse": 1622.772459620412
+        }
+      },
+      "steps": 320,
+      "dt_range_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "normal_advection_order": 2,
+      "limit_skew_diffusion": true,
+      "peak_total_step_weight": 0.5174165009775713,
+      "peak_gcl_residual_scaled": 0.0,
+      "peak_gcl_residual_m2_s": 0.0,
+      "peak_gcl_error_fraction_of_cell_volume": 0.0,
+      "max_mesh_skew_cosine": 0.02679601160288258,
+      "peak_relative_cell_volume_change": 0.0,
+      "concentration_bounds": [
+        0.0,
+        0.9658884067835748
+      ],
+      "budgets_m2": [
+        3.143505330747724e-10,
+        9.229890517254186e-12,
+        9.230331309264587e-12,
+        4.660716475905667e-16,
+        2.218884485143531e-11,
+        4.204637928183511e-12,
+        1.6052305214938202e-17,
+        1.6807871133110306e-13,
+        -1.1291634762041873e-13,
+        4.1739734874134243e-26,
+        8.643903153895227e-12
+      ],
+      "initial_fine_mass_m2": 0.0,
+      "initial_bulk_mass_m2": 0.0,
+      "final_fine_mass_m2": 2.7872669370625177e-10,
+      "final_bulk_mass_m2": 9.174712101238246e-12,
+      "budget_scale_m2": 3.143505330747724e-10,
+      "peak_inventory_error_scaled": [
+        6.064544568594212e-16,
+        1.1603902147270439e-17,
+        5.965369349550066e-16
+      ],
+      "fine_velocity_projection_rms_m_s": 0.004530047916682834,
+      "lateral_velocity_divergence_projection_rms_s_inverse": 2.7847643475484936e-14,
+      "gas_mesh_tangent_rms_m_s": 0.0,
+      "gas_mesh_normal_rms_m_s": 0.0,
+      "gas_raw_residual_signed_mean_m_s": -0.0034002372984201254,
+      "dx_um": 0.1,
+      "requested_ds_um": 2.0,
+      "all_phase_donors": false,
+      "native_series_stride": 1,
+      "frozen_at_age_s": 0.0001,
+      "closure": "continuity",
+      "taper_length_um": 4.545454545454546
+    },
+    "frozen_normal_0.1": {
+      "regions": {
+        "nose": {
+          "mean_flux_m_s": 0.0023464537850064107,
+          "mean_arclength_m": 7.999999999999979e-05,
+          "integrated_uptake_m2": 1.8771630280051235e-11,
+          "raw_residual_rms_m_s": 0.006364285293532108,
+          "raw_residual_mean_abs_m_s": 0.006273733646212318,
+          "raw_residual_peak_m_s": 0.007641415814797476,
+          "grid_normal_speed_rms_m_s": 0.0,
+          "near_surface_compressive_strain_mean_s_inverse": 1493.0625133654726,
+          "near_surface_compressive_strain_rms_s_inverse": 1506.708427556894
+        },
+        "wall_film": {
+          "mean_flux_m_s": 0.0022284073672759097,
+          "mean_arclength_m": 8.023860292517104e-05,
+          "integrated_uptake_m2": 1.788042938983775e-11,
+          "raw_residual_rms_m_s": 0.0027915353172129577,
+          "raw_residual_mean_abs_m_s": 0.0021848195035986382,
+          "raw_residual_peak_m_s": 0.006094976424885891,
+          "grid_normal_speed_rms_m_s": 0.0,
+          "near_surface_compressive_strain_mean_s_inverse": 697.207153525905,
+          "near_surface_compressive_strain_rms_s_inverse": 936.260024581064
+        },
+        "whole_strip": {
+          "mean_flux_m_s": 0.002305351704446015,
+          "mean_arclength_m": 0.0004290850972652053,
+          "integrated_uptake_m2": 9.891920603327253e-11,
+          "raw_residual_rms_m_s": 0.004395240531420456,
+          "raw_residual_mean_abs_m_s": 0.0036666869608365585,
+          "raw_residual_peak_m_s": 0.009480297963698687,
+          "grid_normal_speed_rms_m_s": 0.0,
+          "near_surface_compressive_strain_mean_s_inverse": 1284.2755289779386,
+          "near_surface_compressive_strain_rms_s_inverse": 1482.996233403237
+        }
+      },
+      "steps": 320,
+      "dt_range_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "normal_advection_order": 2,
+      "limit_skew_diffusion": true,
+      "peak_total_step_weight": 0.5174896133723134,
+      "peak_gcl_residual_scaled": 0.0,
+      "peak_gcl_residual_m2_s": 0.0,
+      "peak_gcl_error_fraction_of_cell_volume": 0.0,
+      "max_mesh_skew_cosine": 0.02679601160288258,
+      "peak_relative_cell_volume_change": 0.0,
+      "concentration_bounds": [
+        0.0,
+        0.9547922251150519
+      ],
+      "budgets_m2": [
+        3.1980551820319854e-10,
+        5.5514625394375204e-12,
+        5.5514625394375204e-12,
+        3.8125855348991746e-16,
+        2.2191722704909074e-11,
+        2.7328990148600796e-11,
+        2.5156880331451666e-18,
+        1.7452062989677749e-13,
+        2.7345938886627263e-13,
+        1.0952090723413747e-34,
+        6.953994615306224e-12
+      ],
+      "initial_fine_mass_m2": 0.0,
+      "initial_bulk_mass_m2": 0.0,
+      "final_fine_mass_m2": 2.647329615516978e-10,
+      "final_bulk_mass_m2": 5.10348000498644e-12,
+      "budget_scale_m2": 3.1980551820319854e-10,
+      "peak_inventory_error_scaled": [
+        7.880776864116346e-16,
+        8.209142566787861e-18,
+        7.934452027053037e-16
+      ],
+      "fine_velocity_projection_rms_m_s": 0.0036010713308796158,
+      "lateral_velocity_divergence_projection_rms_s_inverse": 1189.7087914984356,
+      "gas_mesh_tangent_rms_m_s": 0.0,
+      "gas_mesh_normal_rms_m_s": 0.0,
+      "gas_raw_residual_signed_mean_m_s": -0.0034002372984201254,
+      "dx_um": 0.1,
+      "requested_ds_um": 2.0,
+      "all_phase_donors": false,
+      "native_series_stride": 1,
+      "frozen_at_age_s": 0.0001,
+      "closure": "normal",
+      "taper_length_um": 4.545454545454546
+    }
+  },
+  "carrier_cells": 88,
+  "carrier_source": "kinematics_n88_phi45.npz",
+  "carrier_sha256": "8b27b9193cd30e5beae094eaa92a3e6245080db9dcfce0f0de72604abe2aacda",
+  "nominal_taper_um": 4.545454545454546,
+  "native_series_sha256": "6dcfa4022f5ceeca1c1cf5c24946ee0525046b24980781b71e93c41209ef7425",
+  "native_compact_input_sha256": "73dfca058226458aec9076ec0b79f05cb5a81bd9aba0327d77ad8cdb7d0706ca",
+  "iso_level": 0.45,
+  "native_age_range_s": [
+    -2.5004132231405208e-05,
+    0.00022498760330578495
+  ],
+  "native_frame_count": 11,
+  "minimum_wall_clearance_um": 19.67279471945648,
+  "sampled_liquid_depth_um": 12.0
+}

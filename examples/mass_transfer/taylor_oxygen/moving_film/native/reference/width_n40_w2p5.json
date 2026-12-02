@@ -1,0 +1,110 @@
+{
+  "source_run": "20261202T154846Z-n40-w2p5-688dcb9a",
+  "n": 40,
+  "width_cells": 2.5,
+  "nominal_width_um": 25.0,
+  "source_binary_sha256": "8dbac637b073856141cdecb6dd730c72153b789d1651aa8d49152d9e9225f546",
+  "carrier_header_sha256": "966faf91dc34db6fcb4e8148e89bae2a0a1f482ecabbbca61261a65d15643b9b",
+  "measurement_source_sha256": {
+    "width_control.py": "32fc7cd96af711922ef5b172a9281d8cc434791e3e1849b4bda756562ece1bc6",
+    "extract.py": "8580e30328fb692803e3f9c1c2b43c0cc902d21e40a32afc6bd440b5e1adcd2a",
+    "wall.py": "1d1314dd9a74757dc322074f50dc654f635580c0946e5517133eea9fac7859ed"
+  },
+  "initial_gas_volume_fraction": 0.2122302378580857,
+  "final_gas_volume_fraction": 0.21238968037046793,
+  "mid_body_native_lower_six": {
+    "y_m": [
+      5.000000000000005e-06,
+      1.4999999999999992e-05,
+      2.5e-05,
+      3.500000000000001e-05,
+      4.4999999999999996e-05,
+      5.500000000000001e-05
+    ],
+    "phi": [
+      0.9052309134791483,
+      0.6576264400693225,
+      0.3070189734092973,
+      0.07778106220162596,
+      0.011187991300605564,
+      0.001302536370132437
+    ],
+    "ux_lab_m_s": [
+      0.012835994305982923,
+      0.03706209963508228,
+      0.07275052810480132,
+      0.10958659275475302,
+      0.14659054172459285,
+      0.18701774222813133
+    ]
+  },
+  "mid_body_wall_flow": {
+    "gap_um": 19.495809560786352,
+    "liquid_centres": 2,
+    "centres_above_phi90": 1,
+    "shear_linear_s_inverse": 2567.198861196582,
+    "shear_quadratic_s_inverse": 2615.3949706254634,
+    "half_gap_axial_speed_m_s": 0.024338318436216866
+  },
+  "region_x_over_H": [
+    0.1,
+    0.3
+  ],
+  "wall_region_spatial_mean": {
+    "gap_um": 23.728756817414453,
+    "shear_linear_s_inverse": 3677.5152577002846,
+    "shear_quadratic_s_inverse": 3811.1702256018602,
+    "half_gap_axial_speed_m_s": 0.04121661330309891
+  },
+  "hydrodynamics_sha256": "10e1788df70fd6a32dd54871b7522606be157c61aab15bcb028b60d1c41dd069",
+  "hydro_history_sha256": "61cf2524ca8111d6d3eb6a3b2bd9dc61a997b1ffa70792163123dafb05d6fa98",
+  "source_directory": "20261202T154846Z-n40-w2p5-688dcb9a",
+  "final_step": 8889,
+  "late_speed_relative_change": 0.016803683734255115,
+  "ub_U0": 0.5856073959019094,
+  "gas_volume_drift": 0.0007512714210349269,
+  "meridian_observations": {
+    "n": 40,
+    "tip_x_H": 0.8692875627413489,
+    "length_tip_to_body_H": 1.0855315084242998,
+    "mid_body_vertical_gap_um": 19.49580956078636,
+    "mid_body_liquid_centres": 2,
+    "dx_um": 10.0,
+    "meridian_station_count": 273,
+    "station_observations": {
+      "nose": {
+        "s_H": 0.0,
+        "curvature_s_H": 3.4808100091244167,
+        "curvature_z_H": 3.4808144360435054,
+        "ut_at_surface_U0": 3.392362917061416e-07,
+        "ut_at_4um_U0": 3.4077723495726204e-07,
+        "ut_at_12um_U0": 3.610447670476455e-07,
+        "raw_un_at_surface_U0": -0.029737670636157475,
+        "ut_all_phase_interpolation_U0": 3.041296870228555e-07,
+        "un_all_phase_interpolation_U0": -0.013604720940382467
+      },
+      "shoulder": {
+        "s_H": 0.25,
+        "curvature_s_H": 2.2274147695419027,
+        "curvature_z_H": 2.9443251240409083,
+        "ut_at_surface_U0": -0.08686713526040354,
+        "ut_at_4um_U0": -0.08580262702926826,
+        "ut_at_12um_U0": -0.07907600875347971,
+        "raw_un_at_surface_U0": -0.02407800877581158,
+        "ut_all_phase_interpolation_U0": -0.09018785460732727,
+        "un_all_phase_interpolation_U0": 0.0008866608714069502
+      },
+      "mid_body": {
+        "s_H": 1.0855315084242998,
+        "curvature_s_H": 0.11522242031961627,
+        "curvature_z_H": 1.5524759520424996,
+        "ut_at_surface_U0": 0.5108142480131183,
+        "ut_at_4um_U0": 0.5107899998071543,
+        "ut_at_12um_U0": 0.5472358995512132,
+        "raw_un_at_surface_U0": -0.027099022446810412,
+        "ut_all_phase_interpolation_U0": 0.4797863567263601,
+        "un_all_phase_interpolation_U0": 0.0006638757684625171
+      }
+    }
+  }
+}

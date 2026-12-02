@@ -1,0 +1,140 @@
+{
+  "n": 40,
+  "level": 0.5,
+  "file": "kinematics_n40.npz",
+  "sha256": "5fecbb2e4deaa3a9da4e4f461adeb2ef671d24cdeef358ac8236305f3a21fd20",
+  "source_run": "20261202T152929Z-n40-bfe485a6",
+  "compact_source_sha256": "c676dae1a3830139a70a01d4bcf0e8f7b9c43127074b465799ff703f5a03c620",
+  "series_sha256": "317e74d3c373e6887f54de41a8cefe6fb20c62b6cc9a749383168fff187dff4c",
+  "extraction_sha256": "3305269077eb734d84adf0ea791bcd7a23734451124507c9aa96d963cc52c1b8",
+  "native_contour_helper_sha256": "8580e30328fb692803e3f9c1c2b43c0cc902d21e40a32afc6bd440b5e1adcd2a",
+  "time_star_range": [
+    1.84365,
+    2.1561749999999997
+  ],
+  "number_of_frames": 11,
+  "number_of_stations": 257,
+  "centered_wide_comparison_time_star": [
+    1.9062,
+    2.0938499999999998
+  ],
+  "centroid_speed_mean_m_s": 0.2861875770344053,
+  "native_dx_um": 10.0,
+  "mid_body_gap_mean_um": 20.209927480115123,
+  "mid_body_gap_range_um": [
+    20.058736924790303,
+    20.376416853468253
+  ],
+  "mid_body_liquid_centres_range": [
+    2,
+    2
+  ],
+  "gas_drift_from_initial": 0.001791385860265171,
+  "gas_volume_relative_change_over_exposure": 0.00028063715946946566,
+  "gas_volume_relative_range_over_observations": 0.0003506781855005579,
+  "liquid_donor_recovery_events": [],
+  "regions": {
+    "nose": {
+      "interface_lab": {
+        "mean_m_s": 0.2627249525767859,
+        "rms_m_s": 0.2630865534639701
+      },
+      "interface_frame": {
+        "mean_m_s": -0.005732548347060504,
+        "rms_m_s": 0.006065159739531582
+      },
+      "liquid_minus_interface": {
+        "mean_m_s": -0.005951013680998485,
+        "rms_m_s": 0.007563341336812869
+      },
+      "diffuse_minus_interface": {
+        "mean_m_s": -0.008262468793589557,
+        "rms_m_s": 0.00851337663575059
+      },
+      "galilean_consistency": {
+        "mean_m_s": -0.0010876868930805473,
+        "rms_m_s": 0.0016336421427022652
+      },
+      "adjacent_vs_wide_lab": {
+        "mean_m_s": 1.0495486613692155e-05,
+        "rms_m_s": 0.0019107927760821217
+      },
+      "adjacent_vs_wide_frame_rays": {
+        "mean_m_s": -1.4351430043677676e-05,
+        "rms_m_s": 0.001929272105774743
+      },
+      "matched_stations_minus_normal_rays": {
+        "mean_m_s": -0.0010694325810946938,
+        "rms_m_s": 0.0015510096368603658
+      }
+    },
+    "wall_film": {
+      "interface_lab": {
+        "mean_m_s": 0.021526536694641562,
+        "rms_m_s": 0.02231665609786665
+      },
+      "interface_frame": {
+        "mean_m_s": -0.00042644016380858886,
+        "rms_m_s": 0.0007086845445282427
+      },
+      "liquid_minus_interface": {
+        "mean_m_s": -0.008124528008706831,
+        "rms_m_s": 0.009193933602183997
+      },
+      "diffuse_minus_interface": {
+        "mean_m_s": -0.000292729121062388,
+        "rms_m_s": 0.0008216772295682964
+      },
+      "galilean_consistency": {
+        "mean_m_s": 0.0009567222978691696,
+        "rms_m_s": 0.001052407551137945
+      },
+      "adjacent_vs_wide_lab": {
+        "mean_m_s": -5.529429934787614e-05,
+        "rms_m_s": 0.00010766110009892168
+      },
+      "adjacent_vs_wide_frame_rays": {
+        "mean_m_s": 5.108879879628631e-07,
+        "rms_m_s": 0.00016496951251215628
+      },
+      "matched_stations_minus_normal_rays": {
+        "mean_m_s": 0.0009519470113480711,
+        "rms_m_s": 0.0010453962434100773
+      }
+    },
+    "meridian": {
+      "interface_lab": {
+        "mean_m_s": 0.11738220699286377,
+        "rms_m_s": 0.14996730560311342
+      },
+      "interface_frame": {
+        "mean_m_s": -0.003824214227881446,
+        "rms_m_s": 0.004709733515002219
+      },
+      "liquid_minus_interface": {
+        "mean_m_s": -0.005399496468913595,
+        "rms_m_s": 0.007306014259220775
+      },
+      "diffuse_minus_interface": {
+        "mean_m_s": 0.0005749878941929742,
+        "rms_m_s": 0.0057874035250030835
+      },
+      "galilean_consistency": {
+        "mean_m_s": 0.0013799186811818678,
+        "rms_m_s": 0.002556817962169815
+      },
+      "adjacent_vs_wide_lab": {
+        "mean_m_s": -7.548387318800696e-05,
+        "rms_m_s": 0.0011853158906181284
+      },
+      "adjacent_vs_wide_frame_rays": {
+        "mean_m_s": -1.852846529711743e-06,
+        "rms_m_s": 0.0009666795627527319
+      },
+      "matched_stations_minus_normal_rays": {
+        "mean_m_s": 0.0013713431809186563,
+        "rms_m_s": 0.0025345365173963757
+      }
+    }
+  }
+}

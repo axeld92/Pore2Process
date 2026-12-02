@@ -8,8 +8,13 @@ report = "REPORT.md"
 prerequisites = []
 run_module = "examples.mass_transfer.taylor_oxygen.run"
 check_module = "examples.mass_transfer.taylor_oxygen.check"
-reference_files = ["reference/summary.json", "reference/verification.png", "reference/resolved_layers.png", "flowing_film/reference/summary.json", "carrier_audit/reference/audit.json", "bubble_patches/reference/controls.json", "bubble_patches/reference/patches.json"]
-protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml"]
+reference_files = [
+    "reference/summary.json", "reference/verification.png", "reference/resolved_layers.png",
+    "flowing_film/reference/summary.json", "carrier_audit/reference/audit.json",
+    "bubble_patches/reference/controls.json", "bubble_patches/reference/patches.json",
+    "moving_film/reference/assessment.json", "moving_film/reference/moving_interface.png",
+]
+protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml", "moving_film/protocol.toml"]
 
 [validation]
 planar_film_flux = "passed"
@@ -23,5 +28,8 @@ flowing_film_short_step_bounds = "failed"
 bubble_local_flux_and_balance = "passed"
 bubble_regional_flux_refinement = "passed"
 bubble_flow_reconstruction = "conditional"
+moving_surface_geometric_conservation = "passed"
+moving_surface_oxygen_balance = "passed"
+moving_regional_flux_magnitude = "conditional"
 matched_experimental_transfer = "not_assessed"
-scope = "The original high-Péclet unit cell failed its bounds test. The physical-diffusivity flowing film and conservative local bubble calculations have separate analytical, balance and refinement checks. Local fluxes use a reduced-property frozen carrier; reconstruction of near-interface liquid motion limits the regional comparison."
+scope = "The original high-Péclet unit cell failed its bounds test. The physical-diffusivity flowing film and local bubble calculations have separate analytical, balance and refinement checks. The moving-interface study compares frozen and tracked OpenLB flow fields at three resolutions. Reconstruction of the near-interface liquid velocity limits the regional flux estimates in this reduced-property scenario."

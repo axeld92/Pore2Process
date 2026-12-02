@@ -1,0 +1,37 @@
+{
+  "n": 64,
+  "steps": 48,
+  "sites": 1048576,
+  "platform": "Apple Silicon / CPU_SISD",
+  "condition": "Independent, otherwise identical trials from rest with a 5-thread N40 run concurrently active. Timings include native initialization, slice and final-field output.",
+  "build_sha256": "80273c8cdc1478760e5f929356e2537cccdf3b88cb5fddca17b55ede091ac0e7",
+  "runs": [
+    {
+      "run_id": "20261202T152929Z-n64-5e8ee40a",
+      "threads": 1,
+      "total_seconds": 24.88314004201675,
+      "million_site_updates_per_s": 2.0227209232842736,
+      "frame_sha256": "6e72d5e34d9594d4f89c7ac77f19e95313b9cc0830115de3123a436c5a89da61",
+      "history_sha256": "44c81abfb33a7e80e5597c783c5948e8cc18e81c897405885af1465520a3b075",
+      "manifest_sha256": "421bfbd3a468e46d30706ae07a1d94e56613280656b1e114106564c23628206f"
+    },
+    {
+      "run_id": "20261202T152953Z-n64-049a6a56",
+      "threads": 4,
+      "total_seconds": 8.204898374970071,
+      "million_site_updates_per_s": 6.134341426280444,
+      "frame_sha256": "6e72d5e34d9594d4f89c7ac77f19e95313b9cc0830115de3123a436c5a89da61",
+      "history_sha256": "44c81abfb33a7e80e5597c783c5948e8cc18e81c897405885af1465520a3b075",
+      "manifest_sha256": "3a008114e1d81dea46b4236159cd7f465be0965e2fbe681aea61bff3bfc4ae0e"
+    },
+    {
+      "run_id": "20261202T153002Z-n64-adfda0e4",
+      "threads": 8,
+      "total_seconds": 5.690325458999723,
+      "million_site_updates_per_s": 8.845126410194396,
+      "frame_sha256": "6e72d5e34d9594d4f89c7ac77f19e95313b9cc0830115de3123a436c5a89da61",
+      "history_sha256": "44c81abfb33a7e80e5597c783c5948e8cc18e81c897405885af1465520a3b075",
+      "manifest_sha256": "bb6467aabf478fd7e2b8c726003d1504ca441ffbb952c50b73a375d4efe045df"
+    }
+  ]
+}

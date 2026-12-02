@@ -1,0 +1,255 @@
+{
+  "source_sha256": "0cadbb9571bd4cd79fde17960fa014880b63139596cb6192a527552a8ce0ad58",
+  "ale_sha256": "5ce9d1bb8a385fbfc8326937f1509a61109554ee04007c0d15513dda961a7b13",
+  "diffusivity_m2_s": 2e-09,
+  "exposure_s": [
+    0.0001,
+    0.0002
+  ],
+  "plane_speed_m_s": 0.02,
+  "cases": [
+    {
+      "strain_s_inverse": -4000.0,
+      "spacing_um": 0.2,
+      "exact_flux_m_s": 0.0015155594887148707,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0015471204414975641,
+          "error_percent": 2.082462154583964,
+          "concentration_bounds": [
+            0.0,
+            0.9422303893227965
+          ],
+          "peak_budget_error": 5.22298436144016e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241827e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0015471204414975637,
+          "error_percent": 2.0824621545839417,
+          "concentration_bounds": [
+            0.0,
+            0.9422303893227965
+          ],
+          "peak_budget_error": 4.3727310932987384e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241827e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": -4000.0,
+      "spacing_um": 0.1,
+      "exact_flux_m_s": 0.0015155594887148707,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0015230952097297788,
+          "error_percent": 0.49722370326077403,
+          "concentration_bounds": [
+            0.0,
+            0.9715042015862354
+          ],
+          "peak_budget_error": 6.783057522521558e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241866e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0015230952097297784,
+          "error_percent": 0.4972237032607518,
+          "concentration_bounds": [
+            0.0,
+            0.9715042015862354
+          ],
+          "peak_budget_error": 8.585123550892958e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241866e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": -4000.0,
+      "spacing_um": 0.05,
+      "exact_flux_m_s": 0.0015155594887148707,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0015173526475069378,
+          "error_percent": 0.11831662204084825,
+          "concentration_bounds": [
+            0.0,
+            0.9857994141007936
+          ],
+          "peak_budget_error": 1.484285887629488e-15,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241816e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0015173526475069383,
+          "error_percent": 0.11831662204089266,
+          "concentration_bounds": [
+            0.0,
+            0.9857994141007936
+          ],
+          "peak_budget_error": 1.2959658500448461e-15,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241816e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": 0.0,
+      "spacing_um": 0.2,
+      "exact_flux_m_s": 0.002090231420570765,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0021094969102937264,
+          "error_percent": 0.9216917099878152,
+          "concentration_bounds": [
+            0.0,
+            0.9102486656396135
+          ],
+          "peak_budget_error": 4.770192026955539e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241827e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0021094969102937264,
+          "error_percent": 0.9216917099878152,
+          "concentration_bounds": [
+            0.0,
+            0.9102486656396135
+          ],
+          "peak_budget_error": 5.377636256493206e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241827e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": 0.0,
+      "spacing_um": 0.1,
+      "exact_flux_m_s": 0.002090231420570765,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0020946868414315036,
+          "error_percent": 0.21315442954741304,
+          "concentration_bounds": [
+            0.0,
+            0.9553438592619814
+          ],
+          "peak_budget_error": 7.369247552300448e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241866e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0020946868414315036,
+          "error_percent": 0.21315442954741304,
+          "concentration_bounds": [
+            0.0,
+            0.9553438592619814
+          ],
+          "peak_budget_error": 6.666617964780476e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241866e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": 0.0,
+      "spacing_um": 0.05,
+      "exact_flux_m_s": 0.002090231420570765,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0020911640065656724,
+          "error_percent": 0.04461639920487759,
+          "concentration_bounds": [
+            0.0,
+            0.9776986513137285
+          ],
+          "peak_budget_error": 9.30689167538092e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241816e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0020911640065656733,
+          "error_percent": 0.044616399204922,
+          "concentration_bounds": [
+            0.0,
+            0.9776986513137285
+          ],
+          "peak_budget_error": 8.494691744638407e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241816e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": 4000.0,
+      "spacing_um": 0.2,
+      "exact_flux_m_s": 0.00272662171602865,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0027534156713833117,
+          "error_percent": 0.9826795993427284,
+          "concentration_bounds": [
+            0.0,
+            0.8727641471962768
+          ],
+          "peak_budget_error": 3.001499605621982e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241827e-18
+        },
+        "normal": {
+          "flux_m_s": 0.0027534156713833117,
+          "error_percent": 0.9826795993427284,
+          "concentration_bounds": [
+            0.0,
+            0.8727641471962768
+          ],
+          "peak_budget_error": 2.0065327552222424e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241827e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": 4000.0,
+      "spacing_um": 0.1,
+      "exact_flux_m_s": 0.00272662171602865,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.0027332195060631305,
+          "error_percent": 0.24197672877375176,
+          "concentration_bounds": [
+            0.0,
+            0.9367306874701777
+          ],
+          "peak_budget_error": 6.975092302512714e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241866e-18
+        },
+        "normal": {
+          "flux_m_s": 0.002733219506063131,
+          "error_percent": 0.24197672877375176,
+          "concentration_bounds": [
+            0.0,
+            0.9367306874701777
+          ],
+          "peak_budget_error": 6.974119350594384e-16,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241866e-18
+        }
+      }
+    },
+    {
+      "strain_s_inverse": 4000.0,
+      "spacing_um": 0.05,
+      "exact_flux_m_s": 0.00272662171602865,
+      "closures": {
+        "continuity": {
+          "flux_m_s": 0.002728227516262588,
+          "error_percent": 0.05889340000846399,
+          "concentration_bounds": [
+            0.0,
+            0.9684100553001805
+          ],
+          "peak_budget_error": 1.8419079374202942e-15,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241816e-18
+        },
+        "normal": {
+          "flux_m_s": 0.002728227516262588,
+          "error_percent": 0.05889340000846399,
+          "concentration_bounds": [
+            0.0,
+            0.9684100553001805
+          ],
+          "peak_budget_error": 1.543414621970532e-15,
+          "raw_normal_mismatch_rms_m_s": 2.4760211593241816e-18
+        }
+      }
+    }
+  ]
+}
