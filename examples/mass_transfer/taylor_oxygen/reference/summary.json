@@ -1,0 +1,1317 @@
+{
+  "run_id": "20261202T134926Z-5f190bcd",
+  "protocol_sha256": "1dc7ce464cf8159a01a99eef461a97e588cf487472206eb2233b1f893c7ef156",
+  "source_sha256": {
+    "Makefile": "d03483a1bcdb87f0509f0657ac384520c5761296f8d4b51ff22924e0725a051f",
+    "advection.h": "8ea2ea4321897f37fc4b1ceb7f261abd4da5e6b92f2596e385330da4c0b81d63",
+    "capillary3d.cpp": "363ccac77aac9631b740b90a5262e719eee2f9baebd8b91ea510a4bf2c1b71d2",
+    "carrier.h": "966faf91dc34db6fcb4e8148e89bae2a0a1f482ecabbbca61261a65d15643b9b",
+    "config.mk": "ca866b20bf00653bd9644be2ec839c58f9b437b7c7890e839e89eb7686da40ef",
+    "oxygen.h": "7fea4d12562400299d892a050bc97d8fba829cbb47f6659bbe3e42ebb57e2b46"
+  },
+  "vendor": {
+    "archive_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+    "original_files_checked": 2070,
+    "preexisting_vendor_config_ignored": true
+  },
+  "binary_sha256": "8dbac637b073856141cdecb6dd730c72153b789d1651aa8d49152d9e9225f546",
+  "runner_sha256": "5bd58795175d185a86d74b75bdc684d294b3f913657bc3c2c9cfda5b8f7b8be1",
+  "projection_sha256": "251d00029900491cf79771fc88b02d369ebae9eef85e99a650e81101c072db49",
+  "compiler": "g++-15 (Homebrew GCC 15.2.0) 15.2.0",
+  "film": [
+    {
+      "n": 16,
+      "thickness_m": 8e-06,
+      "dx_m": 5e-07,
+      "dt_s": 1e-05,
+      "native_args": [
+        "film",
+        16,
+        0.08000000000000002,
+        80,
+        40,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.1253283043385062,
+        0.17783007823497757
+      ],
+      "exact_fraction": [
+        0.12615662610100797,
+        0.178412411615277
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010500354779294338,
+      "exact_flux_per_initial_driving_force_m_s": 0.0010451157102853803,
+      "flux_relative_error": 0.004707390383319465,
+      "peak_balance_error_per_supplied": 4.439586016371915e-15
+    },
+    {
+      "n": 32,
+      "thickness_m": 8e-06,
+      "dx_m": 2.5e-07,
+      "dt_s": 2.5e-06,
+      "native_args": [
+        "film",
+        32,
+        0.08000000000000002,
+        320,
+        160,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.12595131183572628,
+        0.17826743046156335
+      ],
+      "exact_fraction": [
+        0.12615662610100797,
+        0.178412411615277
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010463223725167567,
+      "exact_flux_per_initial_driving_force_m_s": 0.0010451157102853803,
+      "flux_relative_error": 0.0011545728568629343,
+      "peak_balance_error_per_supplied": 1.439325602763863e-14
+    },
+    {
+      "n": 64,
+      "thickness_m": 8e-06,
+      "dx_m": 1.25e-07,
+      "dt_s": 6.25e-07,
+      "native_args": [
+        "film",
+        64,
+        0.08000000000000002,
+        1280,
+        640,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.1261054021625302,
+        0.17837620300670498
+      ],
+      "exact_fraction": [
+        0.12615662610100797,
+        0.178412411615277
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010454160168834469,
+      "exact_flux_per_initial_driving_force_m_s": 0.0010451157102853803,
+      "flux_relative_error": 0.0002873429182157494,
+      "peak_balance_error_per_supplied": 1.5076040618314627e-14
+    },
+    {
+      "n": 128,
+      "thickness_m": 8e-06,
+      "dx_m": 6.25e-08,
+      "dt_s": 1.5625e-07,
+      "native_args": [
+        "film",
+        128,
+        0.08000000000000002,
+        5120,
+        2560,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.12614382657344517,
+        0.17840336174129812
+      ],
+      "exact_fraction": [
+        0.12615662610100797,
+        0.178412411615277
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010451907033570194,
+      "exact_flux_per_initial_driving_force_m_s": 0.0010451157102853803,
+      "flux_relative_error": 7.17557595786289e-05,
+      "peak_balance_error_per_supplied": 4.273199429287669e-14
+    },
+    {
+      "n": 64,
+      "thickness_m": 4e-06,
+      "dx_m": 6.25e-08,
+      "dt_s": 1.5625e-07,
+      "native_args": [
+        "film",
+        64,
+        0.08000000000000002,
+        5120,
+        2560,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.2522876531232253,
+        0.35680530620318557
+      ],
+      "exact_fraction": [
+        0.2523132521777547,
+        0.3568234004524541
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010451765307996923,
+      "exact_flux_per_initial_driving_force_m_s": 0.001045101482746994,
+      "flux_relative_error": 7.18093447740209e-05,
+      "peak_balance_error_per_supplied": 7.937948916935445e-14
+    },
+    {
+      "n": 64,
+      "thickness_m": 1.2e-05,
+      "dx_m": 1.875e-07,
+      "dt_s": 1.4084507042253521e-06,
+      "native_args": [
+        "film",
+        64,
+        0.08012519561815336,
+        568,
+        284,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.08402726824397995,
+        0.11888709666144257
+      ],
+      "exact_fraction": [
+        0.08410441740067198,
+        0.11894160774351803
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010457948525238652,
+      "exact_flux_per_initial_driving_force_m_s": 0.0010451157102853814,
+      "flux_relative_error": 0.0006498249254125454,
+      "peak_balance_error_per_supplied": 1.2658808493086879e-14
+    },
+    {
+      "n": 64,
+      "thickness_m": 8e-06,
+      "dx_m": 1.25e-07,
+      "dt_s": 3.125e-07,
+      "native_args": [
+        "film",
+        64,
+        0.04000000000000001,
+        2560,
+        1280,
+        0.0
+      ],
+      "initial_deficit_normalized_to": 1,
+      "times_s": [
+        0.0004,
+        0.0008
+      ],
+      "concentration_fraction": [
+        0.12615422688754907,
+        0.17841071398938957
+      ],
+      "exact_fraction": [
+        0.12615662610100797,
+        0.178412411615277
+      ],
+      "flux_per_initial_driving_force_m_s": 0.0010451297420368542,
+      "exact_flux_per_initial_driving_force_m_s": 0.0010451157102853803,
+      "flux_relative_error": 1.3426026741036878e-05,
+      "peak_balance_error_per_supplied": 8.435418228446867e-15
+    }
+  ],
+  "bubble": [
+    {
+      "n": 16,
+      "drive": 1.0,
+      "width_cells": 4,
+      "native_args": [
+        "hydro",
+        16,
+        1.0,
+        1422,
+        17,
+        4
+      ],
+      "hydrodynamics_sha256": "e29550f13e841d8622b6ca4aed4ff118275881baaca0a65f1f5560126bafefff",
+      "hydro_history_sha256": "0ce015fae4fb1f467d90df1b46ba34eb4238bf5f0f5164c6ffef88c26a01a7ac",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.08479531630600552,
+        "max_cell_divergence": 1.6757428777935957e-15
+      },
+      "lattice_reference_speed": 0.0225,
+      "time_end": 1.9996874999999998,
+      "phase_gas_volume_relative_drift": 0.002865196348032395,
+      "min_phi": 0.0009236431076902196,
+      "max_phi": 1.0001328197747683,
+      "peak_lattice_speed": 0.025368281046593,
+      "bubble_speed_over_reference": 0.5579035234781867,
+      "previous_speed_over_reference": 0.5620830940374135,
+      "late_speed_relative_change": 0.007435858867779088,
+      "liquid_volume_fraction": 0.79638671875,
+      "area_times_width": 1.1316821130154382,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.23154039712503102,
+      "sherwood_width": 13.09430028589648,
+      "absorption": {
+        "native_args": [
+          "projected",
+          16,
+          0.12499999999999999,
+          8,
+          1,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.027690324316879008,
+          0.04529549519495581,
+          0.05910155845536374,
+          0.07047222445667495,
+          0.08024322971398287,
+          0.08885666768204249,
+          0.0965952520545305,
+          0.1036469556529288
+        ],
+        "min": 0.0,
+        "max": 0.989173194681128,
+        "peak_balance_error_per_liquid_capacity": 2.125964776523169e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.027690324316879088,
+          0.046007260455095664,
+          0.06040608717910955,
+          0.07235838923347411,
+          0.08266902803301611,
+          0.09178312049914175,
+          0.09998459406361576,
+          0.10746488372032491
+        ],
+        "wall_in_flight_change_per_liquid": 0.0038179280673958653,
+        "kla_times_width_over_reference": 0.23154039712503102,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          16,
+          0.12499999999999999,
+          8,
+          1,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999
+        ],
+        "min": 0.9999999999999206,
+        "max": 1.000000000000078,
+        "peak_balance_error_per_liquid_capacity": 1.2277183663732608e-16,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.0,
+          -7.837631694955912e-18,
+          -1.6635689692062072e-17,
+          -2.6261224613944417e-17,
+          -3.647492758132963e-17,
+          -4.70204721946405e-17,
+          -5.78627598182503e-17,
+          -6.895818305638032e-17
+        ],
+        "wall_in_flight_change_per_liquid": 2.6138911186760275e-17
+      },
+      "high_pe": {
+        "native_args": [
+          "projected",
+          16,
+          7.272727272727273e-06,
+          88,
+          11,
+          0.0
+        ],
+        "peclet": 100000,
+        "scalar_step_over_carrier": 2.0202020202020203,
+        "mean": [
+          0.0,
+          0.030373417784022954,
+          0.029702342349178124,
+          0.030550974402565056,
+          0.03028943879597506,
+          0.030967319770128975,
+          0.03082325548088704,
+          0.031444407289085236,
+          0.03135682080757729
+        ],
+        "min": -0.2116555495884791,
+        "max": 0.9677680728745588,
+        "peak_balance_error_per_liquid_capacity": 1.5770476416012033e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.03130045842335899,
+          0.027440073361924052,
+          0.03154504349295288,
+          0.02805730134660679,
+          0.0319697213399538,
+          0.028613502049727093,
+          0.03244852614763136,
+          0.02916217756622295
+        ],
+        "wall_in_flight_change_per_liquid": -0.00219464324135507,
+        "kla_times_width_over_reference": 0.007016667194042411,
+        "transfer_interval_reference_times": [
+          0.125,
+          0.25
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "drive": 1.0,
+      "width_cells": 4,
+      "native_args": [
+        "hydro",
+        24,
+        1.0,
+        3200,
+        40,
+        4
+      ],
+      "hydrodynamics_sha256": "426a73d712a2f23b1e22baef9142b7350557f54a318686fa428032fc9c96ad57",
+      "hydro_history_sha256": "0aebb1c36c16bc512eded07e133e7efd0575b34d2fa6f0982826794b6bbc3904",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.04879428238306917,
+        "max_cell_divergence": 5.048045315092509e-16
+      },
+      "lattice_reference_speed": 0.015,
+      "time_end": 2.0,
+      "phase_gas_volume_relative_drift": 0.002547435545229071,
+      "min_phi": 1.3396205544746742e-05,
+      "max_phi": 1.0001774311670735,
+      "peak_lattice_speed": 0.01674297936850596,
+      "bubble_speed_over_reference": 0.571345179662521,
+      "previous_speed_over_reference": 0.5739988182965472,
+      "late_speed_relative_change": 0.0046230733399441615,
+      "liquid_volume_fraction": 0.7932581018518519,
+      "area_times_width": 1.1308570384153653,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.2105455861371857,
+      "sherwood_width": 11.915668431141274,
+      "absorption": {
+        "native_args": [
+          "projected",
+          24,
+          0.12499999999999999,
+          18,
+          2,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.02950212727289312,
+          0.04595169601564906,
+          0.05809824479513508,
+          0.06799614369855783,
+          0.07238326357996909,
+          0.07648225974068709,
+          0.08398278955206571,
+          0.09074661982627762,
+          0.09693369970559376,
+          0.10265419351766795
+        ],
+        "min": 0.0,
+        "max": 0.9957875472562149,
+        "peak_balance_error_per_liquid_capacity": 2.9650223954388277e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.02969735811002628,
+          0.04654700497720644,
+          0.05910599039670032,
+          0.06939374362983729,
+          0.07396422533342742,
+          0.07823864519563213,
+          0.08606725667239773,
+          0.09313157934648485,
+          0.0995951650288991,
+          0.10557150755603446
+        ],
+        "wall_in_flight_change_per_liquid": 0.002917314038363545,
+        "kla_times_width_over_reference": 0.2105455861371857,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          24,
+          0.12499999999999999,
+          18,
+          2,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "min": 0.9999999999999731,
+        "max": 1.000000000000027,
+        "peak_balance_error_per_liquid_capacity": 4.650976191609895e-17,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          1.0019823542620003e-18,
+          5.170001152824549e-18,
+          1.0327030636395944e-17,
+          1.5616624252091045e-17,
+          1.8315364221101105e-17,
+          2.1072951275015724e-17,
+          2.6749163910890227e-17,
+          3.283477508368138e-17,
+          3.936237215761052e-17,
+          4.650976191609895e-17
+        ],
+        "wall_in_flight_change_per_liquid": 5.183605586431517e-18
+      },
+      "high_pe": {
+        "native_args": [
+          "projected",
+          24,
+          7.2e-06,
+          200,
+          25,
+          0.0
+        ],
+        "peclet": 100000,
+        "scalar_step_over_carrier": 2.0,
+        "mean": [
+          0.0,
+          0.019726560684045696,
+          0.019594942489694702,
+          0.020157464156633928,
+          0.02021827423919648,
+          0.020708480897576,
+          0.020814959793019557,
+          0.021276940759821256,
+          0.021403945318269963
+        ],
+        "min": -0.23158080325321762,
+        "max": 0.9836542901871438,
+        "peak_balance_error_per_liquid_capacity": 5.105851502635045e-16,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.02045105886077228,
+          0.018900263045004535,
+          0.02088896235735701,
+          0.019545875533378467,
+          0.02143597522280008,
+          0.02016055161419604,
+          0.022002475585494518,
+          0.020764242381007523
+        ],
+        "wall_in_flight_change_per_liquid": -0.0006397029372622254,
+        "kla_times_width_over_reference": 0.007684264508460907,
+        "transfer_interval_reference_times": [
+          0.125,
+          0.25
+        ]
+      },
+      "half_step": {
+        "native_args": [
+          "projected",
+          24,
+          0.06249999999999999,
+          36,
+          4,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 11.11111111111111,
+        "mean": [
+          0.0,
+          0.03578720694953187,
+          0.051110523624600425,
+          0.06250108181196165,
+          0.07190131317965665,
+          0.07610145675706213,
+          0.08004214937220071,
+          0.08728826169906835,
+          0.09385506069056776,
+          0.0998838323971214,
+          0.10547374924661419
+        ],
+        "min": -0.0011378360800202714,
+        "max": 0.9969382533715753,
+        "peak_balance_error_per_liquid_capacity": 1.7002226323495376e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.03591716724119635,
+          0.051659679377818964,
+          0.06349126950020917,
+          0.07330386976922769,
+          0.07769532944419216,
+          0.08181758310962518,
+          0.08940005063116338,
+          0.09627217848319361,
+          0.10258034347143086,
+          0.10842788759773828
+        ],
+        "wall_in_flight_change_per_liquid": 0.002954138351122467,
+        "kla_times_width_over_reference": 0.20502875446205057,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "unprojected_uniform": {
+        "native_args": [
+          "bubble",
+          24,
+          0.005625,
+          400,
+          50,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 1.0,
+        "mean": [
+          1.0,
+          0.9993373117292401,
+          0.998688641000527,
+          0.9981079881638466,
+          0.9975807124767309,
+          0.997092901881132,
+          0.9966351083284903,
+          0.9962009900443491,
+          0.995786145109471
+        ],
+        "min": 0.9461199014099093,
+        "max": 1.0721588032384488,
+        "peak_balance_error_per_liquid_capacity": 1.6153410908717213e-14,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          -0.0007732351909650668,
+          -0.0014706358890857788,
+          -0.002084813282663369,
+          -0.0026387470602437187,
+          -0.0031492452813653817,
+          -0.0036271323224906127,
+          -0.004079503616970495,
+          -0.004511211473351038
+        ],
+        "wall_in_flight_change_per_liquid": -0.0002973565828382331
+      }
+    },
+    {
+      "n": 32,
+      "drive": 1.0,
+      "width_cells": 4,
+      "native_args": [
+        "hydro",
+        32,
+        1.0,
+        5689,
+        71,
+        4
+      ],
+      "hydrodynamics_sha256": "689c0859d9de010d293b56d19ecc09725275572b49b29eaf3119c31c8dae1afa",
+      "hydro_history_sha256": "52fa9b3154ecac6e6e882a936d8f7ca0109d397421e41c4b0b372e3f453994e9",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.03785603543203823,
+        "max_cell_divergence": 5.403663627667754e-16
+      },
+      "lattice_reference_speed": 0.01125,
+      "time_end": 2.0000390625,
+      "phase_gas_volume_relative_drift": 0.002080618925843325,
+      "min_phi": 2.760951210989404e-07,
+      "max_phi": 1.0001249925671856,
+      "peak_lattice_speed": 0.012605579027125108,
+      "bubble_speed_over_reference": 0.5747036641268392,
+      "previous_speed_over_reference": 0.580029045999122,
+      "late_speed_relative_change": 0.009181233093438657,
+      "liquid_volume_fraction": 0.79296875,
+      "area_times_width": 1.1339010584169875,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.20989041120071522,
+      "sherwood_width": 11.846700571564197,
+      "absorption": {
+        "native_args": [
+          "projected",
+          32,
+          0.12499999999999999,
+          32,
+          4,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.03397607431171226,
+          0.05077561598753456,
+          0.06329462784742325,
+          0.07359890261861758,
+          0.0824636039943417,
+          0.09029147731374264,
+          0.09733054972376848,
+          0.10374845282434332
+        ],
+        "min": 0.0,
+        "max": 0.998749124414598,
+        "peak_balance_error_per_liquid_capacity": 4.777787361145501e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.03408306787520591,
+          0.05124819127709133,
+          0.06415888905343663,
+          0.07482175159886359,
+          0.08400467189853943,
+          0.09211450455415449,
+          0.09940512736748837,
+          0.10604952541298643
+        ],
+        "wall_in_flight_change_per_liquid": 0.0023010725886383272,
+        "kla_times_width_over_reference": 0.20989041120071522,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          32,
+          0.12499999999999999,
+          32,
+          4,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          0.9999999999999999,
+          0.9999999999999999,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "min": 0.9999999999999534,
+        "max": 1.000000000000041,
+        "peak_balance_error_per_liquid_capacity": 1.2831759699505504e-16,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          -2.1861628288306854e-18,
+          -6.3371082892037594e-18,
+          -1.169082384437356e-17,
+          -1.851488845415055e-17,
+          -2.6867651422645097e-17,
+          -3.659436024765144e-17,
+          -4.756603225692563e-17,
+          -5.956168782048446e-17
+        ],
+        "wall_in_flight_change_per_liquid": -2.187631575616072e-18
+      },
+      "high_pe": {
+        "native_args": [
+          "projected",
+          32,
+          7.1910112359550555e-06,
+          356,
+          44,
+          0.0
+        ],
+        "peclet": 100000,
+        "scalar_step_over_carrier": 1.9975031210986267,
+        "mean": [
+          0.0,
+          0.014244917168571803,
+          0.014601076142311504,
+          0.014914318582809102,
+          0.01521734529688837,
+          0.015230983956033096,
+          0.015515393324144438,
+          0.015810019761748232,
+          0.016101962002570403,
+          0.016391586071428575,
+          0.016417808463175546
+        ],
+        "min": -0.28703719170440833,
+        "max": 0.9938274580403508,
+        "peak_balance_error_per_liquid_capacity": 1.1485065771984378e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.014103636505716891,
+          0.014456126854635263,
+          0.014770588122178966,
+          0.015075349754212075,
+          0.015089066722900269,
+          0.015375061593960815,
+          0.01567123064393813,
+          0.015964638237632462,
+          0.016255700495230847,
+          0.01628205349232412
+        ],
+        "wall_in_flight_change_per_liquid": -0.0001357549708508477,
+        "kla_times_width_over_reference": 0.007649975116814391,
+        "transfer_interval_reference_times": [
+          0.125,
+          0.25
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "drive": 1.5,
+      "width_cells": 4,
+      "native_args": [
+        "hydro",
+        16,
+        1.5,
+        1422,
+        17,
+        4
+      ],
+      "hydrodynamics_sha256": "fdc2eed5ed62e09dbab938a683913e007745ff2dce4182a6162213d908bbbed9",
+      "hydro_history_sha256": "be93c087cd0efe4632fd3870aff0f02002e10fe38b597bc47b0f17c812f8ef58",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.06991616700213545,
+        "max_cell_divergence": 6.837803010031249e-16
+      },
+      "lattice_reference_speed": 0.0225,
+      "time_end": 1.9996874999999998,
+      "phase_gas_volume_relative_drift": 0.0028498938813741326,
+      "min_phi": 0.0009851543837282595,
+      "max_phi": 1.0001376619981854,
+      "peak_lattice_speed": 0.03534022346746939,
+      "bubble_speed_over_reference": 0.8503660647629668,
+      "previous_speed_over_reference": 0.8477217236631922,
+      "late_speed_relative_change": 0.003119350402332355,
+      "liquid_volume_fraction": 0.796630859375,
+      "area_times_width": 1.1290492413794178,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.2307731753793402,
+      "sherwood_width": 13.081345509991337,
+      "absorption": {
+        "native_args": [
+          "projected",
+          16,
+          0.12499999999999999,
+          8,
+          1,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.026932660358700258,
+          0.04403420841024539,
+          0.05756852743156078,
+          0.06878697001292743,
+          0.07848262733210078,
+          0.08706995230023508,
+          0.09481728809195683,
+          0.10190373509708306
+        ],
+        "min": 0.0,
+        "max": 0.982035138771615,
+        "peak_balance_error_per_liquid_capacity": 1.236862623082246e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.026932660358700188,
+          0.044673243770324216,
+          0.05875691313328807,
+          0.07052012392187647,
+          0.08072753590270883,
+          0.0897946533367485,
+          0.09799009881336722,
+          0.1054953734880388
+        ],
+        "wall_in_flight_change_per_liquid": 0.0035916383909569615,
+        "kla_times_width_over_reference": 0.2307731753793402,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          16,
+          0.12499999999999999,
+          8,
+          1,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "min": 0.9999999999999695,
+        "max": 1.0000000000000338,
+        "peak_balance_error_per_liquid_capacity": 8.188660360335754e-17,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.0,
+          6.719860476968079e-18,
+          1.5396136029509144e-17,
+          2.588315879601803e-17,
+          3.7820480564201674e-17,
+          5.128253016845687e-17,
+          6.602050264808575e-17,
+          8.188660360335754e-17
+        ],
+        "wall_in_flight_change_per_liquid": 8.710300162551029e-18
+      }
+    },
+    {
+      "n": 24,
+      "drive": 1.5,
+      "width_cells": 4,
+      "native_args": [
+        "hydro",
+        24,
+        1.5,
+        3200,
+        40,
+        4
+      ],
+      "hydrodynamics_sha256": "99c521ab02bc1174c98442f70f7f96c073bcb14f0a9ed3c9b6db39070e4db844",
+      "hydro_history_sha256": "2bd0a9730a3ccc12f6c3d83adfef2fa216c0989c5d965592cb16eeea843444e4",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.04703598316477336,
+        "max_cell_divergence": 7.216449660063518e-16
+      },
+      "lattice_reference_speed": 0.015,
+      "time_end": 2.0,
+      "phase_gas_volume_relative_drift": 0.0024750089892515703,
+      "min_phi": 1.5231754397437847e-05,
+      "max_phi": 1.000177602665961,
+      "peak_lattice_speed": 0.02385635355191869,
+      "bubble_speed_over_reference": 0.86977562655821,
+      "previous_speed_over_reference": 0.866426510943417,
+      "late_speed_relative_change": 0.003865435293693986,
+      "liquid_volume_fraction": 0.7946325231481481,
+      "area_times_width": 1.1473854788382305,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.22631538279411242,
+      "sherwood_width": 12.623642852347198,
+      "absorption": {
+        "native_args": [
+          "projected",
+          24,
+          0.12499999999999999,
+          18,
+          2,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.02994940295412358,
+          0.04684522846164907,
+          0.05944290212049401,
+          0.06980735580295609,
+          0.07443148122645946,
+          0.07876857234257884,
+          0.0867449707297983,
+          0.09397975864254292,
+          0.10062945994533253,
+          0.10680267236753398
+        ],
+        "min": 0.0,
+        "max": 0.9964423059797787,
+        "peak_balance_error_per_liquid_capacity": 2.1940473005901318e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.030030999995683854,
+          0.047204812967764104,
+          0.06014782021939833,
+          0.07086957503677183,
+          0.07566913129697833,
+          0.08017760572322352,
+          0.08848225781013558,
+          0.09602479129131418,
+          0.10296229075395992,
+          0.10940485422066352
+        ],
+        "wall_in_flight_change_per_liquid": 0.002602181853127366,
+        "kla_times_width_over_reference": 0.22631538279411242,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          24,
+          0.12499999999999999,
+          18,
+          2,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "min": 0.9999999999999452,
+        "max": 1.0000000000000446,
+        "peak_balance_error_per_liquid_capacity": 4.3245069185466067e-17,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          2.0892482100294182e-18,
+          7.767328984014131e-18,
+          1.393116391476759e-17,
+          1.994118722370936e-17,
+          2.2874978096417335e-17,
+          2.5717176832933544e-17,
+          3.095624702310255e-17,
+          3.564197437669234e-17,
+          3.976393634027419e-17,
+          4.3245069185466067e-17
+        ],
+        "wall_in_flight_change_per_liquid": 0.0
+      }
+    },
+    {
+      "n": 32,
+      "drive": 1.5,
+      "width_cells": 4,
+      "native_args": [
+        "hydro",
+        32,
+        1.5,
+        5689,
+        71,
+        4
+      ],
+      "hydrodynamics_sha256": "3fab8bcc071cd6978b4a09bc9b7f717e6e76fb78266813236a20db0a66d54c8d",
+      "hydro_history_sha256": "17892f9bccff75b2b3ee05c3c3a5c3dd2cffe309dc86d09a1fdf7ced3ec44b3b",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.03136675588575627,
+        "max_cell_divergence": 8.257283745649602e-16
+      },
+      "lattice_reference_speed": 0.01125,
+      "time_end": 2.0000390625,
+      "phase_gas_volume_relative_drift": 0.00197214654658473,
+      "min_phi": 3.285701229982507e-07,
+      "max_phi": 1.0001278198979897,
+      "peak_lattice_speed": 0.01802720298540644,
+      "bubble_speed_over_reference": 0.8784468073277977,
+      "previous_speed_over_reference": 0.8779089427646355,
+      "late_speed_relative_change": 0.0006126655476004217,
+      "liquid_volume_fraction": 0.79229736328125,
+      "area_times_width": 1.1515601176923758,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.22226351080634196,
+      "sherwood_width": 12.35268960174763,
+      "absorption": {
+        "native_args": [
+          "projected",
+          32,
+          0.12499999999999999,
+          32,
+          4,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.03449957345708069,
+          0.05150766808238997,
+          0.06430198200388197,
+          0.07495084759880283,
+          0.08420965335708301,
+          0.09246424823626556,
+          0.09995024695573994,
+          0.10682674953925872
+        ],
+        "min": 0.0,
+        "max": 0.9981926504010233,
+        "peak_balance_error_per_liquid_capacity": 1.348722980442868e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.03458255821901672,
+          0.05188974439440548,
+          0.06502393735967725,
+          0.07599935805945256,
+          0.0855592770650774,
+          0.09408885086087411,
+          0.10182608400938283,
+          0.1089331007449397
+        ],
+        "wall_in_flight_change_per_liquid": 0.0021063512056796307,
+        "kla_times_width_over_reference": 0.22226351080634196,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          32,
+          0.12499999999999999,
+          32,
+          4,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "min": 0.999999999999946,
+        "max": 1.0000000000000533,
+        "peak_balance_error_per_liquid_capacity": 1.764426656548825e-16,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          -4.844824350825296e-18,
+          -1.7105220722714376e-17,
+          -3.523823269831664e-17,
+          -5.802724194889833e-17,
+          -8.422609668234145e-17,
+          -1.1305022240304011e-16,
+          -1.4397469854912416e-16,
+          -1.764426656548825e-16
+        ],
+        "wall_in_flight_change_per_liquid": 0.0
+      }
+    },
+    {
+      "n": 24,
+      "drive": 1.0,
+      "width_cells": 3,
+      "native_args": [
+        "hydro",
+        24,
+        1.0,
+        3200,
+        40,
+        3
+      ],
+      "hydrodynamics_sha256": "15b852b4aba8de7736b6ad0e75333676af11a549b74b8da527b395e50c296aff",
+      "hydro_history_sha256": "fd8c172f95a5d39e8b61da611cd13ba76911160b7367577d607213c98d4cb419",
+      "carrier_run": "20261202T133209Z-3d5cfe04",
+      "projection": {
+        "rms_relative_change": 0.04618637330183333,
+        "max_cell_divergence": 1.2437967322753707e-15
+      },
+      "lattice_reference_speed": 0.015,
+      "time_end": 2.0,
+      "phase_gas_volume_relative_drift": 0.002344931269283146,
+      "min_phi": -3.8204823682441713e-07,
+      "max_phi": 1.0001595081050452,
+      "peak_lattice_speed": 0.016387809322108544,
+      "bubble_speed_over_reference": 0.575996031397564,
+      "previous_speed_over_reference": 0.5815944351594015,
+      "late_speed_relative_change": 0.009625958268158263,
+      "liquid_volume_fraction": 0.7920283564814815,
+      "area_times_width": 1.1283874612079066,
+      "open_edges": 0,
+      "transfer_interval_reference_times": [
+        0.12499999999999999,
+        0.24999999999999997
+      ],
+      "kla_times_width_over_reference": 0.20280088176940397,
+      "sherwood_width": 11.502481974895336,
+      "absorption": {
+        "native_args": [
+          "projected",
+          24,
+          0.12499999999999999,
+          18,
+          2,
+          0.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          0.0,
+          0.02927240833119568,
+          0.045475388264819484,
+          0.057373522813023686,
+          0.06701991223059067,
+          0.07128092339209191,
+          0.0752545937903033,
+          0.0825103306726083,
+          0.08904190977658474,
+          0.09501297124263546,
+          0.10053536998200048
+        ],
+        "min": 0.0,
+        "max": 0.9939588338312286,
+        "peak_balance_error_per_liquid_capacity": 3.2395920512507262e-15,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          0.02956636485163017,
+          0.04626954492161083,
+          0.05862526435018732,
+          0.06867447570095832,
+          0.07311833454215105,
+          0.07726400390494072,
+          0.08483559945875309,
+          0.09165186297572922,
+          0.09788255118133299,
+          0.10364415887267744
+        ],
+        "wall_in_flight_change_per_liquid": 0.00310878889067525,
+        "kla_times_width_over_reference": 0.20280088176940397,
+        "transfer_interval_reference_times": [
+          0.12499999999999999,
+          0.24999999999999997
+        ]
+      },
+      "uniform": {
+        "native_args": [
+          "projected",
+          24,
+          0.12499999999999999,
+          18,
+          2,
+          1.0
+        ],
+        "peclet": 64.0,
+        "scalar_step_over_carrier": 22.22222222222222,
+        "mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0000000000000002
+        ],
+        "min": 0.9999999999999286,
+        "max": 1.0000000000000688,
+        "peak_balance_error_per_liquid_capacity": 6.693228287603402e-16,
+        "supplied_per_liquid_capacity": [
+          0.0,
+          -8.829994407081872e-18,
+          -4.435752411811368e-17,
+          -9.321116503239777e-17,
+          -1.5011529176833986e-16,
+          -1.808482099321975e-16,
+          -2.128993214762841e-16,
+          -2.804104686953475e-16,
+          -3.517285330466395e-16,
+          -4.2616906796734886e-16,
+          -5.031899030551747e-16
+        ],
+        "wall_in_flight_change_per_liquid": 5.19165392828642e-18
+      }
+    }
+  ]
+}

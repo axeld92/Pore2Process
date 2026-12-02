@@ -1,0 +1,22 @@
+schema_version = 1
+id = "mass_transfer/taylor_oxygen"
+title = "Oxygen transfer around a Taylor bubble in a square channel"
+area = "mass_transfer"
+status = "in_progress"
+readme = "README.md"
+report = "REPORT.md"
+prerequisites = []
+run_module = "examples.mass_transfer.taylor_oxygen.run"
+check_module = "examples.mass_transfer.taylor_oxygen.check"
+reference_files = ["reference/summary.json", "reference/verification.png"]
+protocol_files = ["protocol.toml"]
+
+[validation]
+planar_film_flux = "passed"
+reduced_peclet_conservation = "passed"
+reduced_peclet_refinement = "passed"
+reduced_peclet_baseline_bounds = "passed"
+half_step_concentration_bounds = "failed"
+oxygen_peclet_concentration_bounds = "failed"
+matched_experimental_transfer = "not_assessed"
+scope = "Transient liquid-side uptake in a closed laminar unit cell using one-way coupling to a developed bubble snapshot. Mesh, interface-width and time-step checks apply to the two reduced-property scenarios specified in the protocol."

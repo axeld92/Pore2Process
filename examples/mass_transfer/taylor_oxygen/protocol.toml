@@ -1,0 +1,48 @@
+schema_version = 1
+source = "literature/sources/yue2009/evidence.toml"
+
+[film]
+diameter_m = 0.0004
+diffusivity_m2_s = 2.0e-9
+thickness_m = 8.0e-6
+thickness_sensitivity_m = [4.0e-6, 12.0e-6]
+oxygen_diffusivity_source = "Weiner et al. (2019), numerical oxygen transport, doi:10.1016/j.cesx.2019.100007. Independent room-temperature property choice."
+contact_length_m = 0.0004
+bubble_speeds_m_s = [1.0, 0.5]
+geometry_scope = "Illustrative flat film and body length. Speeds are scenarios within the published range. Gas pressure fixes interfacial saturation, the initially stripped liquid is at rest, and the solid wall is impermeable."
+resolutions = [16, 32, 64, 128]
+lattice_diffusivity = 0.08
+time_step_control_lattice_diffusivity = 0.04
+fine_flux_relative_tolerance = 0.01
+balance_relative_tolerance = 1.0e-9
+
+[advection]
+method = "Project the bubble-frame face velocities onto a divergence-free liquid graph with zero boundary penetration and the same net axial flux. Advect on those faces using minmod reconstruction. Stock OpenLB TRT handles diffusion and interfacial oxygen."
+baseline_lattice_diffusivity = 0.125
+time_step_control_lattice_diffusivity = 0.0625
+high_pe_max_scalar_step_over_carrier_step = 2.0
+high_peclet_control = 100000
+high_peclet_basis = "0.5 m/s times 400 µm divided by 2e-9 m²/s. Scalar sensitivity on the reduced-contrast carrier."
+
+[bubble]
+period_over_width = 4
+initial_bubble_length_over_width = 1.8
+initial_bubble_radius_over_width = 0.42
+reference_reynolds = 8.0
+reference_capillary = 0.08
+gas_to_liquid_density = 0.2
+gas_to_liquid_kinematic_viscosity = 1.0
+liquid_contact_angle_deg = 60.0
+reference_peclet = 64.0
+lattice_kinematic_viscosity = 0.045
+resolutions = [16, 24, 32]
+base_interface_width_cells = 4
+width_control_cells = 3
+acceleration_factors = [1.0, 1.5]
+carrier_end_reference_advection_times = 2.0
+oxygen_end_reference_advection_times = 0.25
+scope = "Numerical startup at reduced contrasts and Pe. Constant acceleration; bubble-frame oxygen uses the terminal saved shape and velocity. Each run starts from rest. Speeds, hold-up and transfer are outcomes. Gas is an undepleted Henry reservoir."
+refinement_relative_tolerance = 0.10
+speed_stationarity_relative_tolerance = 0.05
+equilibrium_max_absolute_tolerance = 0.02
+balance_relative_tolerance = 1.0e-9

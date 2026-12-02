@@ -1,0 +1,50 @@
+doi = "10.1016/j.ces.2009.05.026"
+specimen = "Horizontal square PMMA main channel of SMC I, filtered air and nitrogen-stripped deionized water. SMC II is the outlet correction."
+source_url = "https://doi.org/10.1016/j.ces.2009.05.026"
+
+[channel]
+location = "Sections 2.1–2.2 and Figs. 1–2"
+hydraulic_diameter_m = 0.0004
+main_length_m = 0.048
+ambient_pressure_Pa = 100000
+temperature_range_degC = [24, 26]
+uncertainty = "Nominal channel size and ambient conditions. No individual-run uncertainty assigned."
+uptake_measurement = "Inlet and separator oxygen electrodes, two-contactor outlet correction, Eq. 35. The 200 µm contactor had hydrodynamic measurements only."
+
+[identified_image]
+location = "Fig. 6 caption, SMC I, film-width image"
+superficial_gas_m_s = 0.65
+superficial_liquid_m_s = 0.36
+uncertainty = "Uncertainty of these velocities is unavailable in the caption."
+matched_kla = "No point in the kLa parity plot is identified with this image."
+
+[image_precision]
+location = "Section 2.3, image analysis"
+bubble_speed_standard_deviation_upper_percent = 3
+bubble_and_slug_length_standard_deviation_upper_percent = 5
+meaning = "Repeatability for image-derived quantities at a fixed operating condition."
+
+[film]
+location = "Section 3.1, Fig. 6 and discussion of Eq. 9"
+assumed_flat_film_thickness_over_diameter = 0.02
+uncertainty = "Authors adopted an earlier estimate because the flat film thickness was below their direct imaging capability."
+
+[transfer]
+location = "Section 3.3, Eqs. 33–38, Figs. 11–12 and text below Eq. 38"
+bubble_speed_range_m_s = [0.4, 2.0]
+bubble_length_over_diameter_range = [1.4, 6.3]
+slug_length_over_diameter_range = [1.0, 3.2]
+volume_basis = "Total main-channel volume, using superficial liquid velocity in Eq. 33."
+rate_definition = "kLa = j_L/L times log((Cstar-Cin)/(Cstar-Cout)), s^-1, with outlet correction in Eq. 35."
+uncertainty = "The 10.8% statistic describes the fit of Eq. 38. Individual experimental kLa error bars are unavailable in the parity plots."
+pairing = "Figs. 11 and 12 show measured versus correlated kLa without individual flow or bubble-length labels. Aggregate bounds, fit coefficients and points from unrelated figures cannot define two matched observations."
+
+[measured_range]
+location = "Fig. 12, horizontal measured-kLa axis, red circle centres, 400 µm SMC I"
+published_figure = "https://ars.els-cdn.com/content/image/1-s2.0-S0009250909003388-gr12.jpg"
+figure_sha256 = "a5cd1dee1b042d3c46bde7c0d04e0c6caa9da1d1a25b1056ef5c8c837bd40de1"
+figure_pixels = [383, 345]
+x_pixels_at_zero_and_ten = [47, 376]
+leftmost_and_rightmost_marker_centres_x_pixels = [149.5, 304.0]
+measured_kla_range_s_inverse_approx = [3.1, 7.8]
+reading = "Pixel coordinates start at the top left. Red circle edge extents are x=146–153 in y=216–232 and x=300–308 in y=100–113. Scale is 10/329 s^-1 per pixel; values are rounded to 0.1 s^-1. Pointwise experimental uncertainty and corresponding flow conditions are unreported here."
