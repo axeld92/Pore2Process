@@ -1,0 +1,53 @@
+diffusivity_m2_s = 2e-9
+property_source = "Weiner et al. (2019), numerical dissolved oxygen diffusivity, doi:10.1016/j.cesx.2019.100007"
+length_m = 125e-6
+thickness_m = 8e-6
+station_interval_m = [50e-6, 100e-6]
+outlet_transits = 2.0
+window_transits = 0.2
+span_planes = 3
+assumptions = "Synthetic plug velocity and flat 8 µm film. Fixed gas saturation, impermeable opposite wall, stripped liquid at the advective inlet, zero molecular flux at axial boundaries, freely advected outlet."
+normalization = "c=(C-C0)/(Cstar-C0); all fluxes per unit initial concentration difference."
+[acceptance]
+relative_flux_error = 0.02
+relative_stationarity = 0.002
+concentration_bound_tolerance = 1e-11
+balance_per_liquid_capacity = 1e-9
+profile_max_absolute_error = 0.02
+
+[[cases]]
+id = "coarse"
+dx_m = 0.2e-6
+lattice_diffusivity = 0.125
+velocity_m_s = 0.5
+
+[[cases]]
+id = "fine"
+dx_m = 0.1e-6
+lattice_diffusivity = 0.125
+velocity_m_s = 0.5
+
+[[cases]]
+id = "time_step"
+dx_m = 0.1e-6
+lattice_diffusivity = 0.1
+velocity_m_s = 0.5
+
+[[cases]]
+id = "time_step_long"
+dx_m = 0.1e-6
+lattice_diffusivity = 0.15625
+velocity_m_s = 0.5
+
+[[cases]]
+id = "velocity"
+dx_m = 0.2e-6
+lattice_diffusivity = 0.125
+velocity_m_s = 0.25
+
+[[cases]]
+id = "saturated"
+dx_m = 0.2e-6
+lattice_diffusivity = 0.125
+velocity_m_s = 0.5
+initial = 1.0

@@ -1,0 +1,673 @@
+{
+  "run_id": "20261202T144830Z-022a8dfe",
+  "protocol_sha256": "04af087cf0e657a0ccb91c2392b2428b61567399b943b2b42be52d7863ee5802",
+  "runner_sha256": "524d3f30c4fc9dd5db68d25153e4abe069898607eb2a354a4c70d838fbebc533",
+  "native_sha256": {
+    "Makefile": "d03483a1bcdb87f0509f0657ac384520c5761296f8d4b51ff22924e0725a051f",
+    "config.mk": "ca866b20bf00653bd9644be2ec839c58f9b437b7c7890e839e89eb7686da40ef",
+    "capillary3d.cpp": "f3f0f4b362af9932cbd8fb9a33f220293269c9a9c7fa983310ee1a540afa096c"
+  },
+  "binary_sha256": "13928932c45463a948902ab7fd3aa582e0636986d4f9f18c677016cfe8c1cf91",
+  "vendor": {
+    "archive_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+    "original_files_checked": 2070,
+    "preexisting_vendor_config_ignored": true
+  },
+  "diffusivity_m2_s": 2e-09,
+  "cases": [
+    {
+      "id": "coarse",
+      "dx_m": 2e-07,
+      "lattice_diffusivity": 0.125,
+      "velocity_m_s": 0.5,
+      "initial_concentration": 0.0,
+      "dt_s": 2.4999999999999994e-06,
+      "length_m": 0.000125,
+      "thickness_m": 8e-06,
+      "station_interval_m": [
+        5e-05,
+        0.0001
+      ],
+      "exposure_interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "analysis_window_s": [
+        0.0004499999999999999,
+        0.0004999999999999999
+      ],
+      "measurement_time_s": 0.0004999999999999999,
+      "native_args": [
+        625,
+        40,
+        0.125,
+        6.249999999999999,
+        200,
+        20,
+        250,
+        500,
+        0.0
+      ],
+      "axial_courant": 6.249999999999999,
+      "initial_inventory_per_liquid_capacity": 0.0,
+      "cumulative_gas_per_liquid_capacity": 0.23085088831943704,
+      "cumulative_advective_in_per_liquid_capacity": 0.0,
+      "cumulative_advective_out_per_liquid_capacity": 0.16557827564041447,
+      "final_liquid_inventory_per_capacity": 0.06525279862624031,
+      "wall_packet_change_per_liquid_capacity": 1.9814052780349624e-05,
+      "maximum_balance_error_per_liquid_capacity": 1.634665143986543e-14,
+      "concentration_bounds": [
+        -2.220446049250313e-16,
+        0.9202668947381996
+      ],
+      "numerical_flux_per_concentration_m_s": 0.0021045774517415073,
+      "previous_window_flux_m_s": 0.0021045774517415073,
+      "raw_sha256": {
+        "history.csv": "c2c1e8c5243dcfe1f20b24e7f189257f9cda7c15ce7a6dac6bd894aec1b4191a",
+        "flux.csv": "67a3f52aa87dfabb374e616a30dbdaa9a28c3bf76d40c1b028fad1669bc16590",
+        "transects.csv": "3b06e17637f9737a33cd02a8b4575f8b7195951f01122d53c06da64716c2392f"
+      },
+      "analytical_flux_per_concentration_m_s": 0.0020902314205707563,
+      "flux_relative_error": 0.006863369782678763,
+      "window_relative_change": 0.0,
+      "local_flux": [
+        {
+          "x_m": [
+            4.9999999999999996e-05,
+            5.9999999999999995e-05
+          ],
+          "flux_m_s": 0.002429714618076896,
+          "analytical_m_s": 0.0024082067375051706,
+          "relative_error": 0.00893107731855558
+        },
+        {
+          "x_m": [
+            5.9999999999999995e-05,
+            7e-05
+          ],
+          "flux_m_s": 0.0022311846602729854,
+          "analytical_m_s": 0.002214574649502495,
+          "relative_error": 0.007500316493834092
+        },
+        {
+          "x_m": [
+            7e-05,
+            7.999999999999999e-05
+          ],
+          "flux_m_s": 0.0020746038280257924,
+          "analytical_m_s": 0.0020612758249053177,
+          "relative_error": 0.00646589988561419
+        },
+        {
+          "x_m": [
+            7.999999999999999e-05,
+            8.999999999999999e-05
+          ],
+          "flux_m_s": 0.001946994489802448,
+          "analytical_m_s": 0.0019359925807507668,
+          "relative_error": 0.0056828260402810304
+        },
+        {
+          "x_m": [
+            8.999999999999999e-05,
+            9.999999999999999e-05
+          ],
+          "flux_m_s": 0.0018403896625294137,
+          "analytical_m_s": 0.0018311073101900325,
+          "relative_error": 0.005069256338896766
+        }
+      ],
+      "concentration_transects": [
+        {
+          "x_m": 5.01e-05,
+          "max_absolute_error": 0.008026816700264616,
+          "rms_saturation_error": 0.0024405277413738296
+        },
+        {
+          "x_m": 7.51e-05,
+          "max_absolute_error": 0.005444687924651248,
+          "rms_saturation_error": 0.0017945747811201492
+        },
+        {
+          "x_m": 9.989999999999999e-05,
+          "max_absolute_error": 0.004062119575622525,
+          "rms_saturation_error": 0.0014460906707753902
+        }
+      ]
+    },
+    {
+      "id": "fine",
+      "dx_m": 1e-07,
+      "lattice_diffusivity": 0.125,
+      "velocity_m_s": 0.5,
+      "initial_concentration": 0.0,
+      "dt_s": 6.249999999999998e-07,
+      "length_m": 0.000125,
+      "thickness_m": 8e-06,
+      "station_interval_m": [
+        5e-05,
+        0.0001
+      ],
+      "exposure_interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "analysis_window_s": [
+        0.0004499999999999999,
+        0.0004999999999999999
+      ],
+      "measurement_time_s": 0.0004999999999999999,
+      "native_args": [
+        1250,
+        80,
+        0.125,
+        3.1249999999999996,
+        800,
+        80,
+        500,
+        1000,
+        0.0
+      ],
+      "axial_courant": 3.1249999999999996,
+      "initial_inventory_per_liquid_capacity": 0.0,
+      "cumulative_gas_per_liquid_capacity": 0.23224804496473042,
+      "cumulative_advective_in_per_liquid_capacity": 0.0,
+      "cumulative_advective_out_per_liquid_capacity": 0.16605669625858283,
+      "final_liquid_inventory_per_capacity": 0.06618139263587473,
+      "wall_packet_change_per_liquid_capacity": 9.95607026623568e-06,
+      "maximum_balance_error_per_liquid_capacity": 4.6435767823519806e-14,
+      "concentration_bounds": [
+        -2.220446049250313e-16,
+        0.9601077003019327
+      ],
+      "numerical_flux_per_concentration_m_s": 0.0020937645573997333,
+      "previous_window_flux_m_s": 0.002093764557399733,
+      "raw_sha256": {
+        "history.csv": "61c01b8c8e9195a59005943b64b166320f38c5fbbb84318e860a055c0b4f0bc7",
+        "flux.csv": "3f6c2275d2acde35a9216b8812f4d27f46f9a12c211643feb4185d9a95f0b2c7",
+        "transects.csv": "10e78e2897f61e4431b0f3eee94138f5185b4767f7147c3a67d4c5170797195b"
+      },
+      "analytical_flux_per_concentration_m_s": 0.0020902314205707563,
+      "flux_relative_error": 0.0016903089266604443,
+      "window_relative_change": 2.220446049250313e-16,
+      "local_flux": [
+        {
+          "x_m": [
+            4.9999999999999996e-05,
+            5.9999999999999995e-05
+          ],
+          "flux_m_s": 0.0024134716691840905,
+          "analytical_m_s": 0.0024082067375051706,
+          "relative_error": 0.002186245722563651
+        },
+        {
+          "x_m": [
+            5.9999999999999995e-05,
+            7e-05
+          ],
+          "flux_m_s": 0.002218660505057986,
+          "analytical_m_s": 0.002214574649502495,
+          "relative_error": 0.00184498434334035
+        },
+        {
+          "x_m": [
+            7e-05,
+            7.999999999999999e-05
+          ],
+          "flux_m_s": 0.0020645657983701313,
+          "analytical_m_s": 0.0020612758249053177,
+          "relative_error": 0.001596085989590712
+        },
+        {
+          "x_m": [
+            7.999999999999999e-05,
+            8.999999999999999e-05
+          ],
+          "flux_m_s": 0.0019387154868058328,
+          "analytical_m_s": 0.0019359925807507668,
+          "relative_error": 0.0014064651291225694
+        },
+        {
+          "x_m": [
+            8.999999999999999e-05,
+            9.999999999999999e-05
+          ],
+          "flux_m_s": 0.0018334093275806243,
+          "analytical_m_s": 0.0018311073101900325,
+          "relative_error": 0.0012571723010339486
+        }
+      ],
+      "concentration_transects": [
+        {
+          "x_m": 5.005e-05,
+          "max_absolute_error": 0.0020214278422087117,
+          "rms_saturation_error": 0.0006041937445957203
+        },
+        {
+          "x_m": 7.505e-05,
+          "max_absolute_error": 0.001351323948489025,
+          "rms_saturation_error": 0.00044546383918199863
+        },
+        {
+          "x_m": 9.994999999999999e-05,
+          "max_absolute_error": 0.0010149611096610944,
+          "rms_saturation_error": 0.0003591598263397238
+        }
+      ]
+    },
+    {
+      "id": "time_step",
+      "dx_m": 1e-07,
+      "lattice_diffusivity": 0.1,
+      "velocity_m_s": 0.5,
+      "initial_concentration": 0.0,
+      "dt_s": 4.999999999999999e-07,
+      "length_m": 0.000125,
+      "thickness_m": 8e-06,
+      "station_interval_m": [
+        5e-05,
+        0.0001
+      ],
+      "exposure_interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "analysis_window_s": [
+        0.0004499999999999999,
+        0.0004999999999999999
+      ],
+      "measurement_time_s": 0.0004999999999999999,
+      "native_args": [
+        1250,
+        80,
+        0.1,
+        2.4999999999999996,
+        1000,
+        100,
+        500,
+        1000,
+        0.0
+      ],
+      "axial_courant": 2.4999999999999996,
+      "initial_inventory_per_liquid_capacity": 0.0,
+      "cumulative_gas_per_liquid_capacity": 0.23236318691886176,
+      "cumulative_advective_in_per_liquid_capacity": 0.0,
+      "cumulative_advective_out_per_liquid_capacity": 0.16610834338533242,
+      "final_liquid_inventory_per_capacity": 0.06624488365604277,
+      "wall_packet_change_per_liquid_capacity": 9.959877480809895e-06,
+      "maximum_balance_error_per_liquid_capacity": 4.830629526016613e-14,
+      "concentration_bounds": [
+        -0.013985339506172867,
+        0.960125184595993
+      ],
+      "numerical_flux_per_concentration_m_s": 0.002093086486568292,
+      "previous_window_flux_m_s": 0.002093086486568292,
+      "raw_sha256": {
+        "history.csv": "72cb1a4484e6a42657fd9c9c36bb98bec05c3bc7ee9f7c600edc726a1051c08f",
+        "flux.csv": "e076155aaeb3ae2dc11c65a9137defe88197b5cbff6967c19febc3bbcd2bcf7a",
+        "transects.csv": "dd493ceabe0b7c05b81cabba67ef5e1543439cda653be4c63d339a66079518c9"
+      },
+      "analytical_flux_per_concentration_m_s": 0.0020902314205707563,
+      "flux_relative_error": 0.001365909042146063,
+      "window_relative_change": 0.0,
+      "local_flux": [
+        {
+          "x_m": [
+            4.9999999999999996e-05,
+            5.9999999999999995e-05
+          ],
+          "flux_m_s": 0.0024124596777335464,
+          "analytical_m_s": 0.0024082067375051706,
+          "relative_error": 0.0017660195705546666
+        },
+        {
+          "x_m": [
+            5.9999999999999995e-05,
+            7e-05
+          ],
+          "flux_m_s": 0.0022178761111348046,
+          "analytical_m_s": 0.002214574649502495,
+          "relative_error": 0.0014907881443739779
+        },
+        {
+          "x_m": [
+            7e-05,
+            7.999999999999999e-05
+          ],
+          "flux_m_s": 0.0020639347586048364,
+          "analytical_m_s": 0.0020612758249053177,
+          "relative_error": 0.001289945609118437
+        },
+        {
+          "x_m": [
+            7.999999999999999e-05,
+            8.999999999999999e-05
+          ],
+          "flux_m_s": 0.001938193567706397,
+          "analytical_m_s": 0.0019359925807507668,
+          "relative_error": 0.0011368777843026034
+        },
+        {
+          "x_m": [
+            8.999999999999999e-05,
+            9.999999999999999e-05
+          ],
+          "flux_m_s": 0.0018329683176618729,
+          "analytical_m_s": 0.0018311073101900325,
+          "relative_error": 0.001016329005669947
+        }
+      ],
+      "concentration_transects": [
+        {
+          "x_m": 5.005e-05,
+          "max_absolute_error": 0.0014180178156628642,
+          "rms_saturation_error": 0.00044938466139409796
+        },
+        {
+          "x_m": 7.505e-05,
+          "max_absolute_error": 0.0009441897993829329,
+          "rms_saturation_error": 0.0003313953648201688
+        },
+        {
+          "x_m": 9.994999999999999e-05,
+          "max_absolute_error": 0.0007095496468080276,
+          "rms_saturation_error": 0.00026721900973252654
+        }
+      ]
+    },
+    {
+      "id": "time_step_long",
+      "dx_m": 1e-07,
+      "lattice_diffusivity": 0.15625,
+      "velocity_m_s": 0.5,
+      "initial_concentration": 0.0,
+      "dt_s": 7.812499999999998e-07,
+      "length_m": 0.000125,
+      "thickness_m": 8e-06,
+      "station_interval_m": [
+        5e-05,
+        0.0001
+      ],
+      "exposure_interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "analysis_window_s": [
+        0.0004499999999999999,
+        0.0004999999999999999
+      ],
+      "measurement_time_s": 0.0004999999999999999,
+      "native_args": [
+        1250,
+        80,
+        0.15625,
+        3.906249999999999,
+        640,
+        64,
+        500,
+        1000,
+        0.0
+      ],
+      "axial_courant": 3.906249999999999,
+      "initial_inventory_per_liquid_capacity": 0.0,
+      "cumulative_gas_per_liquid_capacity": 0.23209648897330193,
+      "cumulative_advective_in_per_liquid_capacity": 0.0,
+      "cumulative_advective_out_per_liquid_capacity": 0.16598310563023017,
+      "final_liquid_inventory_per_capacity": 0.06610343142114926,
+      "wall_packet_change_per_liquid_capacity": 9.95192191942755e-06,
+      "maximum_balance_error_per_liquid_capacity": 4.289328596011425e-14,
+      "concentration_bounds": [
+        -2.220446049250313e-16,
+        0.9600855349494601
+      ],
+      "numerical_flux_per_concentration_m_s": 0.002094640538097077,
+      "previous_window_flux_m_s": 0.002094640538097077,
+      "raw_sha256": {
+        "history.csv": "8cce2fe3662389fc1a78d8039f4a651ae86d046f727bd6619ec979b870376ed5",
+        "flux.csv": "6202eb8bf649854f4d3627c0b554c4ff8bbf901f308bbbbd7d82a7f22174d8e2",
+        "transects.csv": "3bd490542694054ccb66fc1e2f9455ad942d02756903ebc99be6df1485cc64cf"
+      },
+      "analytical_flux_per_concentration_m_s": 0.0020902314205707563,
+      "flux_relative_error": 0.002109392042875635,
+      "window_relative_change": 0.0,
+      "local_flux": [
+        {
+          "x_m": [
+            4.9999999999999996e-05,
+            5.9999999999999995e-05
+          ],
+          "flux_m_s": 0.0024147801285803842,
+          "analytical_m_s": 0.0024082067375051706,
+          "relative_error": 0.0027295792229298232
+        },
+        {
+          "x_m": [
+            5.9999999999999995e-05,
+            7e-05
+          ],
+          "flux_m_s": 0.002219674012436909,
+          "analytical_m_s": 0.002214574649502495,
+          "relative_error": 0.0023026376354302602
+        },
+        {
+          "x_m": [
+            7e-05,
+            7.999999999999999e-05
+          ],
+          "flux_m_s": 0.0020653807641677875,
+          "analytical_m_s": 0.0020612758249053177,
+          "relative_error": 0.001991455589238411
+        },
+        {
+          "x_m": [
+            7.999999999999999e-05,
+            8.999999999999999e-05
+          ],
+          "flux_m_s": 0.0019393892804372035,
+          "analytical_m_s": 0.0019359925807507668,
+          "relative_error": 0.0017545003633843148
+        },
+        {
+          "x_m": [
+            8.999999999999999e-05,
+            9.999999999999999e-05
+          ],
+          "flux_m_s": 0.0018339785048630995,
+          "analytical_m_s": 0.0018311073101900325,
+          "relative_error": 0.0015680100544019915
+        }
+      ],
+      "concentration_transects": [
+        {
+          "x_m": 5.005e-05,
+          "max_absolute_error": 0.0028367827114541,
+          "rms_saturation_error": 0.0008085506672763249
+        },
+        {
+          "x_m": 7.505e-05,
+          "max_absolute_error": 0.0018850704374619998,
+          "rms_saturation_error": 0.0005960065739831817
+        },
+        {
+          "x_m": 9.994999999999999e-05,
+          "max_absolute_error": 0.0014141015616370156,
+          "rms_saturation_error": 0.00048048583716663176
+        }
+      ]
+    },
+    {
+      "id": "velocity",
+      "dx_m": 2e-07,
+      "lattice_diffusivity": 0.125,
+      "velocity_m_s": 0.25,
+      "initial_concentration": 0.0,
+      "dt_s": 2.4999999999999994e-06,
+      "length_m": 0.000125,
+      "thickness_m": 8e-06,
+      "station_interval_m": [
+        5e-05,
+        0.0001
+      ],
+      "exposure_interval_s": [
+        0.0002,
+        0.0004
+      ],
+      "analysis_window_s": [
+        0.0008999999999999998,
+        0.0009999999999999998
+      ],
+      "measurement_time_s": 0.0009999999999999998,
+      "native_args": [
+        625,
+        40,
+        0.125,
+        3.1249999999999996,
+        400,
+        40,
+        250,
+        500,
+        0.0
+      ],
+      "axial_courant": 3.1249999999999996,
+      "initial_inventory_per_liquid_capacity": 0.0,
+      "cumulative_gas_per_liquid_capacity": 0.32778713318756786,
+      "cumulative_advective_in_per_liquid_capacity": 0.0,
+      "cumulative_advective_out_per_liquid_capacity": 0.23460026106290927,
+      "final_liquid_inventory_per_capacity": 0.09315876169020788,
+      "wall_packet_change_per_liquid_capacity": 2.8110434448897525e-05,
+      "maximum_balance_error_per_liquid_capacity": 2.2919266484677792e-14,
+      "concentration_bounds": [
+        -2.220446049250313e-16,
+        0.9435861916788151
+      ],
+      "numerical_flux_per_concentration_m_s": 0.0014830521222004248,
+      "previous_window_flux_m_s": 0.0014830521222004248,
+      "raw_sha256": {
+        "history.csv": "9c26ba66068bbd95a24a046074bbd07f29d016c1ecdb3005f9103298f2dcd454",
+        "flux.csv": "5876bf0746a603b52d79828baf60d74880584602db6fbae99ac90c0999439c04",
+        "transects.csv": "eac247dc593130df7319adb03a601b1dbb99efd1f7e96935dc6d9ab5b48f7713"
+      },
+      "analytical_flux_per_concentration_m_s": 0.001478016811734783,
+      "flux_relative_error": 0.003406801888627742,
+      "window_relative_change": 0.0,
+      "local_flux": [
+        {
+          "x_m": [
+            4.9999999999999996e-05,
+            5.9999999999999995e-05
+          ],
+          "flux_m_s": 0.0017103773511036701,
+          "analytical_m_s": 0.0017028593145890884,
+          "relative_error": 0.004414948698445942
+        },
+        {
+          "x_m": [
+            5.9999999999999995e-05,
+            7e-05
+          ],
+          "flux_m_s": 0.0015717660590239188,
+          "analytical_m_s": 0.0015659407521069646,
+          "relative_error": 0.003720004673942068
+        },
+        {
+          "x_m": [
+            7e-05,
+            7.999999999999999e-05
+          ],
+          "flux_m_s": 0.001462227448135476,
+          "analytical_m_s": 0.0014575421136865149,
+          "relative_error": 0.003214544818269882
+        },
+        {
+          "x_m": [
+            7.999999999999999e-05,
+            8.999999999999999e-05
+          ],
+          "flux_m_s": 0.0013728279518936599,
+          "analytical_m_s": 0.0013689534821757184,
+          "relative_error": 0.002830242055985366
+        },
+        {
+          "x_m": [
+            8.999999999999999e-05,
+            9.999999999999999e-05
+          ],
+          "flux_m_s": 0.0012980618008453983,
+          "analytical_m_s": 0.0012947883961156308,
+          "relative_error": 0.0025281387596520766
+        }
+      ],
+      "concentration_transects": [
+        {
+          "x_m": 5.01e-05,
+          "max_absolute_error": 0.004050407090039343,
+          "rms_saturation_error": 0.0014399948030507832
+        },
+        {
+          "x_m": 7.51e-05,
+          "max_absolute_error": 0.002696422638267526,
+          "rms_saturation_error": 0.0010609439826520808
+        },
+        {
+          "x_m": 9.989999999999999e-05,
+          "max_absolute_error": 0.002025765346033326,
+          "rms_saturation_error": 0.0008557464329514112
+        }
+      ]
+    },
+    {
+      "id": "saturated",
+      "dx_m": 2e-07,
+      "lattice_diffusivity": 0.125,
+      "velocity_m_s": 0.5,
+      "initial": 1.0,
+      "initial_concentration": 1.0,
+      "dt_s": 2.4999999999999994e-06,
+      "length_m": 0.000125,
+      "thickness_m": 8e-06,
+      "station_interval_m": [
+        5e-05,
+        0.0001
+      ],
+      "exposure_interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "analysis_window_s": [
+        0.0004499999999999999,
+        0.0004999999999999999
+      ],
+      "measurement_time_s": 0.0004999999999999999,
+      "native_args": [
+        625,
+        40,
+        0.125,
+        6.249999999999999,
+        200,
+        20,
+        250,
+        500,
+        1.0
+      ],
+      "axial_courant": 6.249999999999999,
+      "initial_inventory_per_liquid_capacity": 1.0,
+      "cumulative_gas_per_liquid_capacity": 0.0,
+      "cumulative_advective_in_per_liquid_capacity": 1.9999999999999996,
+      "cumulative_advective_out_per_liquid_capacity": 2.0,
+      "final_liquid_inventory_per_capacity": 1.0,
+      "wall_packet_change_per_liquid_capacity": 0.0,
+      "maximum_balance_error_per_liquid_capacity": 3.880510727564494e-16,
+      "concentration_bounds": [
+        1.0,
+        1.0
+      ],
+      "numerical_flux_per_concentration_m_s": 0.0,
+      "previous_window_flux_m_s": 0.0,
+      "raw_sha256": {
+        "history.csv": "60dc2f0a0e160ca314a95075721efaf6874405e39cabc829af5df44219d5be95",
+        "flux.csv": "32e2a20dd6b08f3354c6e4fc2f63aaaf4193adb03efa79fa027de1676d20fc66",
+        "transects.csv": "bc64d92df6ad078232a6cc9a1722a25d8119d328ac1a3f928e3378ecf1bdbe64"
+      }
+    }
+  ]
+}

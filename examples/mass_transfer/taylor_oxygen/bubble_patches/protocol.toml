@@ -1,0 +1,28 @@
+width_m = 0.0004
+reference_speed_m_s = 0.5
+oxygen_diffusivity_m2_s = 2.0e-9
+flux_interval_s = [0.0001, 0.0002]
+normal_spacings_um = [0.2, 0.1]
+streamwise_spacing_um = 2.0
+fine_bulk_join_um = 1.6
+outer_spacing_um = 0.4
+outer_depth_um = 12.0
+diffusive_step_factor = 0.125
+nose_arclength_over_H = [0.0, 0.20]
+wall_film_axial_position_over_H = [0.10, 0.30]
+nominal_ribbon_width_m = 1.0e-6
+balance_tolerance = 1.0e-9
+analytical_flux_tolerance = 0.02
+patch_flux_refinement_tolerance = 0.02
+
+[plug]
+velocity_m_s = 0.5
+length_m = 0.000125
+depth_m = 0.000008
+sample_start_m = 0.00005
+sample_end_m = 0.00010
+steady_sample_start_s = 0.00045
+steady_sample_end_s = 0.00050
+
+[sphere]
+radius_m = 1.2e-6

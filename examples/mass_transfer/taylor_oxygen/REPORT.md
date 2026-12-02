@@ -2,6 +2,8 @@
 
 OpenLB reproduced the analytical oxygen flux through a liquid film and gave mesh-consistent, dimensionless transfer rates around one laminar bubble at reduced Péclet number. At a Péclet number representative of oxygen in water, the 3D calculation produced negative liquid concentrations. Resolving oxygen transport at the interface is the next requirement for comparison with a measured $k_La$.
 
+The follow-on study tests interfacial resolution at physical oxygen diffusivity in a flowing film and on the nose and wall-film side of the frozen bubble. [Resolved-layer calculations](LAYERS.md)
+
 ## Experimental reference
 
 Yue et al. measured oxygen absorption from air into nitrogen-stripped water in a 400 µm square PMMA channel at 24–26 °C. Reading the horizontal positions of the markers in Fig. 12 gives a measured range of approximately **3.1–7.8 s⁻¹**. The figure does not identify the flow condition of each observation. Figure 6 identifies one film image at superficial gas and liquid velocities of 0.65 and 0.36 m/s, respectively. Assigning a transfer measurement to that image would require information the paper does not supply. The reported 10.8% describes the scatter of the authors’ fitted correlation. [Yue et al. (2009)](https://doi.org/10.1016/j.ces.2009.05.026) · [Original Fig. 12](https://ars.els-cdn.com/content/image/1-s2.0-S0009250909003388-gr12.jpg) · [Extraction and units](../../../literature/sources/yue2009/evidence.toml)
@@ -44,4 +46,4 @@ At $Pe=64$, refining from 24 to 32 cells changed $K$ by 0.31% and 1.82% at the t
 
 For $H=400$ µm and $U_0=0.5$ m/s, the oxygen diffusivity gives $Pe=100{,}000$. Using that Péclet number on the same reduced-property carrier gave normalized concentrations as low as **−0.287** on the finest grid. At $t^*=0.25$, the diffusion length $\sqrt{Dt}$ is about 0.63 µm, compared with 12.5 µm between grid points. The negative concentrations invalidate the physical-scale transfer estimate.
 
-The next test is a refined near-interface oxygen calculation that reproduces the film flux at physical diffusivity and keeps the 3D concentration bounded under refinement. An experimental comparison will also need air–water hydrodynamics and an uptake calculation consistent with Yue et al.’s inlet/outlet measurement. The present results support a standalone laminar proof of concept. They do not establish an empirical correlation or a reactor-scale prediction. [Run guide](README.md) · [Numerical record](reference/summary.json)
+The follow-on locally refined calculations recover the flowing-film flux at physical diffusivity and maintain bounded concentrations at the bubble nose and wall film. A quantitative comparison with Yue et al.’s inlet/outlet measurement still requires suitable air–water hydrodynamics and channel-scale uptake. [Resolved-layer results](LAYERS.md) · [Original numerical record](reference/summary.json)

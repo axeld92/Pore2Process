@@ -1,0 +1,294 @@
+{
+  "run_id": "20261202T145527Z-4b8479db",
+  "stage": "controls",
+  "sources": {
+    "transport.py": "79d3d07f90d4a50662a420944ccf8fc9c231ba522c6fcc7f0172d3746ad7b693",
+    "study.py": "1841b89d4fc894a700dc3e75860642683658856d500667a450d244dbf98e5205",
+    "protocol.toml": "b8c15414c0de6246471bbf2f437fc256a91ed78b833c695362f3e1a1126a07e3",
+    "film_reference.py": "7bb5eec07857e5efa26b3cf69204ae39920267023afee7ef8ef11982e8393102"
+  },
+  "cases": {
+    "plug_0.2": {
+      "steps": [
+        368,
+        41
+      ],
+      "dt_s": [
+        1.2228260869565216e-06,
+        1.2195121951219518e-06
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9196130636468194,
+      "gas_supply_m2": 2.3012144085052412e-10,
+      "join_net_m2": 8.566562945235466e-12,
+      "join_gross_m2": 8.566562945235466e-12,
+      "fine_gain_m2": 6.418294215299536e-11,
+      "bulk_gain_m2": 1.5180996366519357e-12,
+      "join_diffusive_m2": 8.566562945235466e-12,
+      "join_advective_m2": 0.0,
+      "fine_boundary_out_m2": [
+        0.0,
+        1.5737193575229252e-10,
+        0.0
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        7.0484633085835255e-12,
+        0.0,
+        0.0
+      ],
+      "balance_scale_m2": 2.3012144085052412e-10,
+      "peak_balance_residual_per_scale": [
+        3.3698807959931874e-15,
+        4.914409494156732e-17,
+        3.390942550968145e-15
+      ],
+      "dx_normal_um": 0.2,
+      "mean_ds_um": 1.0,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 8.0,
+      "interval_s": [
+        0.00045,
+        0.0005
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "downstream": {
+          "area_m2_for_nominal_ribbon": 5e-11,
+          "mean_flux_m_s": 0.002113398438368564,
+          "supplied_m3_for_nominal_ribbon": 5.283496095921412e-18
+        }
+      },
+      "reference": {
+        "full_advection_diffusion_m_s": 0.0020902609750363915,
+        "parabolic_finite_film_m_s": 0.002090231420570764,
+        "parabolic_half_space_m_s": 0.0020902314205707645
+      },
+      "relative_flux_error": 0.01106917442773847
+    },
+    "sphere_0.2": {
+      "steps": [
+        40,
+        40
+      ],
+      "dt_s": [
+        2.5e-06,
+        2.5e-06
+      ],
+      "min_c": 0.0,
+      "max_c": 0.8281336793390904,
+      "gas_supply_m2": 2.0526744716067607e-12,
+      "join_net_m2": 5.495731811964121e-14,
+      "join_gross_m2": 5.495731811964121e-14,
+      "fine_gain_m2": 1.347184908307165e-12,
+      "bulk_gain_m2": 4.840525149382968e-14,
+      "join_diffusive_m2": 5.495731811964121e-14,
+      "join_advective_m2": 0.0,
+      "fine_boundary_out_m2": [
+        0.0,
+        0.0,
+        6.505322451799548e-13
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        0.0,
+        6.552066625811505e-15,
+        0.0
+      ],
+      "balance_scale_m2": 2.0526744716067607e-12,
+      "peak_balance_residual_per_scale": [
+        3.443407032410519e-16,
+        1.4988044002679715e-17,
+        3.3396436508535057e-16
+      ],
+      "dx_normal_um": 0.2,
+      "mean_ds_um": 2.0,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "surface": {
+          "area_m2_for_nominal_ribbon": 2e-12,
+          "mean_flux_m_s": 0.0037488422635153533,
+          "supplied_m3_for_nominal_ribbon": 7.497684527030706e-19
+        }
+      },
+      "exact_m_s": 0.0037568980872374315,
+      "relative_flux_error": -0.0021442752864243575
+    },
+    "plug_0.1": {
+      "steps": [
+        720,
+        80
+      ],
+      "dt_s": [
+        6.249999999999999e-07,
+        6.250000000000003e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9599706307915503,
+      "gas_supply_m2": 2.3197995805077713e-10,
+      "join_net_m2": 8.462462236388415e-12,
+      "join_gross_m2": 8.462462236388415e-12,
+      "fine_gain_m2": 6.495521242928514e-11,
+      "bulk_gain_m2": 1.485758797504092e-12,
+      "join_diffusive_m2": 8.462462236388415e-12,
+      "join_advective_m2": 0.0,
+      "fine_boundary_out_m2": [
+        0.0,
+        1.5856228338510376e-10,
+        0.0
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        6.9767034388843024e-12,
+        0.0,
+        0.0
+      ],
+      "balance_scale_m2": 2.3197995805077713e-10,
+      "peak_balance_residual_per_scale": [
+        3.454312282595316e-15,
+        9.401858027225155e-17,
+        3.5274378450292892e-15
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.0,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 8.0,
+      "interval_s": [
+        0.00045,
+        0.0005
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "downstream": {
+          "area_m2_for_nominal_ribbon": 5e-11,
+          "mean_flux_m_s": 0.002098444234297978,
+          "supplied_m3_for_nominal_ribbon": 5.246110585744947e-18
+        }
+      },
+      "reference": {
+        "full_advection_diffusion_m_s": 0.0020902609750363915,
+        "parabolic_finite_film_m_s": 0.002090231420570764,
+        "parabolic_half_space_m_s": 0.0020902314205707645
+      },
+      "relative_flux_error": 0.003914946200171965
+    },
+    "sphere_0.1": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9138320699061173,
+      "gas_supply_m2": 2.0834829312118356e-12,
+      "join_net_m2": 5.473532952023406e-14,
+      "join_gross_m2": 5.473532952023406e-14,
+      "fine_gain_m2": 1.3711425417968115e-12,
+      "bulk_gain_m2": 4.825479956002097e-14,
+      "join_diffusive_m2": 5.473532952023406e-14,
+      "join_advective_m2": 0.0,
+      "fine_boundary_out_m2": [
+        0.0,
+        0.0,
+        6.576050598947924e-13
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        0.0,
+        6.4805299602130765e-15,
+        0.0
+      ],
+      "balance_scale_m2": 2.0834829312118356e-12,
+      "peak_balance_residual_per_scale": [
+        1.405459884654399e-15,
+        1.590229395352499e-17,
+        1.3971301116311242e-15
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 2.0,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "surface": {
+          "area_m2_for_nominal_ribbon": 2e-12,
+          "mean_flux_m_s": 0.0037545369983532292,
+          "supplied_m3_for_nominal_ribbon": 7.509073996706457e-19
+        }
+      },
+      "exact_m_s": 0.0037568980872374315,
+      "relative_flux_error": -0.000628467642554198
+    },
+    "plug_half_ds": {
+      "steps": [
+        910,
+        102
+      ],
+      "dt_s": [
+        4.945054945054945e-07,
+        4.901960784313728e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9600312719966111,
+      "gas_supply_m2": 2.3203027062398037e-10,
+      "join_net_m2": 8.440075396735658e-12,
+      "join_gross_m2": 8.440075396735658e-12,
+      "fine_gain_m2": 6.488290856699375e-11,
+      "bulk_gain_m2": 1.4584807461863166e-12,
+      "join_diffusive_m2": 8.440075396735658e-12,
+      "join_advective_m2": 0.0,
+      "fine_boundary_out_m2": [
+        0.0,
+        1.5870728666024991e-10,
+        0.0
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        6.981594650549342e-12,
+        0.0,
+        0.0
+      ],
+      "balance_scale_m2": 2.3203027062398037e-10,
+      "peak_balance_residual_per_scale": [
+        4.567615927798834e-15,
+        2.088848747468979e-17,
+        4.5641345132197195e-15
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 0.5,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 8.0,
+      "interval_s": [
+        0.00045,
+        0.0005
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "downstream": {
+          "area_m2_for_nominal_ribbon": 5e-11,
+          "mean_flux_m_s": 0.0020965785992806832,
+          "supplied_m3_for_nominal_ribbon": 5.241446498201711e-18
+        }
+      },
+      "reference": {
+        "full_advection_diffusion_m_s": 0.0020902609750363915,
+        "parabolic_finite_film_m_s": 0.002090231420570764,
+        "parabolic_half_space_m_s": 0.0020902314205707645
+      },
+      "relative_flux_error": 0.0030224093162249943
+    }
+  }
+}

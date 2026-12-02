@@ -1,0 +1,1703 @@
+{
+  "run_id": "20261202T145534Z-83ac1f0d",
+  "stage": "bubble",
+  "sources": {
+    "transport.py": "79d3d07f90d4a50662a420944ccf8fc9c231ba522c6fcc7f0172d3746ad7b693",
+    "study.py": "1841b89d4fc894a700dc3e75860642683658856d500667a450d244dbf98e5205",
+    "protocol.toml": "b8c15414c0de6246471bbf2f437fc256a91ed78b833c695362f3e1a1126a07e3",
+    "film_reference.py": "7bb5eec07857e5efa26b3cf69204ae39920267023afee7ef8ef11982e8393102"
+  },
+  "cases": {
+    "bubble_n16_0.2": {
+      "steps": [
+        49,
+        49
+      ],
+      "dt_s": [
+        2.0408163265306125e-06,
+        2.0408163265306125e-06
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9251908824735177,
+      "gas_supply_m2": 3.1874357296350566e-10,
+      "join_net_m2": 1.2269717223329207e-11,
+      "join_gross_m2": 1.22903864462635e-11,
+      "fine_gain_m2": 2.9049372936893865e-10,
+      "bulk_gain_m2": 1.2167916634177105e-11,
+      "join_diffusive_m2": 1.0421809710746253e-11,
+      "join_advective_m2": 1.8479075125829545e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.22819475070776e-11,
+        -6.301821135839906e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        3.311741304874478e-13,
+        -2.293735414021424e-13,
+        6.679304717392925e-23
+      ],
+      "balance_scale_m2": 3.1874357296350566e-10,
+      "peak_balance_residual_per_scale": [
+        5.372727506327679e-16,
+        1.1008389200759836e-17,
+        5.402822383279396e-16
+      ],
+      "dx_normal_um": 0.2,
+      "mean_ds_um": 2.00046291588107,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019502478224158962,
+          "supplied_m3_for_nominal_ribbon": 1.560198257932717e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.020740619240588e-11,
+          "mean_flux_m_s": 0.00224926170746181,
+          "supplied_m3_for_nominal_ribbon": 1.804074474034138e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.381013785779542e-10,
+          "mean_flux_m_s": 0.0022261807543134857,
+          "supplied_m3_for_nominal_ribbon": 9.752928574284481e-17
+        }
+      },
+      "carrier_n": 16,
+      "carrier_file": "meridian_n16.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "d34bb990c1bd344cf1aa107e1a9320bafa1e44520204de54d760a77240b8d99a",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.048010931310463,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.007979498959651273,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0015408232193782306,
+        "max_fine_cell_normal_peclet": 2.4796421488124323,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.7871470275886773e-14,
+        "max_reconstructed_normal_speed_m_s": 0.102425839696341,
+        "tangent_velocity_range_m_s": [
+          -0.04741609407182623,
+          0.23883840843733192
+        ],
+        "nose_tangent_range_m_s": [
+          -0.044786755814275735,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.23033032593193353,
+          0.23715869751578988
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n16_0.1": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9636201618027738,
+      "gas_supply_m2": 3.194401741666576e-10,
+      "join_net_m2": 1.164154378468678e-11,
+      "join_gross_m2": 1.166258040006127e-11,
+      "fine_gain_m2": 2.915949058635302e-10,
+      "bulk_gain_m2": 1.153670861255447e-11,
+      "join_diffusive_m2": 1.0030002305786949e-11,
+      "join_advective_m2": 1.6115414788998321e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.2606465730518498e-11,
+        -6.402741212077878e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        3.1447533147246056e-13,
+        -2.0964015937648734e-13,
+        3.633790364133959e-23
+      ],
+      "balance_scale_m2": 3.194401741666576e-10,
+      "peak_balance_residual_per_scale": [
+        7.788638960911089e-16,
+        1.7306330483355608e-17,
+        7.776587749044826e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 2.00046291588107,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019129513737689834,
+          "supplied_m3_for_nominal_ribbon": 1.5303610990151868e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.020740619240588e-11,
+          "mean_flux_m_s": 0.0022351146656600994,
+          "supplied_m3_for_nominal_ribbon": 1.7927274987520304e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.381013785779542e-10,
+          "mean_flux_m_s": 0.0022006595694788514,
+          "supplied_m3_for_nominal_ribbon": 9.641119911694521e-17
+        }
+      },
+      "carrier_n": 16,
+      "carrier_file": "meridian_n16.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "d34bb990c1bd344cf1aa107e1a9320bafa1e44520204de54d760a77240b8d99a",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.048010931310463,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.0072279597351102886,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0015204370801788528,
+        "max_fine_cell_normal_peclet": 1.2763560971974048,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.7834981003713816e-14,
+        "max_reconstructed_normal_speed_m_s": 0.10242583952645189,
+        "tangent_velocity_range_m_s": [
+          -0.04741609407182623,
+          0.2388384393877683
+        ],
+        "nose_tangent_range_m_s": [
+          -0.044806424705380224,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.23033070537266626,
+          0.2371587613715247
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n24_0.2": {
+      "steps": [
+        41,
+        41
+      ],
+      "dt_s": [
+        2.4390243902439027e-06,
+        2.4390243902439027e-06
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9308337769829909,
+      "gas_supply_m2": 3.1509568468730126e-10,
+      "join_net_m2": 1.1126974439928987e-11,
+      "join_gross_m2": 1.1185884657322193e-11,
+      "fine_gain_m2": 2.8037051269021907e-10,
+      "bulk_gain_m2": 1.0989291455461326e-11,
+      "join_diffusive_m2": 9.669620772846168e-12,
+      "join_advective_m2": 1.457353667082819e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.4092663865082096e-11,
+        -4.944663079288201e-13
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        3.03027412749341e-13,
+        -1.653444332430587e-13,
+        4.961379327342332e-21
+      ],
+      "balance_scale_m2": 3.1509568468730126e-10,
+      "peak_balance_residual_per_scale": [
+        2.8712827212398053e-16,
+        5.808258852954405e-18,
+        2.860467342686028e-16
+      ],
+      "dx_normal_um": 0.2,
+      "mean_ds_um": 2.0001114646842604,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.001953187437529581,
+          "supplied_m3_for_nominal_ribbon": 1.562549950023665e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.01998131023014e-11,
+          "mean_flux_m_s": 0.002314822944917331,
+          "supplied_m3_for_nominal_ribbon": 1.8564836754728884e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.300239649071159e-10,
+          "mean_flux_m_s": 0.0022594192671406615,
+          "supplied_m3_for_nominal_ribbon": 9.716044316433573e-17
+        }
+      },
+      "carrier_n": 24,
+      "carrier_file": "meridian_n24.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "7d2ed610a709d4b3292783bcf79790175a20031ec4b8322a590f7ea270bf63b8",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.029350283224147972,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.006953352090616226,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.001351972404923767,
+        "max_fine_cell_normal_peclet": 2.142897940668815,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.8870972722917177e-14,
+        "max_reconstructed_normal_speed_m_s": 0.06913491605028615,
+        "tangent_velocity_range_m_s": [
+          -0.0488716166760269,
+          0.26217081958824945
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04659192356613695,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.17222937851075024,
+          0.25124846057683464
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n24_0.1": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9671413167931348,
+      "gas_supply_m2": 3.1573332664202375e-10,
+      "join_net_m2": 1.0469069986032438e-11,
+      "join_gross_m2": 1.0532413046969226e-11,
+      "fine_gain_m2": 2.813473941516437e-10,
+      "bulk_gain_m2": 1.0334229462916656e-11,
+      "join_diffusive_m2": 9.206504142650437e-12,
+      "join_advective_m2": 1.2625658433820013e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.4434342206987242e-11,
+        -5.174797026397232e-13
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.8579550317434577e-13,
+        -1.509549829250375e-13,
+        2.8664707339548973e-21
+      ],
+      "balance_scale_m2": 3.1573332664202375e-10,
+      "peak_balance_residual_per_scale": [
+        4.605242138888735e-16,
+        1.3032195636091384e-17,
+        4.619233759970428e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 2.0001114646842604,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.001916255027402423,
+          "supplied_m3_for_nominal_ribbon": 1.5330040219219386e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.01998131023014e-11,
+          "mean_flux_m_s": 0.0022870597627823452,
+          "supplied_m3_for_nominal_ribbon": 1.8342176552893784e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.300239649071159e-10,
+          "mean_flux_m_s": 0.0022326798096530404,
+          "supplied_m3_for_nominal_ribbon": 9.601058241150653e-17
+        }
+      },
+      "carrier_n": 24,
+      "carrier_file": "meridian_n24.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "7d2ed610a709d4b3292783bcf79790175a20031ec4b8322a590f7ea270bf63b8",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.029350283224147972,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.006298688646061735,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0013326526064261328,
+        "max_fine_cell_normal_peclet": 1.0973772777256017,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.938291312346562e-14,
+        "max_reconstructed_normal_speed_m_s": 0.06913491568804236,
+        "tangent_velocity_range_m_s": [
+          -0.0488716166760269,
+          0.26217087866556077
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04658913698533477,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.17223132951197362,
+          0.2506113691338982
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n32_0.2": {
+      "steps": [
+        40,
+        40
+      ],
+      "dt_s": [
+        2.5e-06,
+        2.5e-06
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9282033229146126,
+      "gas_supply_m2": 3.142729714510274e-10,
+      "join_net_m2": 1.1108940870462993e-11,
+      "join_gross_m2": 1.1144630988710331e-11,
+      "fine_gain_m2": 2.8079021110223096e-10,
+      "bulk_gain_m2": 1.1038234574923643e-11,
+      "join_diffusive_m2": 9.69935170967633e-12,
+      "join_advective_m2": 1.4095891607866632e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.0494058466429155e-11,
+        1.8797610119041697e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.139023967634304e-13,
+        -1.431961014269149e-13,
+        2.028347345860386e-22
+      ],
+      "balance_scale_m2": 3.142729714510274e-10,
+      "peak_balance_residual_per_scale": [
+        5.757598502999844e-16,
+        5.8837066175326255e-18,
+        5.710609173699413e-16
+      ],
+      "dx_normal_um": 0.2,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.001947784141289115,
+          "supplied_m3_for_nominal_ribbon": 1.5582273130312922e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.00226735353040076,
+          "supplied_m3_for_nominal_ribbon": 1.8183474512106284e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0022521884406149816,
+          "supplied_m3_for_nominal_ribbon": 9.672072347210138e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.006375251374757828,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014556612216222325,
+        "max_fine_cell_normal_peclet": 2.0981645174616066,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.9509569082708506e-14,
+        "max_reconstructed_normal_speed_m_s": 0.062295102820328234,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.048091993493130425,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184071792437552,
+          0.22344937750921742
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n32_0.1": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9654020456531076,
+      "gas_supply_m2": 3.1488610485923134e-10,
+      "join_net_m2": 1.0434688552952203e-11,
+      "join_gross_m2": 1.0473584950317675e-11,
+      "fine_gain_m2": 2.817864078901506e-10,
+      "bulk_gain_m2": 1.0367461660118995e-11,
+      "join_diffusive_m2": 9.222468455363032e-12,
+      "join_advective_m2": 1.2122200975891711e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.077813292891522e-11,
+        1.886875487213362e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        1.978568224367479e-13,
+        -1.3062992972261128e-13,
+        1.1906798360068904e-22
+      ],
+      "balance_scale_m2": 3.1488610485923134e-10,
+      "peak_balance_residual_per_scale": [
+        4.61763284586148e-16,
+        1.4790855209400054e-17,
+        4.566325814240797e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.001910282841715635,
+          "supplied_m3_for_nominal_ribbon": 1.5282262733725082e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.002245989952514893,
+          "supplied_m3_for_nominal_ribbon": 1.8012145220592402e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0022251585130154544,
+          "supplied_m3_for_nominal_ribbon": 9.555991733986186e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.00578413533432815,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014380138436395314,
+        "max_fine_cell_normal_peclet": 1.0754556787329623,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.0030710903194886e-14,
+        "max_reconstructed_normal_speed_m_s": 0.062295102759894784,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n40_0.2": {
+      "steps": [
+        40,
+        40
+      ],
+      "dt_s": [
+        2.5e-06,
+        2.5e-06
+      ],
+      "min_c": 0.0,
+      "max_c": 0.925539931726055,
+      "gas_supply_m2": 3.1485860652078234e-10,
+      "join_net_m2": 1.0928706582913781e-11,
+      "join_gross_m2": 1.0939231466026502e-11,
+      "fine_gain_m2": 2.797455822642071e-10,
+      "bulk_gain_m2": 1.0843002029523092e-11,
+      "join_diffusive_m2": 9.582730809914592e-12,
+      "join_advective_m2": 1.345975772999189e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.187785400103906e-11,
+        2.3064636726225605e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.3117838717168625e-13,
+        -1.4547383385384772e-13,
+        7.284831656699539e-23
+      ],
+      "balance_scale_m2": 3.1485860652078234e-10,
+      "peak_balance_residual_per_scale": [
+        5.541643355043161e-16,
+        9.460560125797063e-18,
+        5.460667374305406e-16
+      ],
+      "dx_normal_um": 0.2,
+      "mean_ds_um": 1.9978838032739914,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019469160647451905,
+          "supplied_m3_for_nominal_ribbon": 1.5575328517961524e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.02349800951824e-11,
+          "mean_flux_m_s": 0.0023639502450965694,
+          "supplied_m3_for_nominal_ribbon": 1.8967150086132482e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.2954501770390805e-10,
+          "mean_flux_m_s": 0.002260054594863734,
+          "supplied_m3_for_nominal_ribbon": 9.707951909625414e-17
+        }
+      },
+      "carrier_n": 40,
+      "carrier_file": "meridian_n40.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "5e9c7d986d76cf45359ea808006e3e2611550e542bf5f978edafd6ad23146126",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.018882050156107343,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.005463852976279794,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.001330907841974514,
+        "max_fine_cell_normal_peclet": 1.3372472794685428,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.245553535951849e-14,
+        "max_reconstructed_normal_speed_m_s": 0.039284806455537814,
+        "tangent_velocity_range_m_s": [
+          -0.05104455874135619,
+          0.26503111849403155
+        ],
+        "nose_tangent_range_m_s": [
+          -0.049010569477965504,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.17989746254850897,
+          0.2394063905383712
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "bubble_n40_0.1": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9639150427062199,
+      "gas_supply_m2": 3.154521964710337e-10,
+      "join_net_m2": 1.0248634326647173e-11,
+      "join_gross_m2": 1.0263523198854387e-11,
+      "fine_gain_m2": 2.8070444104295714e-10,
+      "bulk_gain_m2": 1.0168056734095372e-11,
+      "join_diffusive_m2": 9.088145682844851e-12,
+      "join_advective_m2": 1.1604886438023219e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.2182435032942062e-11,
+        2.3166860684874088e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.1432559067196493e-13,
+        -1.3374799816337888e-13,
+        4.3205758692212023e-23
+      ],
+      "balance_scale_m2": 3.154521964710337e-10,
+      "peak_balance_residual_per_scale": [
+        6.760374600638096e-16,
+        3.196933774804592e-17,
+        6.770477551553467e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9978838032739914,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019092101329439876,
+          "supplied_m3_for_nominal_ribbon": 1.5273681063551902e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.02349800951824e-11,
+          "mean_flux_m_s": 0.0023377356110463425,
+          "supplied_m3_for_nominal_ribbon": 1.875681702201024e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.2954501770390805e-10,
+          "mean_flux_m_s": 0.0022326816937224365,
+          "supplied_m3_for_nominal_ribbon": 9.590372976571955e-17
+        }
+      },
+      "carrier_n": 40,
+      "carrier_file": "meridian_n40.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "5e9c7d986d76cf45359ea808006e3e2611550e542bf5f978edafd6ad23146126",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.018882050156107343,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.00496103349721772,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.001314453843013532,
+        "max_fine_cell_normal_peclet": 0.6854503376073985,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.2505520645022335e-14,
+        "max_reconstructed_normal_speed_m_s": 0.039284806429189134,
+        "tangent_velocity_range_m_s": [
+          -0.05104455874135619,
+          0.26503111849403155
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04900292293822038,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.1798999559007603,
+          0.23940676343445752
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "finer_normal": {
+      "steps": [
+        640,
+        640
+      ],
+      "dt_s": [
+        1.5625e-07,
+        1.5625e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9829809337928042,
+      "gas_supply_m2": 3.1470055990552633e-10,
+      "join_net_m2": 1.0118120472364959e-11,
+      "join_gross_m2": 1.015965035274392e-11,
+      "fine_gain_m2": 2.818538035521437e-10,
+      "bulk_gain_m2": 1.0051694071544327e-11,
+      "join_diffusive_m2": 9.00420451876039e-12,
+      "join_advective_m2": 1.113915953604569e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.0842473086387637e-11,
+        1.886162794629783e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        1.9153699971574887e-13,
+        -1.2511059898387577e-13,
+        8.875578803245163e-23
+      ],
+      "balance_scale_m2": 3.1470055990552633e-10,
+      "peak_balance_residual_per_scale": [
+        1.8686770589587095e-15,
+        2.510713939964269e-17,
+        1.8778415659120935e-15
+      ],
+      "dx_normal_um": 0.05,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0018964832259448338,
+          "supplied_m3_for_nominal_ribbon": 1.5171865807558673e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.0022385677905315364,
+          "supplied_m3_for_nominal_ribbon": 1.795262177555415e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0022148563998493163,
+          "supplied_m3_for_nominal_ribbon": 9.511749084448023e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.004992978331312031,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014290982854451388,
+        "max_fine_cell_normal_peclet": 0.5441660701855775,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.01489328176609e-14,
+        "max_reconstructed_normal_speed_m_s": 0.06229510274478641,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.048105218086056896,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184378634240147,
+          0.22344999532961976
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "halved_time": {
+      "steps": [
+        320,
+        320
+      ],
+      "dt_s": [
+        3.125e-07,
+        3.125e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9654020176316422,
+      "gas_supply_m2": 3.148862445177689e-10,
+      "join_net_m2": 1.043463560836526e-11,
+      "join_gross_m2": 1.0473532082845404e-11,
+      "fine_gain_m2": 2.817866151151426e-10,
+      "bulk_gain_m2": 1.0367410729768507e-11,
+      "join_diffusive_m2": 9.22241912742401e-12,
+      "join_advective_m2": 1.2122164809412496e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.077811855176041e-11,
+        1.8868752425006233e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        1.9785933311280296e-13,
+        -1.306344546367904e-13,
+        1.207421446836695e-22
+      ],
+      "balance_scale_m2": 3.148862445177689e-10,
+      "peak_balance_residual_per_scale": [
+        7.182981241094039e-16,
+        1.3307755424348333e-17,
+        7.294814486979377e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019102765784984,
+          "supplied_m3_for_nominal_ribbon": 1.52822126279872e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.002245983727058058,
+          "supplied_m3_for_nominal_ribbon": 1.8012095294352767e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.002225152336796804,
+          "supplied_m3_for_nominal_ribbon": 9.555965210080576e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.00578413533432815,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014380138436395314,
+        "max_fine_cell_normal_peclet": 1.0754556787329623,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.0030710903194886e-14,
+        "max_reconstructed_normal_speed_m_s": 0.062295102759894784,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "halved_ds": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.965961184032951,
+      "gas_supply_m2": 3.148864126843206e-10,
+      "join_net_m2": 1.043908866037511e-11,
+      "join_gross_m2": 1.0481455340530657e-11,
+      "fine_gain_m2": 2.817811838160257e-10,
+      "bulk_gain_m2": 1.037212598421605e-11,
+      "join_diffusive_m2": 9.222046960569747e-12,
+      "join_advective_m2": 1.2170416998053638e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.0778968051830527e-11,
+        1.8871721560890017e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        1.9792905312735652e-13,
+        -1.309663771126999e-13,
+        1.4440201020032495e-22
+      ],
+      "balance_scale_m2": 3.148864126843206e-10,
+      "peak_balance_residual_per_scale": [
+        8.106503071345333e-16,
+        1.0702315664800257e-17,
+        8.126544860979791e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.0010540317316308,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019101366054371947,
+          "supplied_m3_for_nominal_ribbon": 1.528109284349756e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.0022445860332827995,
+          "supplied_m3_for_nominal_ribbon": 1.8000886222279373e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0022250755230148675,
+          "supplied_m3_for_nominal_ribbon": 9.555635331619806e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023603153246045543,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.005876179966159334,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0015014071528300077,
+        "max_fine_cell_normal_peclet": 1.526774179341155,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.0168859231023537e-14,
+        "max_reconstructed_normal_speed_m_s": 0.08254829124033664,
+        "tangent_velocity_range_m_s": [
+          -0.05027712165243813,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.048086203569279826,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.2021069943198104,
+          0.2237997704087454
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "deeper_join": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9653926728760737,
+      "gas_supply_m2": 3.1489348412512653e-10,
+      "join_net_m2": 9.535854405945508e-14,
+      "join_gross_m2": 9.537853619740057e-14,
+      "fine_gain_m2": 2.920642130236987e-10,
+      "bulk_gain_m2": 9.692795165225668e-14,
+      "join_diffusive_m2": 4.9857370349644195e-14,
+      "join_advective_m2": 4.550117370981088e-14,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.0975936149125457e-11,
+        1.7579764082429165e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        1.6084524840917201e-16,
+        -1.7302528494053148e-15,
+        8.194536737688768e-24
+      ],
+      "balance_scale_m2": 3.1489348412512653e-10,
+      "peak_balance_residual_per_scale": [
+        5.746252879722146e-16,
+        4.540615994915069e-20,
+        5.746096306756803e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 3.2,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019104748116318994,
+          "supplied_m3_for_nominal_ribbon": 1.5283798493055195e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.002246162776788016,
+          "supplied_m3_for_nominal_ribbon": 1.8013531217845707e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.002225329819336579,
+          "supplied_m3_for_nominal_ribbon": 9.556727412716073e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.00535775564397049,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.002632185980181525,
+        "max_fine_cell_normal_peclet": 1.7433712917693627,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.0210461824770805e-14,
+        "max_reconstructed_normal_speed_m_s": 0.06229510270009717,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "refined_bulk": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.965393241776707,
+      "gas_supply_m2": 3.1489202334621683e-10,
+      "join_net_m2": 1.0748847034929052e-11,
+      "join_gross_m2": 1.080616615786948e-11,
+      "fine_gain_m2": 2.814889635509769e-10,
+      "bulk_gain_m2": 1.0670742084599376e-11,
+      "join_diffusive_m2": 9.888245512642197e-12,
+      "join_advective_m2": 8.606015222868555e-13,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.0764657752611622e-11,
+        1.889555007699247e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.1141376697619388e-13,
+        -1.3330881664653487e-13,
+        1.0164620965672567e-26
+      ],
+      "balance_scale_m2": 3.1489202334621683e-10,
+      "peak_balance_residual_per_scale": [
+        5.335830998173564e-16,
+        2.360880752647408e-17,
+        5.200350914235564e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019104384775151864,
+          "supplied_m3_for_nominal_ribbon": 1.5283507820121492e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.0022461255044254934,
+          "supplied_m3_for_nominal_ribbon": 1.8013232305018547e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.002225295960258508,
+          "supplied_m3_for_nominal_ribbon": 9.556582004167298e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.00636981781666715,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014380138436395314,
+        "max_fine_cell_normal_peclet": 1.0754556787329623,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.924283000703156e-14,
+        "max_reconstructed_normal_speed_m_s": 0.06229510247855147,
+        "tangent_velocity_range_m_s": [
+          -0.050302422614086496,
+          0.2600567586074542
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "shorter_bulk": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9654020456531076,
+      "gas_supply_m2": 3.1488610485923134e-10,
+      "join_net_m2": 1.0434688552952203e-11,
+      "join_gross_m2": 1.0473584950317675e-11,
+      "fine_gain_m2": 2.817864078901506e-10,
+      "bulk_gain_m2": 1.0367459478945396e-11,
+      "join_diffusive_m2": 9.222468455363032e-12,
+      "join_advective_m2": 1.2122200975891711e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.077813292891522e-11,
+        1.886875487213362e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        1.9785682243674786e-13,
+        -1.3062990663074248e-13,
+        2.158200798367688e-18
+      ],
+      "balance_scale_m2": 3.1488610485923134e-10,
+      "peak_balance_residual_per_scale": [
+        4.61763284586148e-16,
+        1.2606298003675656e-17,
+        4.542876897445407e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 8.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.001910282841715635,
+          "supplied_m3_for_nominal_ribbon": 1.5282262733725082e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.002245989952514893,
+          "supplied_m3_for_nominal_ribbon": 1.8012145220592402e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0022251585130154544,
+          "supplied_m3_for_nominal_ribbon": 9.555991733986186e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.004334191636780949,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014380138436395314,
+        "max_fine_cell_normal_peclet": 1.0754556787329623,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.0616117381219462e-14,
+        "max_reconstructed_normal_speed_m_s": 0.05548054445684469,
+        "tangent_velocity_range_m_s": [
+          -0.049519144715085686,
+          0.24661217277128633
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "diffusion_only": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9552675846845153,
+      "gas_supply_m2": 3.067731437791707e-10,
+      "join_net_m2": 1.0607266677493811e-11,
+      "join_gross_m2": 1.0607266677493811e-11,
+      "fine_gain_m2": 2.952351385497319e-10,
+      "bulk_gain_m2": 1.0585627895244146e-11,
+      "join_diffusive_m2": 1.0607266677493811e-11,
+      "join_advective_m2": 0.0,
+      "fine_boundary_out_m2": [
+        0.0,
+        0.0,
+        9.307385519450166e-13
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        0.0,
+        2.163878224966583e-14,
+        0.0
+      ],
+      "balance_scale_m2": 3.067731437791707e-10,
+      "peak_balance_residual_per_scale": [
+        6.339417422482018e-16,
+        1.5089442755031672e-17,
+        6.325274284248774e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.002110407402682764,
+          "supplied_m3_for_nominal_ribbon": 1.6883259221462114e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.0020991365694288597,
+          "supplied_m3_for_nominal_ribbon": 1.6834426478209302e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.002103876920594584,
+          "supplied_m3_for_nominal_ribbon": 9.035145291865562e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.0,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.0,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0,
+        "max_fine_cell_normal_peclet": 0.0,
+        "lateral_divergence_adjustment_rms_s_inverse": 0.0,
+        "max_reconstructed_normal_speed_m_s": 0.0,
+        "tangent_velocity_range_m_s": [
+          0.0,
+          0.0
+        ],
+        "nose_tangent_range_m_s": [
+          0.0,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "moving": false,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "saturated": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 1.0,
+      "max_c": 1.0,
+      "gas_supply_m2": 0.0,
+      "join_net_m2": -8.114567648786585e-11,
+      "join_gross_m2": 1.6632040045572172e-10,
+      "fine_gain_m2": 0.0,
+      "bulk_gain_m2": 0.0,
+      "join_diffusive_m2": 0.0,
+      "join_advective_m2": -8.114567648786585e-11,
+      "fine_boundary_out_m2": [
+        0.0,
+        7.357179168794697e-11,
+        7.573884799919488e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        5.065468534955497e-10,
+        1.2295617288025755e-11,
+        -5.999881472714393e-10
+      ],
+      "balance_scale_m2": 5.266058879375997e-09,
+      "peak_balance_residual_per_scale": [
+        1.1535396323096388e-16,
+        7.485735911796593e-16,
+        7.166671758179033e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0,
+          "supplied_m3_for_nominal_ribbon": 0.0
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.0,
+          "supplied_m3_for_nominal_ribbon": 0.0
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0,
+          "supplied_m3_for_nominal_ribbon": 0.0
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.00578413533432815,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0014380138436395314,
+        "max_fine_cell_normal_peclet": 1.0754556787329623,
+        "lateral_divergence_adjustment_rms_s_inverse": 2.0030710903194886e-14,
+        "max_reconstructed_normal_speed_m_s": 0.062295102759894784,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": true
+    },
+    "measured_normal": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9614402300236286,
+      "gas_supply_m2": 3.092493169580738e-10,
+      "join_net_m2": 1.0122052940505214e-11,
+      "join_gross_m2": 1.0122404043133368e-11,
+      "fine_gain_m2": 2.9025067875666496e-10,
+      "bulk_gain_m2": 9.95631997250668e-12,
+      "join_diffusive_m2": 1.0052679669675229e-11,
+      "join_advective_m2": 6.937327082998584e-14,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.1495818455206144e-11,
+        -1.2619233194302555e-11
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.6362207329602013e-13,
+        -9.788910529749094e-14,
+        3.0173503226403835e-27
+      ],
+      "balance_scale_m2": 3.092493169580738e-10,
+      "peak_balance_residual_per_scale": [
+        7.026578802048536e-16,
+        7.591447822845188e-18,
+        7.020456666707532e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9974519981993935,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0020708481987221326,
+          "supplied_m3_for_nominal_ribbon": 1.656678558977706e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.019690916436976e-11,
+          "mean_flux_m_s": 0.0021039320398714427,
+          "supplied_m3_for_nominal_ribbon": 1.6872884668957725e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.294521796128696e-10,
+          "mean_flux_m_s": 0.0021415366113012066,
+          "supplied_m3_for_nominal_ribbon": 9.196875654440618e-17
+        }
+      },
+      "carrier_n": 32,
+      "carrier_file": "meridian_n32.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "dd1bd906f77d76e955dab9ed47f99788fc6fbddccdc3a8a2321dcfd0c255bf2d",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.023368183802811023,
+        "reconstructed_vs_raw_increment_rms_m_s": 4.704598799210436e-19,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 7.231278785667153e-20,
+        "max_fine_cell_normal_peclet": 0.4227493745930252,
+        "lateral_divergence_adjustment_rms_s_inverse": 1171.0458585083352,
+        "max_reconstructed_normal_speed_m_s": 0.02225183653836375,
+        "tangent_velocity_range_m_s": [
+          -0.05026995760168987,
+          0.2597287574189419
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04810080988841473,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.20184276353639283,
+          0.22344978938948565
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": true,
+      "initial_uniform_saturation": false
+    },
+    "narrow_carrier_interface_n24": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9653338969623306,
+      "gas_supply_m2": 3.1472090576955474e-10,
+      "join_net_m2": 1.0773428534977977e-11,
+      "join_gross_m2": 1.0865526210116473e-11,
+      "fine_gain_m2": 2.817124594264959e-10,
+      "bulk_gain_m2": 1.0664947953429421e-11,
+      "join_diffusive_m2": 9.337809004934362e-12,
+      "join_advective_m2": 1.435619530043615e-12,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.4664139210926584e-11,
+        -2.429121402846071e-12
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.8995422552687493e-13,
+        -1.8147364412907961e-13,
+        1.507595891481619e-22
+      ],
+      "balance_scale_m2": 3.1472090576955474e-10,
+      "peak_balance_residual_per_scale": [
+        1.4578845498159253e-15,
+        7.138629232703419e-18,
+        1.4570423519851007e-15
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9955214899284521,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.0019004020482322015,
+          "supplied_m3_for_nominal_ribbon": 1.5203216385857612e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.025784192711426e-11,
+          "mean_flux_m_s": 0.0023605717967638117,
+          "supplied_m3_for_nominal_ribbon": 1.894543981222741e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.2903712033461714e-10,
+          "mean_flux_m_s": 0.0022281460813808355,
+          "supplied_m3_for_nominal_ribbon": 9.559573784404952e-17
+        }
+      },
+      "carrier_n": 24,
+      "carrier_file": "meridian_n24_w3.npz",
+      "carrier_width_cells": 3,
+      "carrier_slice_sha256": "8dbe3a98343bcd04e31f663f266002ed77161094724cbb9109cbf9504e09d92f",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.03694019449103207,
+        "reconstructed_vs_raw_increment_rms_m_s": 0.0072883177341271956,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 0.0017608091680562795,
+        "max_fine_cell_normal_peclet": 1.3260878079416847,
+        "lateral_divergence_adjustment_rms_s_inverse": 1.8696917180848055e-14,
+        "max_reconstructed_normal_speed_m_s": 0.07780703385517289,
+        "tangent_velocity_range_m_s": [
+          -0.05192628278573496,
+          0.2652812691356694
+        ],
+        "nose_tangent_range_m_s": [
+          -0.05116436167879497,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.17962552745802227,
+          0.26208388745531486
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": false,
+      "initial_uniform_saturation": false
+    },
+    "measured_normal_n40": {
+      "steps": [
+        160,
+        160
+      ],
+      "dt_s": [
+        6.25e-07,
+        6.25e-07
+      ],
+      "min_c": 0.0,
+      "max_c": 0.9589639332589012,
+      "gas_supply_m2": 3.096542323702749e-10,
+      "join_net_m2": 9.818656456059857e-12,
+      "join_gross_m2": 9.818656456059857e-12,
+      "fine_gain_m2": 2.89332896966226e-10,
+      "bulk_gain_m2": 9.61101016055274e-12,
+      "join_diffusive_m2": 9.916260070521856e-12,
+      "join_advective_m2": -9.760361446199888e-14,
+      "fine_boundary_out_m2": [
+        0.0,
+        2.2903786896186227e-11,
+        -1.2401107948197044e-11
+      ],
+      "bulk_boundary_out_m2": [
+        0.0,
+        2.809973117404028e-13,
+        -7.335101623328136e-14,
+        1.9471148908393983e-28
+      ],
+      "balance_scale_m2": 3.096542323702749e-10,
+      "peak_balance_residual_per_scale": [
+        6.29999935490183e-16,
+        2.347825846547266e-17,
+        6.300168130360091e-16
+      ],
+      "dx_normal_um": 0.1,
+      "mean_ds_um": 1.9978838032739914,
+      "fine_bulk_join_um": 1.6,
+      "outer_depth_um": 12.0,
+      "interval_s": [
+        0.0001,
+        0.0002
+      ],
+      "concentration_scale": "Interfacial saturation minus the initially stripped liquid concentration",
+      "regions": {
+        "nose": {
+          "area_m2_for_nominal_ribbon": 8.000000000000001e-11,
+          "mean_flux_m_s": 0.002083805359204244,
+          "supplied_m3_for_nominal_ribbon": 1.6670442873633955e-17
+        },
+        "wall_film": {
+          "area_m2_for_nominal_ribbon": 8.02349800951824e-11,
+          "mean_flux_m_s": 0.0021703198525124747,
+          "supplied_m3_for_nominal_ribbon": 1.7413557016651765e-17
+        },
+        "whole_strip": {
+          "area_m2_for_nominal_ribbon": 4.2954501770390805e-10,
+          "mean_flux_m_s": 0.0021465786448978115,
+          "supplied_m3_for_nominal_ribbon": 9.220521620254614e-17
+        }
+      },
+      "carrier_n": 40,
+      "carrier_file": "meridian_n40.npz",
+      "carrier_width_cells": 4,
+      "carrier_slice_sha256": "5e9c7d986d76cf45359ea808006e3e2611550e542bf5f978edafd6ad23146126",
+      "flow": {
+        "raw_max_normal_speed_at_gas_m_s": 0.018882050156107343,
+        "reconstructed_vs_raw_increment_rms_m_s": 4.746771173227235e-19,
+        "fine_reconstructed_vs_raw_increment_rms_m_s": 6.460162873330446e-20,
+        "max_fine_cell_normal_peclet": 0.25475915307840824,
+        "lateral_divergence_adjustment_rms_s_inverse": 1028.8836987537513,
+        "max_reconstructed_normal_speed_m_s": 0.023112642536668913,
+        "tangent_velocity_range_m_s": [
+          -0.05104455874135619,
+          0.26503111849403155
+        ],
+        "nose_tangent_range_m_s": [
+          -0.04900292293822038,
+          0.0
+        ],
+        "film_tangent_range_m_s": [
+          0.1798999559007603,
+          0.23940676343445752
+        ]
+      },
+      "moving": true,
+      "uses_supplied_normal_increment": true,
+      "initial_uniform_saturation": false
+    }
+  }
+}

@@ -1,8 +1,30 @@
 # Oxygen transfer around a Taylor bubble
 
-This standalone example runs two calculations. A liquid film with a known analytical solution tests the oxygen flux. A three-dimensional bubble in a periodic square channel tests how momentum, interfacial geometry and dissolved-oxygen transport determine a unit-cell transfer coefficient. The scientific report includes the failed oxygen-scale Péclet-number test. [Results and assumptions](REPORT.md)
+This standalone example starts with a liquid film with a known analytical solution and a three-dimensional bubble in a periodic square channel. A follow-on study resolves the oxygen layer at physical diffusivity in a flowing film and along the nose and wall-film side of the frozen bubble. [Original unit-cell results](REPORT.md) · [Resolved-layer results and figure](LAYERS.md)
 
-## Reproduce the calculations
+## Reproduce the flowing film and local bubble transfer
+
+Use the native toolchain described below for the new OpenLB film. The local bubble transport runs directly from compact, tracked OpenLB velocity and geometry profiles. From the repository root, run
+
+```sh
+source scripts/env.sh
+uv run python -m examples.mass_transfer.taylor_oxygen.flowing_film.run build
+uv run python -m examples.mass_transfer.taylor_oxygen.flowing_film.run run
+uv run python -m examples.mass_transfer.taylor_oxygen.carrier_audit.check
+uv run python -m examples.mass_transfer.taylor_oxygen.bubble_patches.study controls
+uv run python -m examples.mass_transfer.taylor_oxygen.bubble_patches.study bubble
+```
+
+Each calculation prints its new output directory. The two commands below check tracked results by default. Pass the fresh film `summary.json` to the first command, or pass `--controls` and `--patches` with the fresh summary paths to the second.
+
+```sh
+uv run python -m examples.mass_transfer.taylor_oxygen.flowing_film.check
+uv run python -m examples.mass_transfer.taylor_oxygen.bubble_patches.check
+```
+
+The detailed run guides cover the native film, regenerating the frozen carriers and their meridional profiles, and testing local oxygen transfer. The figure can be regenerated with `python -m examples.mass_transfer.taylor_oxygen.plot_layers output.png`. [Flowing film](flowing_film/README.md) · [Carrier refinement](carrier_audit/README.md) · [Bubble oxygen](bubble_patches/README.md)
+
+## Reproduce the original film and unit cell
 
 Run these commands from the repository root on the supported Apple Silicon toolchain. The external builder uses Homebrew GCC 15, tinyxml2, zlib and the pinned OpenLB 1.9r0 distribution. The face projection uses Julia standard libraries. It picks the executable in `.local/julia_runtime.json` when available and otherwise looks for `julia` on PATH. The repository setup guide covers the Julia and native tool installations. [Environment guide](../../../docs/guides/setup.md) · [Native tool setup](../../hydraulics/tool_checks/README.md)
 
