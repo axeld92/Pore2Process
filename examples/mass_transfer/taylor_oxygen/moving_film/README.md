@@ -6,6 +6,8 @@ Direct measurements of the native velocity gradients confirm normal stretching i
 
 Locally refining the three-dimensional momentum and phase fields tests the effect of flow resolution on the two oxygen estimates. On the 88-cell background, refining the nose to 2.27 µm gives a 21.7% difference with the original cell-based width choices and a 9.7% difference with the dimensional phase and velocity-correction widths held fixed. [Local refinement study and native replay](nose_refinement/README.md)
 
+Sampling Bordel’s analytical bubble on the same grids gives a check on the two velocity reconstructions. At 2.27 µm, continuity recovered 99.70 s⁻¹ of the known 99.77 s⁻¹ tip stretching. Sampling normal velocity gave 66.82 s⁻¹ on average and predicted compression at 12 of 32 starting positions. [Bordel benchmark](NOSE_STRAIN.md#testing-both-methods-on-bordels-analytical-bubble)
+
 ## Regional oxygen uptake
 
 The table uses 0.1 µm oxygen cells. Rates are averaged over 0.10–0.20 ms and divided by the difference between saturation and the initial liquid concentration. The last two columns express the difference between film and nose as a percentage of the nose flux. Frozen controls use the same flow grid, oxygen solver and velocity reconstruction as their moving counterparts.

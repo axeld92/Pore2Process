@@ -37,3 +37,44 @@ python -m "$module.nose_strain"
 python -m "$module.nose_strain" --raw-runs results/mass_transfer/taylor_oxygen/moving_film/runs
 python -m "$module.plot_nose_strain" results/nose_strain.png
 ```
+
+## Testing both methods on Bordel’s analytical bubble
+
+Bordel’s cap gives a known tip stretching rate of **99.77 s⁻¹** over the first 0.8 µm of liquid. On the finest OpenLB spacing, the continuity reconstruction recovered **99.70 s⁻¹**. The reconstruction from sampled normal velocity gave **66.82 s⁻¹** on average and predicted compression at 12 of 32 starting positions. Positive numbers in this benchmark mean that two liquid particles separate in the direction perpendicular to the bubble. [Numerical results for every grid and starting position](reference/bordel_tip.json)
+
+| Flow-cell width (µm) | Mean stretching from continuity (s⁻¹) | Mean stretching from normal velocity (s⁻¹) | Starting positions giving compression from normal velocity, out of 32 |
+| ---: | ---: | ---: | ---: |
+| 10.00 | 99.31 | 53.51 | 0 |
+| 6.25 | 99.50 | 55.83 | 14 |
+| 5.00 | 99.57 | 57.39 | 0 |
+| 4.55 | 99.59 | 58.17 | 9 |
+| 3.33 | 99.93 | 61.27 | 2 |
+| 2.50 | 100.01 | 65.22 | 0 |
+| 2.27 | 99.70 | 66.82 | 12 |
+
+Continuity gave stretching at all 224 combinations of grid spacing and initial position. On the 2.27 µm grid its range was 99.31–100.09 s⁻¹. The results from normal velocity ranged from −67.55 to +209.52 s⁻¹. Each point in the right panel is an average over 0.10–0.20 ms for the same physical bubble. Only its starting position within one axial grid cell changes. Across the first 80 µm of the cap, the analytical rate was 97.47 s⁻¹ and the two finest-grid estimates averaged 97.42 and 67.31 s⁻¹.
+
+![Mean stretching recovered on seven flow grids and the dependence of each tip estimate on the bubble’s starting position within a grid cell.](reference/bordel_tip.png)
+
+### The reference flow and grid
+
+Bordel, Kraakman and Muñoz give a 1 mm tube radius and 0.1 m/s mean liquid speed in Figure 1. I used the authors’ companion values for water at 25 °C, 0.00089 Pa s viscosity and 0.07199 N/m surface tension. The journal’s equations 77–78 give a bubble speed of 0.103189 m/s. Equations 3 and 5 then give a front-cap radius of 0.969495 mm. The two capillary numbers in these equations use the mean liquid and bubble speeds, respectively. These are model inputs and derived quantities. Figure 1 does not report a measured tip strain or uncertainty. The institutional PDF and current journal HTML display different surface conditions in equation 26. This benchmark uses the journal’s zero tangential stress condition and equations 24–31. The two coefficients in equation 31 agree with the authors’ `Kf` function. [Journal article](https://doi.org/10.1016/j.ces.2024.119949) · [Pinned companion code](https://github.com/SergioBordel/Taylor/blob/dd5b0c1c26afb9934d610cd2527228ba89d1607f/pyTaylor3.py) · [Institutional copy](https://uvadoc.uva.es/handle/10324/72936)
+
+On the axis, the liquid speed relative to the bubble is $u_r=(2U_s-U_b)(1-R_F/r)$. It is zero at the surface. The outward velocity gradient there is $(2U_s-U_b)/R_F=99.857$ s⁻¹. The transport code measures the normal speed 0.8 µm into the liquid divided by that distance. Its first surface segment spans 0–2 µm of arclength and has a midpoint reference value of 99.773 s⁻¹. Supplying the analytical surface and velocities directly to both finite-volume reconstructions recovers this value within 0.0003 s⁻¹. The native-gradient check instead measures a derivative at a point. Its analytical target 0.8 µm ahead on the axis is 99.692 s⁻¹. [Benchmark implementation and analytical targets](bordel_tip.py)
+
+The analytical liquid velocities are sampled at the same Cartesian cell widths and four transverse planes as the OpenLB study. The sampled spherical surface has the original four-cell phase-marker width. The existing cap extraction, liquid-only interpolation, one-cell normal-velocity correction and conservative moving-grid operator are used unchanged. The bubble translates past a fixed laboratory grid at the published-model speed. Snapshots are 25 µs apart. Halving this interval on the finest grid gave means of 99.70 and 66.82 s⁻¹ and the same 12 sign reversals. The paper’s cap retains its physical size, so each spacing resolves its curvature more finely than in our 0.4 mm square duct. [Cap extraction](nose_refinement/analysis.py) · [Moving-grid operator](oxygen_ale.py)
+
+### Where the normal-velocity estimate loses accuracy
+
+- **Sampling the liquid.** With the surface held fixed in the bubble frame, the normal-velocity estimate still averaged 66.82 s⁻¹ on the finest grid. Keeping the same surface and allowing interpolation across it using a smooth mathematical extension of the known liquid field gave 99.77 s⁻¹. The liquid-only interpolation loses part of the near-surface velocity gradient when the measurement sits inside one flow cell. With stationary-surface control spacings of 0.8, 0.4 and 0.2 µm, the mean liquid-only estimate recovered 99.78, 99.77 and 99.77 s⁻¹.
+- **Tracking the moving surface.** At the finest spacing the tracked tip shifted by up to 0.0191 µm from its exact position. Supplying the known surface motion while retaining the same sampled liquid velocities gave 52.79–81.03 s⁻¹ across starting positions. All 32 then gave stretching. The mean stayed low. Surface tracking explains the reversals in this test, while the liquid sampling accounts for the low average.
+- **Checking the velocities themselves.** A one-sided calculation using only exterior liquid cells recovered tip gradients of 99.832 s⁻¹ from axial speeds and 99.839 s⁻¹ from transverse gradients on the finest grid, against 99.857 s⁻¹ at the pole. At 0.8 µm the same checks gave 99.671 and 99.677 s⁻¹, against 99.692 s⁻¹. The original centred stencils also gave the correct sign in a smooth continuation of the field through the surface. The one-sided check uses three successive axial planes with a liquid fraction of at least 0.9. [Independent checks](../../../../tests/mass_transfer/test_bordel_tip.py)
+
+This supports using continuity as the first estimate to check on the actual OpenLB bubble. Its shape, near-surface velocity field and oxygen uptake in the square channel still require an independent comparison. The benchmark can be replayed from the repository root.
+
+```sh
+source scripts/env.sh
+module=examples.mass_transfer.taylor_oxygen.moving_film
+.venv/bin/python -m "$module.bordel_tip"
+.venv/bin/python -m "$module.plot_bordel_tip" results/bordel-tip.png
+```

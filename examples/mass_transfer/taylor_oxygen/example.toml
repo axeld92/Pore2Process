@@ -14,6 +14,7 @@ reference_files = [
     "bubble_patches/reference/controls.json", "bubble_patches/reference/patches.json",
     "moving_film/reference/assessment.json", "moving_film/reference/moving_interface.png",
     "moving_film/reference/nose_strain.json", "moving_film/reference/nose_strain.png",
+    "moving_film/reference/bordel_tip.json", "moving_film/reference/bordel_tip.png",
     "moving_film/nose_refinement/reference/summary.json", "moving_film/nose_refinement/reference/uptake.png",
 ]
 protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml", "moving_film/protocol.toml",
@@ -35,6 +36,8 @@ moving_surface_geometric_conservation = "passed"
 moving_surface_oxygen_balance = "passed"
 moving_regional_flux_magnitude = "conditional"
 nose_strain_at_oxygen_layer_scale = "conditional"
+bordel_sampled_tip_stretch_from_continuity = "passed"
+bordel_sampled_tip_stretch_from_normal_velocity = "failed"
 local_nose_refinement_forcing = "passed"
 common_nose_oxygen_uptake_on_tested_local_grids = "failed"
 matched_experimental_transfer = "not_assessed"
