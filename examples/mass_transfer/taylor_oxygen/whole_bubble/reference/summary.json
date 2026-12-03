@@ -1,0 +1,910 @@
+{
+  "scenario": {
+    "width_m": 0.0004,
+    "period_m": 0.0016,
+    "reference_velocity_m_s": 0.5,
+    "oxygen_diffusivity_m2_s": 2e-09,
+    "reynolds": 8.0,
+    "capillary": 0.08,
+    "exposure_interval_s": [
+      0.0001,
+      0.0002
+    ],
+    "prescribed_nose_mm_s": 1.9,
+    "nose_meridian_length_um": 80.0,
+    "body_cross_section_fraction": 0.9,
+    "wall_sector_half_angle_deg": 22.5
+  },
+  "flat_short_time_control": {
+    "plane_mm_s": 2.0902314205707646,
+    "fixed_mean_area_per_total_volume_initial_driving_force_s_inv": 5.943662291347085
+  },
+  "example_conversion": {
+    "initial_oxygen_deficit_g_m3": 8.26,
+    "rate_ng_s": {
+      "nose": 0.3042597448818879,
+      "front_shoulder": 4.328012946475203,
+      "wall_film": 3.010635230108916,
+      "corners": 2.980884850116397,
+      "rear_cap": 2.1062598668648733
+    },
+    "total_ng_s": 12.730052638447278,
+    "total_pg_in_window": 1.2730052638447278,
+    "source": "https://pubs.usgs.gov/tm/09/a6.2/tm9a6.2.pdf#page=29"
+  },
+  "analytical": {
+    "plane": {
+      "exact_mm_s_per_initial_area": 2.0902314205707637,
+      "refinement": [
+        {
+          "dr_um": 0.1,
+          "dt_us": 1.0,
+          "flux_mm_s": 2.096469849109364,
+          "relative_error": 0.002984563564208953,
+          "column_budget": 1.1210671973642432e-14
+        },
+        {
+          "dr_um": 0.05,
+          "dt_us": 0.5,
+          "flux_mm_s": 2.0923170743571062,
+          "relative_error": 0.000997809986883258,
+          "column_budget": 4.350093491700392e-14
+        },
+        {
+          "dr_um": 0.025,
+          "dt_us": 0.25,
+          "flux_mm_s": 2.0909826027055836,
+          "relative_error": 0.00035937749639947114,
+          "column_budget": 3.9735552552317835e-14
+        }
+      ]
+    },
+    "sphere": {
+      "exact_mm_s_per_initial_area": 2.103564753904098,
+      "refinement": [
+        {
+          "dr_um": 0.1,
+          "dt_us": 1.0,
+          "flux_mm_s": 2.1098025882623768,
+          "relative_error": 0.002965363603236959,
+          "column_budget": 3.0665799355465428e-15
+        },
+        {
+          "dr_um": 0.05,
+          "dt_us": 0.5,
+          "flux_mm_s": 2.1056502611615975,
+          "relative_error": 0.000991415763945236,
+          "column_budget": 5.806106079393236e-15
+        },
+        {
+          "dr_um": 0.025,
+          "dt_us": 0.25,
+          "flux_mm_s": 2.1043158995337015,
+          "relative_error": 0.00035708224727071247,
+          "column_budget": 7.206958137635391e-15
+        }
+      ]
+    },
+    "closed_film": {
+      "exact_mm_s_per_initial_area": 1.9379408602417831,
+      "refinement": [
+        {
+          "dr_um": 0.1,
+          "dt_us": 1.0,
+          "flux_mm_s": 1.9416923966526591,
+          "relative_error": 0.001935836375526856,
+          "column_budget": 1.003985017704896e-14
+        },
+        {
+          "dr_um": 0.05,
+          "dt_us": 0.5,
+          "flux_mm_s": 1.9387761555245295,
+          "relative_error": 0.0004310220708396706,
+          "column_budget": 4.4647575351343027e-14
+        },
+        {
+          "dr_um": 0.025,
+          "dt_us": 0.25,
+          "flux_mm_s": 1.9381096435023075,
+          "relative_error": 8.709412345186962e-05,
+          "column_budget": 3.943698966937664e-14
+        }
+      ]
+    },
+    "expanding": {
+      "exact_mm_s_per_initial_area": 3.2373318409364824,
+      "refinement": [
+        {
+          "dr_um": 0.1,
+          "dt_us": 1.0,
+          "flux_mm_s": 3.2463844359127108,
+          "relative_error": 0.0027963135758148905,
+          "column_budget": 3.605171932057912e-15
+        },
+        {
+          "dr_um": 0.05,
+          "dt_us": 0.5,
+          "flux_mm_s": 3.240910704655334,
+          "relative_error": 0.0011054979516145202,
+          "column_budget": 2.0091755660989243e-15
+        },
+        {
+          "dr_um": 0.025,
+          "dt_us": 0.25,
+          "flux_mm_s": 3.2387998179976423,
+          "relative_error": 0.00045345276088082365,
+          "column_budget": 7.371392582446656e-15
+        }
+      ]
+    },
+    "contracting": {
+      "exact_mm_s_per_initial_area": 1.339604216847688,
+      "refinement": [
+        {
+          "dr_um": 0.1,
+          "dt_us": 1.0,
+          "flux_mm_s": 1.3441014931309774,
+          "relative_error": 0.003357167905810421,
+          "column_budget": 1.4487294252998615e-15
+        },
+        {
+          "dr_um": 0.05,
+          "dt_us": 0.5,
+          "flux_mm_s": 1.340883598691125,
+          "relative_error": 0.0009550446522534894,
+          "column_budget": 3.014505254510946e-15
+        },
+        {
+          "dr_um": 0.025,
+          "dt_us": 0.25,
+          "flux_mm_s": 1.3399978439154745,
+          "relative_error": 0.00029383833137863746,
+          "column_budget": 2.884258979222131e-15
+        }
+      ]
+    }
+  },
+  "cases": {
+    "moving40": {
+      "n": 40,
+      "dx_um": 10.0,
+      "moving": true,
+      "provenance": {
+        "volume_sha256": [
+          "49401f0f9d995a426957f9ba2371c3895bcdf51ce7317e30ee330b358e77c73c",
+          "f2ed87abf0b08d1d945a530b3ffec49cb69423ff8573dceff3b3150846a8ea0e",
+          "7bf7d18288248e5e9dbd084c4bea7f9f52714850dbc3f094831f94ecfd92900f",
+          "753f61f32fd065dd3c9156162898e40356945a3b9caf9ef5c32ceca3ad104d16",
+          "d5056d81ff5be1a14a936a8de70d586fbd91c7360b3b9ebfb7a9fac4bf668fef",
+          "293f1689261d588f2371fe63c61127488f881197f524480235fb45274a2cc1fc",
+          "e85b13a9628cef0ac733e7c98ce66393b9e1f5414651c0bc41fc82adcd330c75",
+          "b560d702f139e947efc69b4e77ec30447cd5ea63eaab091e9b18e988644c33c8",
+          "44a92414aeeeb04eb7273dc367c96bd07fb360793f1f2cd3e305f46c85724c6e",
+          "35a3bc5f5042714a4ed27df40493993d687ffd8e606e892c75e426d0763d0a84",
+          "87afdd650b8324de0e2531520b3d5dfccd31d1bef36cf75831b2f8e6ad3275e0"
+        ],
+        "meridian_sha256": [
+          "6f9824377778ae6acee5ae5b8e677fe6d0ac789acc5938ce20cb7114e4c4e1b8",
+          "94bc47ffedf23ea9390325810cd511617a5044204cc1cd754a76185080888fb0",
+          "4f06fcdde748a7e0e64759e23024d3536aac4e75905ead99faed8cfd277e9270",
+          "5ae98f10b0f27cc5cdbcf90e6c53b54335509dd130e5593e52423be0f7582549",
+          "52ecc1febd6e9423bc717511b5c841b0ae90dd542658d0d1a1b699d8f644858a",
+          "a08482703620b5fdb4bd8955d02e700c725577ae5cfb422464b38c53391c0cc3",
+          "6ff444ea483ac11feb91259a33e92ab65c4933be4286c3880b29c3457420d194",
+          "0890b287eef1691b4f68935b17afb87a50e0ccd57b2c32a2073ee672009cf7e8",
+          "2c144e0535fed315cb8f890c18b0e388108bf5bed0b320c3833d52857088cd1d",
+          "647aa06f44fc5dfb17bdad1bb11b3089e5bc8e5e8f442209c8ceb9bda20df90b",
+          "f74c7cc8b8894738062318839cd1717c1c1f46cc468257b5d7d20e751e62fada"
+        ],
+        "native_series_sha256": "058a6dc79efeaeacd6fac5c58a9baf500db6277ff741dc45f428e9aca777083c",
+        "observed_header_sha256": "e7701b576ca059176a3964ee30bb30b96cddd0f42ea24d0f267a416f1d6abfa5"
+      },
+      "faces": 20480,
+      "maximum_surface_step_us": 8.346666666666636,
+      "normal_spacing_um": 0.05,
+      "scalar_step_us": 0.5,
+      "geometry": [
+        {
+          "exposure_us": 24.960000000000093,
+          "cut_area_mm2": 0.7271870771937288,
+          "tracked_area_relative_difference": -0.0005125092619541194,
+          "cut_gas_volume_H3": 0.8339105970756897,
+          "tracked_volume_relative_difference": -0.0005717916061527273,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 49.98000000000005,
+          "cut_area_mm2": 0.7270092731726623,
+          "tracked_area_relative_difference": -0.0005038898477868203,
+          "cut_gas_volume_H3": 0.8337927374886334,
+          "tracked_volume_relative_difference": -0.0005577453793110809,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 75.0,
+          "cut_area_mm2": 0.72685000180246,
+          "tracked_area_relative_difference": -0.0005100746124827582,
+          "cut_gas_volume_H3": 0.8336968017800805,
+          "tracked_volume_relative_difference": -0.0005673003916900621,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 100.01999999999995,
+          "cut_area_mm2": 0.7266980823313829,
+          "tracked_area_relative_difference": -0.0005017923387294898,
+          "cut_gas_volume_H3": 0.8336056388335676,
+          "tracked_volume_relative_difference": -0.0005599294832127066,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 125.0399999999999,
+          "cut_area_mm2": 0.7265479814961168,
+          "tracked_area_relative_difference": -0.0004896483322019973,
+          "cut_gas_volume_H3": 0.8335155347086558,
+          "tracked_volume_relative_difference": -0.0005508474993569656,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 150.0599999999999,
+          "cut_area_mm2": 0.7264050731779104,
+          "tracked_area_relative_difference": -0.00047633150534376334,
+          "cut_gas_volume_H3": 0.8334268774801854,
+          "tracked_volume_relative_difference": -0.0005378764680784576,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 175.0799999999998,
+          "cut_area_mm2": 0.7262732990790836,
+          "tracked_area_relative_difference": -0.0004733570835484535,
+          "cut_gas_volume_H3": 0.8333489282027776,
+          "tracked_volume_relative_difference": -0.0005426195506952336,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 199.91999999999985,
+          "cut_area_mm2": 0.726147718236268,
+          "tracked_area_relative_difference": -0.00046344873594139635,
+          "cut_gas_volume_H3": 0.833276377733608,
+          "tracked_volume_relative_difference": -0.000536874518349828,
+          "open_edges": 0
+        }
+      ],
+      "minimum_wall_gap_um": 17.349877297502125,
+      "layer": {
+        "maximum_relative_column_budget": 4.634997198732423e-15,
+        "maximum_outer_concentration": 1.1418939010101932e-09,
+        "concentration_bounds": [
+          0.0,
+          0.9840068459998811
+        ],
+        "normal_extent_um": [
+          4.541014233213241,
+          21.063623859864137
+        ]
+      },
+      "uptake": {
+        "regions": {
+          "nose": {
+            "area_mm2": 0.01935859138231353,
+            "mean_flux_mm_s": 1.8999999999999997,
+            "mean_distance_to_nearest_wall_um": 154.05519008572705,
+            "conductance_m3_s": 3.6781323626395704e-11,
+            "fraction": 0.02393185445917217
+          },
+          "front_shoulder": {
+            "area_mm2": 0.22621659711619543,
+            "mean_flux_mm_s": 2.2398244559311458,
+            "mean_distance_to_nearest_wall_um": 66.20814315287663,
+            "conductance_m3_s": 5.066854665583777e-10,
+            "fraction": 0.32967608684834854
+          },
+          "wall_film": {
+            "area_mm2": 0.1692487533969788,
+            "mean_flux_mm_s": 2.1805895991363236,
+            "mean_distance_to_nearest_wall_um": 22.553993712119826,
+            "conductance_m3_s": 3.690620713242405e-10,
+            "fraction": 0.2401311020518553
+          },
+          "corners": {
+            "area_mm2": 0.1753183842774041,
+            "mean_flux_mm_s": 2.093875668431023,
+            "mean_distance_to_nearest_wall_um": 44.654880452002025,
+            "conductance_m3_s": 3.6709489906709643e-10,
+            "fraction": 0.2388511568102896
+          },
+          "rear_cap": {
+            "area_mm2": 0.13591986334648715,
+            "mean_flux_mm_s": 1.8929927416203205,
+            "mean_distance_to_nearest_wall_um": 83.7308534183958,
+            "conductance_m3_s": 2.5729531475692605e-10,
+            "fraction": 0.16740979983033424
+          }
+        },
+        "split_within_each_body_region": {
+          "wall_film": [
+            0.24993143229980086,
+            0.2500685406910243,
+            0.24993145427359356,
+            0.25006857273558136
+          ],
+          "corners": [
+            0.24999994838902248,
+            0.25000000142215123,
+            0.2500000493961679,
+            0.2500000007926582
+          ]
+        },
+        "total_area_mm2": 0.726062189519379,
+        "total_conductance_m3_s": 1.5369190753330366e-09,
+        "cell_volume_m3": 2.5600000000000005e-10,
+        "liquid_volume_m3": 2.009966405395496e-10,
+        "liquid_holdup": 0.7851431271076155,
+        "area_per_cell_volume_m_inv": 2836.1804278100735,
+        "mean_bulk_saturation": [
+          0.0018263759705401022,
+          0.0025910251065691297
+        ],
+        "mean_flux_mm_s": 2.116787098293066,
+        "kLa_total_volume_s_inv": 6.0168799177499945,
+        "kLa_liquid_volume_s_inv": 7.663417929818155,
+        "initial_0_to_0p1ms_unprescribed_nose_total_s_inv": 14.352776183906737,
+        "initial_driving_force_total_s_inv": 6.003590138019673,
+        "unadjusted_nose_mm_s": 1.91444488772735,
+        "meridian_wall_film_mm_s": 2.3240680276200383,
+        "fitted_nose_dose_minus_computed_m3": -2.796326790771681e-17,
+        "unadjusted_inventory_at_end_m3": 5.208153052419313e-13
+      },
+      "separate_moving_meridian_ale_mm_s": 2.3220013965512956
+    },
+    "moving64": {
+      "n": 64,
+      "dx_um": 6.25,
+      "moving": true,
+      "provenance": {
+        "volume_sha256": [
+          "d387f59d1d930fda9eb66e57a461b960dba0b68de2e8548e6af4764b2ca29bc5",
+          "f3d523751167f9b3277471f872d38daf88b2f769b970a78bbf570d1d667ce81d",
+          "40132c78704d5242c3da9b4a75066d6675b59444f10c51706be2d59c55d0dfa3",
+          "80f39549162edc4fff62c1f82f8ff405bbb0731236d2629e10dfb4268e552cc4",
+          "10ae5dfc11a0061c5b31b4a30cab9d2218ad0cf80e623b4758aa785b962b3b3a",
+          "3cbea2ef235c0b3508a716a9a22c2c9123c2283dd575e585bfdec4482423aaa8",
+          "bd2632319f22b66019047e091a1ecb863221054a8a973293adad698f5e670a5c",
+          "07db4e97e2ab474615754a77b0d3ffe3617bb821692f5e9f79d4072c46c36778",
+          "5d46c7232bb975bddfe32b3292da2cf6c48419aa2b957f8755471d309ed085ff",
+          "89bad9eabdb45c484aa15b53cc2bc10d441abbe0123bed41c72e2b16b3992f89",
+          "7dd4467ceca685672e57c9639016005a78107513950d6533a794103301516d45"
+        ],
+        "meridian_sha256": [
+          "7a74e893e389e8e1beff7887be9316708789f54a3ebfb88539165a0a82dc33cf",
+          "ba46c6f38b49e32a09b6e3f83989bad341f775446a88905b4cf59db6a9b90918",
+          "af6b314c8c49d2f0eb1ca616117d9970f7123e133047aaaaee48b758a2f964e4",
+          "425c58a1f3ad7d35f502cdab7a39181a66640731735b4a802604ab1a5b3f1aab",
+          "e1a6f1ca6396f5a48f567f838b2e19420c260b3cf06fdb95482b6a968b58ecf7",
+          "3411641d5fd69cebe669759b49ea8fcf1f2855022bc2969cbcd79fa7a5e838b1",
+          "36ffcd88556831d7463324f48997ddf1bcff4a63e0cce26fa66bf34ba3db961c",
+          "65b90938356b38781022fb13cc83ccbf6a06c8a1d8b2b7f93685f396b866727b",
+          "f19371045a11be189d8bd8e44dbafc6046b0267a46cad432bcc901d6ac6fd49e",
+          "26e9343071eaa3d3785856524eac99a47e82909adc70e52d5235f41a73dbf798",
+          "17ecebd4cbb86abaabc6bc95971fdab6589cb7022c461c3e53ed03fc8f3d61df"
+        ],
+        "native_series_sha256": "78694b912eb501312e26302e4f3815c14199d69946223ddd5f9e51ac45278033",
+        "observed_header_sha256": "e7701b576ca059176a3964ee30bb30b96cddd0f42ea24d0f267a416f1d6abfa5"
+      },
+      "faces": 20480,
+      "maximum_surface_step_us": 8.343750000000007,
+      "normal_spacing_um": 0.05,
+      "scalar_step_us": 0.5,
+      "geometry": [
+        {
+          "exposure_us": 25.007812499999996,
+          "cut_area_mm2": 0.7288657929690712,
+          "tracked_area_relative_difference": -0.0005032394378378102,
+          "cut_gas_volume_H3": 0.8376992226301143,
+          "tracked_volume_relative_difference": -0.0006995478304405722,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 49.968750000000036,
+          "cut_area_mm2": 0.7287410659797755,
+          "tracked_area_relative_difference": -0.0004903933069293487,
+          "cut_gas_volume_H3": 0.8376411811454058,
+          "tracked_volume_relative_difference": -0.000685272709117779,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 75.0,
+          "cut_area_mm2": 0.7286191805435008,
+          "tracked_area_relative_difference": -0.00048090231399056105,
+          "cut_gas_volume_H3": 0.8375814209620207,
+          "tracked_volume_relative_difference": -0.00067440181304812,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 100.03124999999999,
+          "cut_area_mm2": 0.7285014382874343,
+          "tracked_area_relative_difference": -0.00047238533835791685,
+          "cut_gas_volume_H3": 0.8375227613666117,
+          "tracked_volume_relative_difference": -0.0006644601652054938,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 124.99218749999983,
+          "cut_area_mm2": 0.7283890237147611,
+          "tracked_area_relative_difference": -0.00046629559083466443,
+          "cut_gas_volume_H3": 0.8374657191099599,
+          "tracked_volume_relative_difference": -0.0006574006307537017,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 150.02343749999983,
+          "cut_area_mm2": 0.7282805275532486,
+          "tracked_area_relative_difference": -0.00045888963489770784,
+          "cut_gas_volume_H3": 0.8374107052967421,
+          "tracked_volume_relative_difference": -0.0006500572929349913,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 174.984375,
+          "cut_area_mm2": 0.7281752314366642,
+          "tracked_area_relative_difference": -0.00045582052369352866,
+          "cut_gas_volume_H3": 0.8373565709001013,
+          "tracked_volume_relative_difference": -0.0006491872886824623,
+          "open_edges": 0
+        }
+      ],
+      "minimum_wall_gap_um": 14.638469494748275,
+      "layer": {
+        "maximum_relative_column_budget": 5.650754577095253e-15,
+        "maximum_outer_concentration": 1.4083717366957085e-10,
+        "concentration_bounds": [
+          0.0,
+          0.9830258824703698
+        ],
+        "normal_extent_um": [
+          5.0064932799316875,
+          23.13811387113549
+        ]
+      },
+      "uptake": {
+        "regions": {
+          "nose": {
+            "area_mm2": 0.019387010633483363,
+            "mean_flux_mm_s": 1.9,
+            "mean_distance_to_nearest_wall_um": 153.99227821423898,
+            "conductance_m3_s": 3.683532020361839e-11,
+            "fraction": 0.02390090233900238
+          },
+          "front_shoulder": {
+            "area_mm2": 0.23356589674326264,
+            "mean_flux_mm_s": 2.243360520460575,
+            "mean_distance_to_nearest_wall_um": 65.02118202300001,
+            "conductance_m3_s": 5.239725116798067e-10,
+            "fraction": 0.33998390025534914
+          },
+          "wall_film": {
+            "area_mm2": 0.16774029084598685,
+            "mean_flux_mm_s": 2.172904805364934,
+            "mean_distance_to_nearest_wall_um": 21.181696441329553,
+            "conductance_m3_s": 3.6448368403255643e-10,
+            "fraction": 0.23649825461178398
+          },
+          "corners": {
+            "area_mm2": 0.17232934618799517,
+            "mean_flux_mm_s": 2.0941409637780257,
+            "mean_distance_to_nearest_wall_um": 44.745930168630046,
+            "conductance_m3_s": 3.6088194311336525e-10,
+            "fraction": 0.23416123521072768
+          },
+          "rear_cap": {
+            "area_mm2": 0.13492438606329948,
+            "mean_flux_mm_s": 1.8899114437867697,
+            "mean_distance_to_nearest_wall_um": 83.59611913401825,
+            "conductance_m3_s": 2.549951412669338e-10,
+            "fraction": 0.16545570758313694
+          }
+        },
+        "split_within_each_body_region": {
+          "wall_film": [
+            0.24999033404297763,
+            0.2500102415234637,
+            0.24999002119176775,
+            0.25000940324179094
+          ],
+          "corners": [
+            0.24999964438415273,
+            0.24999981860660067,
+            0.25000006006155323,
+            0.2500004769476934
+          ]
+        },
+        "total_area_mm2": 0.7279469304740275,
+        "total_conductance_m3_s": 1.5411686002962803e-09,
+        "cell_volume_m3": 2.5600000000000005e-10,
+        "liquid_volume_m3": 2.016320744895314e-10,
+        "liquid_holdup": 0.7876252909747319,
+        "area_per_cell_volume_m_inv": 2843.542697164169,
+        "mean_bulk_saturation": [
+          0.0018249327512538027,
+          0.002589279695656389
+        ],
+        "mean_flux_mm_s": 2.117144170513496,
+        "kLa_total_volume_s_inv": 6.033506729553588,
+        "kLa_liquid_volume_s_inv": 7.660377083735813,
+        "initial_0_to_0p1ms_unprescribed_nose_total_s_inv": 14.386763326374718,
+        "initial_driving_force_total_s_inv": 6.020189844907344,
+        "unadjusted_nose_mm_s": 1.9164320591687711,
+        "meridian_wall_film_mm_s": 2.3154469517313685,
+        "fitted_nose_dose_minus_computed_m3": -3.185685058349937e-17,
+        "unadjusted_inventory_at_end_m3": 5.221136933194038e-13
+      },
+      "separate_moving_meridian_ale_mm_s": 2.3102618508224313,
+      "sensitivities": {
+        "coarser_normal_grid": {
+          "total_area_mm2": 0.7279469304740275,
+          "mean_flux_mm_s": 2.121259134180145,
+          "total_conductance_m3_s": 1.5441640754664298e-09,
+          "kLa_total_volume_s_inv": 6.045205478934621,
+          "meridian_wall_film_mm_s": 2.319724312095797,
+          "column_budget": 3.496150771268438e-15
+        },
+        "finer_normal_grid": {
+          "total_area_mm2": 0.7279469304740275,
+          "mean_flux_mm_s": 2.115889846192601,
+          "total_conductance_m3_s": 1.540255518757066e-09,
+          "kLa_total_volume_s_inv": 6.029940752976401,
+          "meridian_wall_film_mm_s": 2.31403949246616,
+          "column_budget": 6.6856133255084875e-15
+        },
+        "planar_layers_exact_area_history": {
+          "total_area_mm2": 0.7279469304740275,
+          "mean_flux_mm_s": 2.106996796526324,
+          "total_conductance_m3_s": 1.5337818505499467e-09,
+          "kLa_total_volume_s_inv": 6.004574063389998,
+          "meridian_wall_film_mm_s": 2.30831092031553
+        },
+        "coarser_surface": {
+          "total_area_mm2": 0.7269914208872652,
+          "mean_flux_mm_s": 2.116635806944564,
+          "total_conductance_m3_s": 1.5387760727914918e-09,
+          "kLa_total_volume_s_inv": 6.02412110178985,
+          "meridian_wall_film_mm_s": 2.311087614489202
+        },
+        "half_tracking_step": {
+          "total_area_mm2": 0.7279469360731878,
+          "mean_flux_mm_s": 2.117114460087587,
+          "total_conductance_m3_s": 1.5411469845370004e-09,
+          "kLa_total_volume_s_inv": 6.033422114488429,
+          "meridian_wall_film_mm_s": 2.3155360216473033
+        },
+        "velocity_at_0p63um": {
+          "total_area_mm2": 0.7279468118063978,
+          "mean_flux_mm_s": 2.11707547139723,
+          "total_conductance_m3_s": 1.54111833975714e-09,
+          "kLa_total_volume_s_inv": 6.033309775722439,
+          "meridian_wall_film_mm_s": 2.313768764033974
+        },
+        "every_second_native_observation": {
+          "total_area_mm2": 0.7279469989293286,
+          "mean_flux_mm_s": 2.117130223550029,
+          "total_conductance_m3_s": 1.541158592575822e-09,
+          "kLa_total_volume_s_inv": 6.033467484227827,
+          "meridian_wall_film_mm_s": 2.315884752104786
+        },
+        "regional_quadrature_order8": {
+          "nose": 0.023901204609967676,
+          "front_shoulder": 0.3399689950230776,
+          "wall_film": 0.23649129379666922,
+          "corners": 0.2341861619304117,
+          "rear_cap": 0.16545234463987382
+        },
+        "wall_sector_15_body_cut_0.9": {
+          "shares": {
+            "nose": 0.023900902339002376,
+            "front_shoulder": 0.3399839002553491,
+            "wall_film": 0.15832089205257904,
+            "corners": 0.3123385977699326,
+            "rear_cap": 0.1654557075831369
+          },
+          "total_area_mm2": 0.7279469304740275,
+          "mean_flux_mm_s": 2.1171441705134963,
+          "total_conductance_m3_s": 1.5411686002962805e-09,
+          "kLa_total_volume_s_inv": 6.033506729553588,
+          "meridian_wall_film_mm_s": 2.3154469517313685
+        },
+        "wall_sector_30_body_cut_0.9": {
+          "shares": {
+            "nose": 0.02390090233900238,
+            "front_shoulder": 0.33998390025534914,
+            "wall_film": 0.3144209296060084,
+            "corners": 0.15623856021650323,
+            "rear_cap": 0.16545570758313694
+          },
+          "total_area_mm2": 0.7279469304740275,
+          "mean_flux_mm_s": 2.117144170513496,
+          "total_conductance_m3_s": 1.5411686002962803e-09,
+          "kLa_total_volume_s_inv": 6.033506729553588,
+          "meridian_wall_film_mm_s": 2.3154469517313685
+        },
+        "wall_sector_22.5_body_cut_0.85": {
+          "shares": {
+            "nose": 0.023900902339002373,
+            "front_shoulder": 0.272462540509866,
+            "wall_film": 0.2778384989198276,
+            "corners": 0.2756036610322481,
+            "rear_cap": 0.15019439719905583
+          },
+          "total_area_mm2": 0.7279469304740275,
+          "mean_flux_mm_s": 2.1171441705134963,
+          "total_conductance_m3_s": 1.5411686002962807e-09,
+          "kLa_total_volume_s_inv": 6.033506729553593,
+          "meridian_wall_film_mm_s": 2.3154469517313685
+        },
+        "wall_sector_22.5_body_cut_0.95": {
+          "shares": {
+            "nose": 0.02390090233900238,
+            "front_shoulder": 0.45405766969495004,
+            "wall_film": 0.16748641477301973,
+            "corners": 0.16528994432145402,
+            "rear_cap": 0.18926506887157396
+          },
+          "total_area_mm2": 0.7279469304740276,
+          "mean_flux_mm_s": 2.1171441705134955,
+          "total_conductance_m3_s": 1.5411686002962803e-09,
+          "kLa_total_volume_s_inv": 6.033506729553588,
+          "meridian_wall_film_mm_s": 2.3154469517313685
+        }
+      }
+    },
+    "frozen64": {
+      "n": 64,
+      "dx_um": 6.25,
+      "moving": false,
+      "provenance": {
+        "terminal_sha256": "7dd4467ceca685672e57c9639016005a78107513950d6533a794103301516d45",
+        "native_series_sha256": "78694b912eb501312e26302e4f3815c14199d69946223ddd5f9e51ac45278033"
+      },
+      "faces": 20480,
+      "maximum_surface_step_us": 10.000000000000009,
+      "normal_spacing_um": 0.05,
+      "scalar_step_us": 0.5,
+      "geometry": [
+        {
+          "exposure_us": 0.0,
+          "cut_area_mm2": 0.72797142479689,
+          "tracked_area_relative_difference": -0.0005029990438233378,
+          "cut_gas_volume_H3": 0.8372456308535274,
+          "tracked_volume_relative_difference": -0.00069885709535078,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 200.0,
+          "cut_area_mm2": 0.72797142479689,
+          "tracked_area_relative_difference": -0.0004541184037956114,
+          "cut_gas_volume_H3": 0.8372456308535274,
+          "tracked_volume_relative_difference": -0.0006497083527512437,
+          "open_edges": 0
+        }
+      ],
+      "minimum_wall_gap_um": 14.562112946064065,
+      "layer": {
+        "maximum_relative_column_budget": 5.036476503629996e-15,
+        "maximum_outer_concentration": 7.374702923559558e-11,
+        "concentration_bounds": [
+          0.0,
+          0.9829209420431287
+        ],
+        "normal_extent_um": [
+          5.0744069363081294,
+          21.07934350393588
+        ]
+      },
+      "uptake": {
+        "regions": {
+          "nose": {
+            "area_mm2": 0.019357887709867426,
+            "mean_flux_mm_s": 1.9,
+            "mean_distance_to_nearest_wall_um": 154.0254281437046,
+            "conductance_m3_s": 3.677998664874811e-11,
+            "fraction": 0.02386377703837911
+          },
+          "front_shoulder": {
+            "area_mm2": 0.23616618961269997,
+            "mean_flux_mm_s": 2.2461990209991702,
+            "mean_distance_to_nearest_wall_um": 64.70714331143877,
+            "conductance_m3_s": 5.304762639011512e-10,
+            "fraction": 0.34418629367067244
+          },
+          "wall_film": {
+            "area_mm2": 0.1662499695823128,
+            "mean_flux_mm_s": 2.169320405756219,
+            "mean_distance_to_nearest_wall_um": 20.954963530866234,
+            "conductance_m3_s": 3.606494514712619e-10,
+            "fraction": 0.23399840193299423
+          },
+          "corners": {
+            "area_mm2": 0.17087618339543276,
+            "mean_flux_mm_s": 2.0867593281378283,
+            "mean_distance_to_nearest_wall_um": 44.466896323637336,
+            "conductance_m3_s": 3.5657746965700963e-10,
+            "fraction": 0.23135639808868455
+          },
+          "rear_cap": {
+            "area_mm2": 0.13498794588522317,
+            "mean_flux_mm_s": 1.9021278118586131,
+            "mean_distance_to_nearest_wall_um": 83.46975841537792,
+            "conductance_m3_s": 2.567643261339485e-10,
+            "fraction": 0.1665951292692697
+          }
+        },
+        "split_within_each_body_region": {
+          "wall_film": [
+            0.2500130643209409,
+            0.2499870524421553,
+            0.25001322269811416,
+            0.2499866605387896
+          ],
+          "corners": [
+            0.2500011018399512,
+            0.24999892947469585,
+            0.2500005015530693,
+            0.24999946713228355
+          ]
+        },
+        "total_area_mm2": 0.7276381761855362,
+        "total_conductance_m3_s": 1.5412474978121193e-09,
+        "cell_volume_m3": 2.5600000000000005e-10,
+        "liquid_volume_m3": 2.0162878631557056e-10,
+        "liquid_holdup": 0.7876124465451974,
+        "area_per_cell_volume_m_inv": 2842.33662572475,
+        "mean_bulk_saturation": [
+          0.0018230737614447576,
+          0.002587472300946901
+        ],
+        "mean_flux_mm_s": 2.1181509550415973,
+        "kLa_total_volume_s_inv": 6.033804519158121,
+        "kLa_liquid_volume_s_inv": 7.660880101152476,
+        "initial_0_to_0p1ms_unprescribed_nose_total_s_inv": 14.371860319720994,
+        "initial_driving_force_total_s_inv": 6.02049803832859,
+        "unadjusted_nose_mm_s": 1.9267526983280265,
+        "meridian_wall_film_mm_s": 2.31495170564424,
+        "fitted_nose_dose_minus_computed_m3": -5.17875730169895e-17,
+        "unadjusted_inventory_at_end_m3": 5.217606872380974e-13
+      },
+      "separate_moving_meridian_ale_mm_s": 2.3102618508224313
+    },
+    "frozen88": {
+      "n": 88,
+      "dx_um": 4.545454545454546,
+      "moving": false,
+      "provenance": {
+        "terminal_sha256": "9547ce846b2e1c756a9e47112cab5674c37bf107a96923766712936973dc6627",
+        "native_series_sha256": "47c8498d2c1c32e1f472a06c488c2768fcf92a3bbe9c2b7a884d8fa09ae67d68"
+      },
+      "faces": 20480,
+      "maximum_surface_step_us": 10.000000000000009,
+      "normal_spacing_um": 0.05,
+      "scalar_step_us": 0.5,
+      "geometry": [
+        {
+          "exposure_us": 0.0,
+          "cut_area_mm2": 0.7294224897953899,
+          "tracked_area_relative_difference": -0.0004897339751417373,
+          "cut_gas_volume_H3": 0.8395890527176946,
+          "tracked_volume_relative_difference": -0.0007210999984640365,
+          "open_edges": 0
+        },
+        {
+          "exposure_us": 200.0,
+          "cut_area_mm2": 0.7294224897953899,
+          "tracked_area_relative_difference": -0.00045324678163616294,
+          "cut_gas_volume_H3": 0.8395890527176946,
+          "tracked_volume_relative_difference": -0.0006867602327096378,
+          "open_edges": 0
+        }
+      ],
+      "minimum_wall_gap_um": 13.761799968778998,
+      "layer": {
+        "maximum_relative_column_budget": 4.54864751559414e-15,
+        "maximum_outer_concentration": 1.1123813680757893e-11,
+        "concentration_bounds": [
+          0.0,
+          0.9820999996475649
+        ],
+        "normal_extent_um": [
+          5.198357691408901,
+          22.33459949760502
+        ]
+      },
+      "uptake": {
+        "regions": {
+          "nose": {
+            "area_mm2": 0.019382429705417335,
+            "mean_flux_mm_s": 1.9000000000000004,
+            "mean_distance_to_nearest_wall_um": 153.98624482179878,
+            "conductance_m3_s": 3.682661644029294e-11,
+            "fraction": 0.023844446195089134
+          },
+          "front_shoulder": {
+            "area_mm2": 0.23618868318425099,
+            "mean_flux_mm_s": 2.2484657640176646,
+            "mean_distance_to_nearest_wall_um": 64.54991249774132,
+            "conductance_m3_s": 5.31062167988203e-10,
+            "fraction": 0.3438513910549575
+          },
+          "wall_film": {
+            "area_mm2": 0.16723879658410928,
+            "mean_flux_mm_s": 2.169839068884989,
+            "mean_distance_to_nearest_wall_um": 20.755470561016896,
+            "conductance_m3_s": 3.6288127466150977e-10,
+            "fraction": 0.23495786105955116
+          },
+          "corners": {
+            "area_mm2": 0.1716667485902339,
+            "mean_flux_mm_s": 2.084876216620206,
+            "mean_distance_to_nearest_wall_um": 44.53179467546677,
+            "conductance_m3_s": 3.57903921320299e-10,
+            "fraction": 0.23173513126761205
+          },
+          "rear_cap": {
+            "area_mm2": 0.13461203837515112,
+            "mean_flux_mm_s": 1.9001168282811414,
+            "mean_distance_to_nearest_wall_um": 83.5158836354971,
+            "conductance_m3_s": 2.5577859940585146e-10,
+            "fraction": 0.16561117042279022
+          }
+        },
+        "split_within_each_body_region": {
+          "wall_film": [
+            0.25004055570004063,
+            0.24995931462656013,
+            0.25003610585493896,
+            0.24996402381846022
+          ],
+          "corners": [
+            0.25000226519215846,
+            0.2500005205659386,
+            0.24999908183306624,
+            0.2499981324088366
+          ]
+        },
+        "total_area_mm2": 0.7290886964391627,
+        "total_conductance_m3_s": 1.544452579816156e-09,
+        "cell_volume_m3": 2.5600000000000005e-10,
+        "liquid_volume_m3": 2.01849603703705e-10,
+        "liquid_holdup": 0.7884750144675975,
+        "area_per_cell_volume_m_inv": 2848.002720465479,
+        "mean_bulk_saturation": [
+          0.0018247297947378849,
+          0.0025898799617321477
+        ],
+        "mean_flux_mm_s": 2.118332909780655,
+        "kLa_total_volume_s_inv": 6.046364355085419,
+        "kLa_liquid_volume_s_inv": 7.66842860476449,
+        "initial_0_to_0p1ms_unprescribed_nose_total_s_inv": 14.400681188474067,
+        "initial_driving_force_total_s_inv": 6.033017889906859,
+        "unadjusted_nose_mm_s": 1.9269941323127076,
+        "meridian_wall_film_mm_s": 2.2964512278935127,
+        "fitted_nose_dose_minus_computed_m3": -5.232118720097854e-17,
+        "unadjusted_inventory_at_end_m3": 5.228185651030015e-13
+      },
+      "separate_moving_meridian_ale_mm_s": 2.295703841789209
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "49d1dfadda5c89f1bbbf9e18736e3b1571156262b8a693511b6519ef0fca1bcf",
+    "protocol.toml": "d44cd9db6e2ef681c3085b15f74ff06a7425b987810da43325955e8ad26b54db",
+    "carrier.py": "fc8ce849938cccc967af75fdfa3cbf0e49b0d01f236dcd8f8a2dd1e0063d5f0d",
+    "surface.py": "8a63a7d6a64d3d7accb48a3bdcbc4b20993d27653274196aff13bf2c78c2afe8",
+    "transport.py": "d1e82745628bc946f2acba52d2cab793c82f730abc7d513e193f862443fd27e4",
+    "layers.cpp": "71a0f3cd81f06f08e62dd385ef061db85ddbc2552dcc04b5ec7b80d37726105e",
+    "study.py": "255e7aa4fd251150ce21cd8ccef64567e6af1f2e248b4f97f228b0795cf2638b",
+    "plot.py": "d4c217f6316790452908dcb15c80a87572c3f93d042af5f08801f77ec7793dea",
+    "../openlb/carrier.h": "966faf91dc34db6fcb4e8148e89bae2a0a1f482ecabbbca61261a65d15643b9b",
+    "../moving_film/carrier.py": "5b0dda7b851904e8626e300e78add95d182d69bbeeb51fc783e555b7165d32c3",
+    "../moving_film/kinematics.py": "3305269077eb734d84adf0ea791bcd7a23734451124507c9aa96d963cc52c1b8",
+    "../moving_film/nose_refinement/reference/liquid_side.json": "c6e30d1dab0ddeaec7c06869cbef39e921b566816efd4a4fd1d4fdbdb7bd4aab",
+    "../moving_film/reference/oxygen_n40.json": "87be87f10e0e37403c89d92f1c624923fa096ea25e8fdb3412b8b36827b5c1ca",
+    "../moving_film/reference/oxygen_n64.json": "cc01203323365035b771a0993a86845ca4697cc083b6eefa252a6844ee79c7b7",
+    "../moving_film/reference/oxygen_n88.json": "0a0af0abaddb0d223f017a131d7d5316268292296add5c830535ef2b799b4f94"
+  }
+}

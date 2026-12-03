@@ -1,0 +1,20 @@
+parent_flow = "../moving_film/protocol.toml"
+tracked_liquid_fraction = 0.5
+velocity_donors = "Liquid fraction > 0.5. Tangential velocity from OpenLB, normal speed from the observed moving phase contour."
+initial_condition = "Uniform liquid concentration, stepped at exposure time zero to a fixed interfacial equilibrium concentration."
+nose_length_um = 80.0
+nose_flux_mm_s = 1.9
+body_cross_section_fraction = 0.90
+wall_sector_half_angle_deg = 22.5
+body_sensitivity_fractions = [0.85, 0.90, 0.95]
+oxygen_layer = "Curved material columns conserve liquid volume and diffuse oxygen normal to the gas interface. The outer boundary reflects. Tangential diffusion and shear within the thin scalar layer are neglected."
+normal_depth_um = 8.0
+normal_spacing_um = 0.05
+scalar_step_us = 0.5
+icosphere_subdivision = 5
+maximum_tracking_step_us = 10.0
+regional_quadrature_order = 4
+volume_basis = "One periodic length (four channel widths). The liquid-only basis uses the OpenLB phase-integrated liquid volume."
+conversion_deficit_g_m3 = 8.26
+conversion_conditions = "Illustration: air, initially oxygen-free fresh water, 25 degrees Celsius, 760 mm Hg. USGS National Field Manual, Dissolved Oxygen, Table 6.2-2. Tabulated to 0.01 mg/L."
+conversion_source = "https://pubs.usgs.gov/tm/09/a6.2/tm9a6.2.pdf#page=29"

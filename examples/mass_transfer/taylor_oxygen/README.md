@@ -4,6 +4,8 @@ This standalone example starts with a liquid film with a known analytical soluti
 
 The moving-interface study follows the bubble through a 0.20 ms absorption interval. It compares the original flow grid with two finer grids and measures liquid velocity relative to the moving gas surface. [Moving-interface results and reproduction](moving_film/README.md)
 
+Integrating over both caps, the four wall films and the four corner-facing surfaces gives a short-exposure $k_La$ of about 6 s⁻¹ per total channel volume. The calculation uses 1.9 mm/s for the nose and computes the flux elsewhere from the three-dimensional OpenLB flow and liquid oxygen layers. [Whole-bubble uptake, regional shares and volume conventions](whole_bubble/README.md)
+
 ## Reproduce the flowing film and local bubble transfer
 
 Use the native toolchain described below for the new OpenLB film. The local bubble transport runs directly from compact, tracked OpenLB velocity and geometry profiles. From the repository root, run
