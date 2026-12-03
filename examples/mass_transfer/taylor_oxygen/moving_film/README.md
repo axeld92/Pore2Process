@@ -2,6 +2,8 @@
 
 Following the moving Taylor bubble gave a higher local oxygen flux in the wall film than at the nose on all three flow grids. On the finest grid the film estimates agreed within 0.006 mm/s. The predicted enhancement ranged from 5.6% to 21.8% because the two reconstructions gave different nose fluxes. The calculation samples a strip in the central plane of a square channel from the bubble tip to the middle of its body. [Frozen-bubble results](../LAYERS.md) · [Matched numerical comparisons](reference/assessment.json)
 
+Direct measurements of the native velocity gradients confirm normal stretching in the resolved liquid ahead of the nose. At 0.8 µm the two flow measurements disagree on the sign. [Independent bubble-nose strain check](NOSE_STRAIN.md)
+
 ## Regional oxygen uptake
 
 The table uses 0.1 µm oxygen cells. Rates are averaged over 0.10–0.20 ms and divided by the difference between saturation and the initial liquid concentration. The last two columns express the difference between film and nose as a percentage of the nose flux. Frozen controls use the same flow grid, oxygen solver and velocity reconstruction as their moving counterparts.
