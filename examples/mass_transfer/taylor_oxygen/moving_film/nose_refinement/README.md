@@ -29,6 +29,33 @@ Enlarging the 2.5 µm patch from 120 × 84 × 56 to 148 × 100 × 80 cells incre
 
 At their original spacing, the local patches reproduced both rates calculated from the corresponding full-channel velocity fields to within 0.02%. The from-rest parent runs also reproduced every retained phase and velocity moment at 10,164 overlapping space-time stations on the 40-cell grid and 47,520 on the 88-cell grid. The earlier full-length oxygen strip on the 88-cell flow gave 1.884 and 2.169 mm/s. The common 112 µm buffered strip used here gave 1.884 and 2.171 mm/s on that original full-channel flow.
 
+## Oxygen uptake from liquid-side cells
+
+**The liquid velocities support the lower, continuity-based nose uptake of about 1.9 mm/s.** On the 2.27 µm flow grid, the original estimates were 1.895 mm/s from continuity and 2.305 mm/s from normal velocity. The table gives a third estimate based on the slope of the measured normal velocity outside the diffuse interface. Rates are oxygen flux divided by the initial concentration difference, averaged from 0.10 to 0.20 ms after oxygen exposure began. The nose covers the first 80 µm of arclength along the central meridian. [Numerical results and inputs](reference/liquid_side.json)
+
+| Minimum liquid fraction of every velocity donor | Distance to first sample (µm) | Measured normal stretching across the nose (s⁻¹) | First 2 µm at the tip (mm/s) | First 80 µm of nose (mm/s) |
+| ---: | ---: | ---: | ---: | ---: |
+| 90% | 5.68–7.95 | 1,695 | 1.774 | 1.866 |
+| 95% | 6.82–9.66 | 1,524 | 1.802 | 1.891 |
+| 99% | 10.23–13.64 | 1,305 | 1.835 | 1.922 |
+
+The resolved liquid stretched at every sampled nose station and contributing snapshot at all three cutoffs. At flow age $t^*\simeq 2$, for example, two adjacent axial planes 5.69 and 7.97 µm ahead of the tip gave laboratory speeds of 0.29489 and 0.30115 m/s. The liquid farther from the surface was moving faster, giving 2,755 s⁻¹ of stretching. In the first 0.8 µm, the original oxygen reconstructions implied mean nose stretching of 1,496 s⁻¹ from continuity and compression of 1,197 s⁻¹ from normal velocity. The raw liquid-side velocities establish the direction farther out. The nearest qualifying donor lay 5.05 µm from the surface along the local normal, while the oxygen diffusion length was 0.45–0.63 µm. The inferred uptake therefore depends on how the velocity varies across the unsampled gap. [Axial cell pairs, donor distances and strain](reference/liquid_side.json)
+
+Each surface station used four velocity samples along its outward normal, one flow-cell width apart. Each sample required all eight contributing OpenLB cells to meet the cutoff, including both cells straddling the central plane. We excluded the patch’s prescribed boundary cells. The phase field locates the moving surface. The liquid cells alone supply the velocities. For the table we fitted a line with a free intercept, used its normal velocity differences, and imposed zero relative normal flow at the gas surface. A second fit fixed the intercept to the independently tracked surface speed. We tested both versions with a quadratic profile and moved the sampling band one cell farther into the liquid. All 16 fits on the finest nominal grid gave rates closer to continuity. They spanned 1.690–2.003 mm/s. This spread describes sensitivity to extrapolation choices. [Implementation](liquid_side.py) · [Individual-cell masks](reference/liquid_side_masks.npz)
+
+The same preference held at flow spacings of 5.00, 4.55, 3.33 and 2.50 µm. On the 2.27 µm grid, increasing the number of velocity snapshots from 11 to 41 changed the 90% linear estimate from 1.8660 to 1.8657 mm/s. Halving the inner oxygen-cell width from 0.10 to 0.05 µm gave 1.8614 mm/s. Holding the dimensional phase width and original velocity-correction length fixed on this grid gave 1.913 mm/s from the liquid-side fit, compared with 1.908 from continuity and 2.092 from sampled normal velocity. [Grid, time and interface-width checks](reference/liquid_side.json)
+
+We also applied the fits to Bordel’s analytical round-tube flow at eight starting positions on the 2.27 µm grid. At the same 0.10 µm oxygen spacing, supplying the analytical velocities directly gave 2.08187 mm/s over the first 80 µm. All 64 one-sided fits recovered that rate to within 0.091%. [Bordel et al.](https://doi.org/10.1016/j.ces.2024.119949) · [Matched oxygen reference](../reference/bordel_oxygen.json) · [Regression tests](../../../../../tests/mass_transfer/test_liquid_side_nose.py)
+
+The first command below replays the study from the retained velocities and individual-cell phase masks. The second also verifies those masks against the original OpenLB slices.
+
+```sh
+source scripts/env.sh
+module=examples.mass_transfer.taylor_oxygen.moving_film.nose_refinement.liquid_side
+.venv/bin/python -m "$module"
+.venv/bin/python -m "$module" --raw-runs results/mass_transfer/taylor_oxygen/nose_refinement
+```
+
 ## Measurement
 
 The quantity of interest is oxygen flux into the liquid divided by the difference between interfacial saturation and the initial liquid concentration. The calculation follows the first 80 µm of arclength from the gas tip on the central meridian of the 400 µm square duct. The gas holds the liquid surface at saturation for 0.20 ms. Rates in mm/s are weighted by gas-face length and time over the second half of the exposure. All grid sizes use the same physical times, diffusivity and scalar mesh. The two reconstructions use the same moving gas surface and tangential liquid flow. One obtains normal flow from volume continuity and the measured spanwise gradient. The other uses the measured normal velocity with a correction that enforces zero penetration at the moving gas surface. [Parent oxygen study](../README.md) · [Numerical protocol](protocol.toml)

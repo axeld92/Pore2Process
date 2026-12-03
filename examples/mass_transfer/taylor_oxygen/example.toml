@@ -17,6 +17,7 @@ reference_files = [
     "moving_film/reference/bordel_tip.json", "moving_film/reference/bordel_tip.png",
     "moving_film/reference/bordel_oxygen.json",
     "moving_film/nose_refinement/reference/summary.json", "moving_film/nose_refinement/reference/uptake.png",
+    "moving_film/nose_refinement/reference/liquid_side.json", "moving_film/nose_refinement/reference/liquid_side_masks.npz",
 ]
 protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml", "moving_film/protocol.toml",
                   "moving_film/nose_refinement/protocol.toml"]
@@ -42,5 +43,6 @@ bordel_sampled_tip_stretch_from_normal_velocity = "failed"
 bordel_transient_tip_oxygen_from_continuity = "passed"
 local_nose_refinement_forcing = "passed"
 common_nose_oxygen_uptake_on_tested_local_grids = "failed"
+square_nose_liquid_side_support_for_continuity = "passed"
 matched_experimental_transfer = "not_assessed"
 scope = "The original high-Péclet unit cell failed its bounds test. The physical-diffusivity flowing film and local bubble calculations have separate analytical, balance and refinement checks. The moving-interface study compares frozen and tracked OpenLB flow fields at three resolutions. Reconstruction of the near-interface liquid velocity limits the regional flux estimates in this reduced-property scenario."

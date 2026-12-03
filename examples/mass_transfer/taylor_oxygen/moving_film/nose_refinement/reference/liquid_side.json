@@ -1,0 +1,3892 @@
+{
+  "source_sha256": "7698882ac07d986ff29af22a41c69438804b2008662eeb6c0dff41a7118f3a08",
+  "phase_masks_sha256": "06150f0fd5a5ae5ce5e2c2d2cdfedf3aa8e56a2d669e6e4cd6d93d3a8cf16f5a",
+  "local_grid_study_sha256": "cb45980af223a2af4c3af4f201815c36a84b78864e881d0f5863180a68371ab6",
+  "bordel_oxygen_sha256": "6b2cc01d3f7788c481dc7559d0148cbe63d7440b2f4d0e9311ed3e3c1524ccfd",
+  "minimum_liquid_fractions": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "oxygen_D_m2_s": 2e-09,
+  "flux_window_s": [
+    0.0001,
+    0.0002
+  ],
+  "measured_nose_arc_um": 80.0,
+  "normalization": "Oxygen flux divided by the initial concentration difference, mm/s. Positive normal strain denotes stretching into the liquid.",
+  "square_cases": [
+    {
+      "case": "n40_r2",
+      "native_sha256": "194419cf28414e332f571f83f94005d94d64ef3f3742dd8a8b8f5f7df60658c2",
+      "dx_um": 5.000000000000001,
+      "frames": 11,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.8663479685852284,
+          "nose_mm_s": 1.886165414531302,
+          "concentration_bounds": [
+            0.0,
+            0.964427652581133
+          ],
+          "inventory_error": 1.1433011141829466e-15,
+          "layer_stretch": {
+            "tip_s_inv": 2143.6186213158235,
+            "nose_s_inv": 1556.1395445655
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.1886621917440285,
+          "nose_mm_s": 2.14709533316192,
+          "concentration_bounds": [
+            0.0,
+            0.9550629946152867
+          ],
+          "inventory_error": 7.13800220630258e-16,
+          "layer_stretch": {
+            "tip_s_inv": -67.19874799679961,
+            "nose_s_inv": -203.29915081508665
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            12.500000000000002,
+            18.750000000000004
+          ],
+          "nearest_donor_um": [
+            11.104419692666276,
+            17.633901770598417
+          ],
+          "measured_stretch_s_inv": 1276.626409326822,
+          "tip_measured_stretch_s_inv": 1830.59731150477,
+          "measured_stretch_range_s_inv": [
+            323.11324771935665,
+            1910.2818454651197
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1274.5350577144497,
+          "free_surface_slip_rms_mm_s": 2.3304117588228426,
+          "donor_fit_rms_mm_s": 0.5146390714080478,
+          "tip_mm_s": 1.8459278860443469,
+          "nose_mm_s": 1.925836314969424,
+          "concentration_bounds": [
+            0.0,
+            0.962803907771557
+          ],
+          "inventory_error": 1.0220083551166908e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            12.500000000000002,
+            18.750000000000004
+          ],
+          "nearest_donor_um": [
+            11.104419692666276,
+            17.633901770598417
+          ],
+          "measured_stretch_s_inv": 1276.626409326822,
+          "tip_measured_stretch_s_inv": 1830.59731150477,
+          "measured_stretch_range_s_inv": [
+            323.11324771935665,
+            1910.2818454651197
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 2160.538749342566,
+          "free_surface_slip_rms_mm_s": 11.39383114314958,
+          "donor_fit_rms_mm_s": 0.03734368078881365,
+          "tip_mm_s": 1.810904502243832,
+          "nose_mm_s": 1.7985159338868157,
+          "concentration_bounds": [
+            0.0,
+            0.9666731856788997
+          ],
+          "inventory_error": 1.10842639281429e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            12.500000000000002,
+            18.750000000000004
+          ],
+          "nearest_donor_um": [
+            11.104419692666276,
+            17.633901770598417
+          ],
+          "measured_stretch_s_inv": 1276.626409326822,
+          "tip_measured_stretch_s_inv": 1830.59731150477,
+          "measured_stretch_range_s_inv": [
+            323.11324771935665,
+            1910.2818454651197
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1190.7291288439687,
+          "free_surface_slip_rms_mm_s": 2.3304117588228426,
+          "donor_fit_rms_mm_s": 0.7923936299455274,
+          "tip_mm_s": 1.8627730331714096,
+          "nose_mm_s": 1.9376973908522772,
+          "concentration_bounds": [
+            0.0,
+            0.9622944035603118
+          ],
+          "inventory_error": 1.0049445468665225e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            12.500000000000002,
+            18.750000000000004
+          ],
+          "nearest_donor_um": [
+            11.104419692666276,
+            17.633901770598417
+          ],
+          "measured_stretch_s_inv": 1276.626409326822,
+          "tip_measured_stretch_s_inv": 1830.59731150477,
+          "measured_stretch_range_s_inv": [
+            323.11324771935665,
+            1910.2818454651197
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1114.1972903172496,
+          "free_surface_slip_rms_mm_s": 11.39383114314958,
+          "donor_fit_rms_mm_s": 0.6255871263507061,
+          "tip_mm_s": 1.9797276592696564,
+          "nose_mm_s": 1.9495484685726685,
+          "concentration_bounds": [
+            0.0,
+            0.961792664223884
+          ],
+          "inventory_error": 4.1584466547887315e-16
+        }
+      ],
+      "axial_cells": []
+    },
+    {
+      "case": "n40_r3",
+      "native_sha256": "f1bb56297fc24038bb1c43dbaf6a56bb438f22899e230f52ebc7a955f10f7cd0",
+      "dx_um": 3.333333333333334,
+      "frames": 11,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.8262972734493093,
+          "nose_mm_s": 1.8908081311982545,
+          "concentration_bounds": [
+            0.0,
+            0.9638857165132765
+          ],
+          "inventory_error": 9.454663761340343e-16,
+          "layer_stretch": {
+            "tip_s_inv": 2109.5916907707747,
+            "nose_s_inv": 1515.2607315971263
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.1946399343981406,
+          "nose_mm_s": 2.211498502668868,
+          "concentration_bounds": [
+            0.0,
+            0.953406250471526
+          ],
+          "inventory_error": 1.027173349661278e-15,
+          "layer_stretch": {
+            "tip_s_inv": -299.4022874872274,
+            "nose_s_inv": -615.4838090641214
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.500000000000002,
+            11.666666666666668
+          ],
+          "nearest_donor_um": [
+            7.396852660917564,
+            11.37739129695305
+          ],
+          "measured_stretch_s_inv": 1497.204088766829,
+          "tip_measured_stretch_s_inv": 2131.4985625491418,
+          "measured_stretch_range_s_inv": [
+            452.9694841880857,
+            2216.2560082795853
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1494.3373886162299,
+          "free_surface_slip_rms_mm_s": 4.216756756278868,
+          "donor_fit_rms_mm_s": 0.389081402140727,
+          "tip_mm_s": 1.8069041037128946,
+          "nose_mm_s": 1.8939887310410786,
+          "concentration_bounds": [
+            0.0,
+            0.9639240468290364
+          ],
+          "inventory_error": 1.3810693946294467e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.500000000000002,
+            11.666666666666668
+          ],
+          "nearest_donor_um": [
+            7.396852660917564,
+            11.37739129695305
+          ],
+          "measured_stretch_s_inv": 1497.204088766829,
+          "tip_measured_stretch_s_inv": 2131.4985625491418,
+          "measured_stretch_range_s_inv": [
+            452.9694841880857,
+            2216.2560082795853
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 2474.1778084993725,
+          "free_surface_slip_rms_mm_s": 11.059238137648727,
+          "donor_fit_rms_mm_s": 0.032972669955902194,
+          "tip_mm_s": 1.683500900593495,
+          "nose_mm_s": 1.7522305878284214,
+          "concentration_bounds": [
+            0.0,
+            0.9681999858195467
+          ],
+          "inventory_error": 8.306081641536067e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.500000000000002,
+            11.666666666666668
+          ],
+          "nearest_donor_um": [
+            7.396852660917564,
+            11.37739129695305
+          ],
+          "measured_stretch_s_inv": 1497.204088766829,
+          "tip_measured_stretch_s_inv": 2131.4985625491418,
+          "measured_stretch_range_s_inv": [
+            452.9694841880857,
+            2216.2560082795853
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1228.4788479604517,
+          "free_surface_slip_rms_mm_s": 4.216756756278868,
+          "donor_fit_rms_mm_s": 1.1410244700771235,
+          "tip_mm_s": 1.8537789427452893,
+          "nose_mm_s": 1.931524383066802,
+          "concentration_bounds": [
+            0.0,
+            0.9625193385937945
+          ],
+          "inventory_error": 4.401420351293114e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.500000000000002,
+            11.666666666666668
+          ],
+          "nearest_donor_um": [
+            7.396852660917564,
+            11.37739129695305
+          ],
+          "measured_stretch_s_inv": 1497.204088766829,
+          "tip_measured_stretch_s_inv": 2131.4985625491418,
+          "measured_stretch_range_s_inv": [
+            452.9694841880857,
+            2216.2560082795853
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 945.1458835063943,
+          "free_surface_slip_rms_mm_s": 11.059238137648727,
+          "donor_fit_rms_mm_s": 0.620922203475031,
+          "tip_mm_s": 1.9362340585598485,
+          "nose_mm_s": 1.9718795480922762,
+          "concentration_bounds": [
+            0.0,
+            0.9610750550548175
+          ],
+          "inventory_error": 4.080738079710468e-16
+        }
+      ],
+      "axial_cells": []
+    },
+    {
+      "case": "n40_r4",
+      "native_sha256": "fbbbc42bc1489fc4b7f4adb9c1f92f74e608841e340fcfe1b0ddd7090db3894d",
+      "dx_um": 2.5000000000000004,
+      "frames": 11,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.8078371423720108,
+          "nose_mm_s": 1.8950016017230595,
+          "concentration_bounds": [
+            0.0,
+            0.9638074752173805
+          ],
+          "inventory_error": 4.698405676025654e-16,
+          "layer_stretch": {
+            "tip_s_inv": 2059.909133810024,
+            "nose_s_inv": 1484.1542637728087
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.219311209808195,
+          "nose_mm_s": 2.2733697141268583,
+          "concentration_bounds": [
+            0.0,
+            0.9524647984554849
+          ],
+          "inventory_error": 4.850983082598265e-16,
+          "layer_stretch": {
+            "tip_s_inv": -652.4647325887646,
+            "nose_s_inv": -1009.5186018113449
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.625000000000001,
+            9.375000000000002
+          ],
+          "nearest_donor_um": [
+            5.525699355891516,
+            8.97317845294066
+          ],
+          "measured_stretch_s_inv": 1614.2595866357824,
+          "tip_measured_stretch_s_inv": 2189.8227486282726,
+          "measured_stretch_range_s_inv": [
+            559.4636776545143,
+            2353.4362385964355
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1610.41569387112,
+          "free_surface_slip_rms_mm_s": 4.663643199226356,
+          "donor_fit_rms_mm_s": 0.33633294757962556,
+          "tip_mm_s": 1.7826549501224522,
+          "nose_mm_s": 1.8758286989896962,
+          "concentration_bounds": [
+            0.0,
+            0.9643097173027302
+          ],
+          "inventory_error": 7.282508104674936e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.625000000000001,
+            9.375000000000002
+          ],
+          "nearest_donor_um": [
+            5.525699355891516,
+            8.97317845294066
+          ],
+          "measured_stretch_s_inv": 1614.2595866357824,
+          "tip_measured_stretch_s_inv": 2189.8227486282726,
+          "measured_stretch_range_s_inv": [
+            559.4636776545143,
+            2353.4362385964355
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 2738.355166502199,
+          "free_surface_slip_rms_mm_s": 10.67096185395124,
+          "donor_fit_rms_mm_s": 0.03299798528711853,
+          "tip_mm_s": 1.6200730224966728,
+          "nose_mm_s": 1.7124167591974482,
+          "concentration_bounds": [
+            0.0,
+            0.969107536217396
+          ],
+          "inventory_error": 7.325066495209293e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.625000000000001,
+            9.375000000000002
+          ],
+          "nearest_donor_um": [
+            5.525699355891516,
+            8.97317845294066
+          ],
+          "measured_stretch_s_inv": 1614.2595866357824,
+          "tip_measured_stretch_s_inv": 2189.8227486282726,
+          "measured_stretch_range_s_inv": [
+            559.4636776545143,
+            2353.4362385964355
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 1221.303156152518,
+          "free_surface_slip_rms_mm_s": 4.663643199226356,
+          "donor_fit_rms_mm_s": 1.2215994236795102,
+          "tip_mm_s": 1.8480699470376998,
+          "nose_mm_s": 1.9329462809044444,
+          "concentration_bounds": [
+            0.0,
+            0.9625933853953204
+          ],
+          "inventory_error": 4.549045557296703e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.625000000000001,
+            9.375000000000002
+          ],
+          "nearest_donor_um": [
+            5.525699355891516,
+            8.97317845294066
+          ],
+          "measured_stretch_s_inv": 1614.2595866357824,
+          "tip_measured_stretch_s_inv": 2189.8227486282726,
+          "measured_stretch_range_s_inv": [
+            559.4636776545143,
+            2353.4362385964355
+          ],
+          "measured_stretching_fraction": 0.9999999999999999,
+          "fitted_layer_stretch_s_inv": 806.73414919256,
+          "free_surface_slip_rms_mm_s": 10.67096185395124,
+          "donor_fit_rms_mm_s": 0.5895358848003807,
+          "tip_mm_s": 1.934073457871277,
+          "nose_mm_s": 1.995237733668067,
+          "concentration_bounds": [
+            0.0,
+            0.9606849851071465
+          ],
+          "inventory_error": 1.412633039401651e-15
+        }
+      ],
+      "axial_cells": []
+    },
+    {
+      "case": "n88_r1",
+      "native_sha256": "a677348414d2fd64c7fa1be54dfbde2904f03884653c321ba888610a320212db",
+      "dx_um": 4.545454545454546,
+      "frames": 11,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.7952686364594554,
+          "nose_mm_s": 1.88436274645617,
+          "concentration_bounds": [
+            0.0,
+            0.9640409099765148
+          ],
+          "inventory_error": 8.39453787424804e-16,
+          "layer_stretch": {
+            "tip_s_inv": 2119.442023368074,
+            "nose_s_inv": 1547.4260033725352
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.1465474469135852,
+          "nose_mm_s": 2.170343890146988,
+          "concentration_bounds": [
+            0.0,
+            0.9540973373354077
+          ],
+          "inventory_error": 6.102700249386683e-16,
+          "layer_stretch": {
+            "tip_s_inv": -148.03549121382065,
+            "nose_s_inv": -376.77177988868067
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            11.363636363636363,
+            17.045454545454547
+          ],
+          "nearest_donor_um": [
+            10.120870541607287,
+            16.138751529361485
+          ],
+          "measured_stretch_s_inv": 1423.5888726724968,
+          "tip_measured_stretch_s_inv": 1946.3471318509237,
+          "measured_stretch_range_s_inv": [
+            414.3756965285438,
+            2054.1645053765765
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1421.6046734898089,
+          "free_surface_slip_rms_mm_s": 4.002685150004699,
+          "donor_fit_rms_mm_s": 0.4711557126479006,
+          "tip_mm_s": 1.8167771336630636,
+          "nose_mm_s": 1.902580046177316,
+          "concentration_bounds": [
+            0.0,
+            0.9633771671668018
+          ],
+          "inventory_error": 7.394329876338457e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            11.363636363636363,
+            17.045454545454547
+          ],
+          "nearest_donor_um": [
+            10.120870541607287,
+            16.138751529361485
+          ],
+          "measured_stretch_s_inv": 1423.5888726724968,
+          "tip_measured_stretch_s_inv": 1946.3471318509237,
+          "measured_stretch_range_s_inv": [
+            414.3756965285438,
+            2054.1645053765765
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 2313.559831459288,
+          "free_surface_slip_rms_mm_s": 12.417583222989103,
+          "donor_fit_rms_mm_s": 0.03235870684003188,
+          "tip_mm_s": 1.6800047182477253,
+          "nose_mm_s": 1.77144351409271,
+          "concentration_bounds": [
+            0.0,
+            0.9672234008874913
+          ],
+          "inventory_error": 6.107462661247904e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            11.363636363636363,
+            17.045454545454547
+          ],
+          "nearest_donor_um": [
+            10.120870541607287,
+            16.138751529361485
+          ],
+          "measured_stretch_s_inv": 1423.5888726724968,
+          "tip_measured_stretch_s_inv": 1946.3471318509237,
+          "measured_stretch_range_s_inv": [
+            414.3756965285438,
+            2054.1645053765765
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1243.186103160887,
+          "free_surface_slip_rms_mm_s": 4.002685150004699,
+          "donor_fit_rms_mm_s": 1.1232732526527733,
+          "tip_mm_s": 1.84576562849707,
+          "nose_mm_s": 1.928812187051937,
+          "concentration_bounds": [
+            0.0,
+            0.9625729367809815
+          ],
+          "inventory_error": 1.1595458760401232e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            11.363636363636363,
+            17.045454545454547
+          ],
+          "nearest_donor_um": [
+            10.120870541607287,
+            16.138751529361485
+          ],
+          "measured_stretch_s_inv": 1423.5888726724968,
+          "tip_measured_stretch_s_inv": 1946.3471318509237,
+          "measured_stretch_range_s_inv": [
+            414.3756965285438,
+            2054.1645053765765
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1056.0813304576961,
+          "free_surface_slip_rms_mm_s": 12.417583222989103,
+          "donor_fit_rms_mm_s": 0.6826831060805895,
+          "tip_mm_s": 1.8768985661081459,
+          "nose_mm_s": 1.9552468255736524,
+          "concentration_bounds": [
+            0.0,
+            0.9617356725721499
+          ],
+          "inventory_error": 7.387129217596015e-16
+        }
+      ],
+      "axial_cells": []
+    },
+    {
+      "case": "n88_r2",
+      "native_sha256": "dc92ac40fc456c53d9dcfc80b5c5aa726f9922d9457829b7fbee2e54c0ae8145",
+      "dx_um": 2.272727272727273,
+      "frames": 11,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.8033524796691782,
+          "nose_mm_s": 1.8948295006800309,
+          "concentration_bounds": [
+            0.0,
+            0.9638021033085248
+          ],
+          "inventory_error": 9.7949285573064e-16,
+          "layer_stretch": {
+            "tip_s_inv": 2068.5927016299515,
+            "nose_s_inv": 1496.332114171067
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.23363831886121,
+          "nose_mm_s": 2.305093943484494,
+          "concentration_bounds": [
+            0.0,
+            0.9514375121002604
+          ],
+          "inventory_error": 5.677899841788817e-16,
+          "layer_stretch": {
+            "tip_s_inv": -812.7937642168604,
+            "nose_s_inv": -1196.789255644212
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.681818181818182,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.045375345078785,
+            7.887911880316816
+          ],
+          "measured_stretch_s_inv": 1695.1796479636907,
+          "tip_measured_stretch_s_inv": 2252.124146076353,
+          "measured_stretch_range_s_inv": [
+            651.7010651525726,
+            2391.409130335067
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1690.856646328296,
+          "free_surface_slip_rms_mm_s": 4.914356494557073,
+          "donor_fit_rms_mm_s": 0.33184730440309945,
+          "tip_mm_s": 1.7739225319601055,
+          "nose_mm_s": 1.8660220158580247,
+          "concentration_bounds": [
+            0.0,
+            0.9645331496987275
+          ],
+          "inventory_error": 1.4585594427992633e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.681818181818182,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.045375345078785,
+            7.887911880316816
+          ],
+          "measured_stretch_s_inv": 1695.1796479636907,
+          "tip_measured_stretch_s_inv": 2252.124146076353,
+          "measured_stretch_range_s_inv": [
+            651.7010651525726,
+            2391.409130335067
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 2910.6519460157756,
+          "free_surface_slip_rms_mm_s": 10.890325179858417,
+          "donor_fit_rms_mm_s": 0.033637126271481105,
+          "tip_mm_s": 1.5879597028582313,
+          "nose_mm_s": 1.6899658758267906,
+          "concentration_bounds": [
+            0.0,
+            0.9696431242016985
+          ],
+          "inventory_error": 8.987651813023341e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.681818181818182,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.045375345078785,
+            7.887911880316816
+          ],
+          "measured_stretch_s_inv": 1695.1796479636907,
+          "tip_measured_stretch_s_inv": 2252.124146076353,
+          "measured_stretch_range_s_inv": [
+            651.7010651525726,
+            2391.409130335067
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1235.1064888394428,
+          "free_surface_slip_rms_mm_s": 4.914356494557073,
+          "donor_fit_rms_mm_s": 1.2693377526242904,
+          "tip_mm_s": 1.8437410611148017,
+          "nose_mm_s": 1.9318860160248266,
+          "concentration_bounds": [
+            0.0,
+            0.9626475337611029
+          ],
+          "inventory_error": 6.791533901297711e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.681818181818182,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.045375345078785,
+            7.887911880316816
+          ],
+          "measured_stretch_s_inv": 1695.1796479636907,
+          "tip_measured_stretch_s_inv": 2252.124146076353,
+          "measured_stretch_range_s_inv": [
+            651.7010651525726,
+            2391.409130335067
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 751.3264561403636,
+          "free_surface_slip_rms_mm_s": 10.890325179858417,
+          "donor_fit_rms_mm_s": 0.5957400680348114,
+          "tip_mm_s": 1.9213747571240434,
+          "nose_mm_s": 2.0033988287074322,
+          "concentration_bounds": [
+            0.0,
+            0.9605695921749461
+          ],
+          "inventory_error": 8.910605723492406e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.05,
+          "first_sample_um": [
+            5.681818181818182,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.045375345078785,
+            7.887911880316816
+          ],
+          "measured_stretch_s_inv": 1695.1796479636907,
+          "tip_measured_stretch_s_inv": 2252.124146076353,
+          "measured_stretch_range_s_inv": [
+            651.7010651525726,
+            2391.409130335067
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1690.856646328296,
+          "free_surface_slip_rms_mm_s": 4.914356494557073,
+          "donor_fit_rms_mm_s": 0.33184730440309945,
+          "tip_mm_s": 1.7689397053356093,
+          "nose_mm_s": 1.861413692018881,
+          "concentration_bounds": [
+            0.0,
+            0.9823079688846378
+          ],
+          "inventory_error": 1.1697684598905928e-15
+        },
+        {
+          "fraction": 0.95,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            6.818181818181819,
+            9.65909090909091
+          ],
+          "nearest_donor_um": [
+            6.648096894732808,
+            9.546622396123702
+          ],
+          "measured_stretch_s_inv": 1524.4303655604836,
+          "tip_measured_stretch_s_inv": 2114.218809158789,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2235.038131444146
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1520.3224927362705,
+          "free_surface_slip_rms_mm_s": 3.084896522037771,
+          "donor_fit_rms_mm_s": 0.23904937241620366,
+          "tip_mm_s": 1.8023536708635464,
+          "nose_mm_s": 1.89120263699116,
+          "concentration_bounds": [
+            0.0,
+            0.9639099651992629
+          ],
+          "inventory_error": 6.330641141531163e-16
+        },
+        {
+          "fraction": 0.95,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            6.818181818181819,
+            9.65909090909091
+          ],
+          "nearest_donor_um": [
+            6.648096894732808,
+            9.546622396123702
+          ],
+          "measured_stretch_s_inv": 1524.4303655604836,
+          "tip_measured_stretch_s_inv": 2114.218809158789,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2235.038131444146
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 2526.8738900760454,
+          "free_surface_slip_rms_mm_s": 8.8299207642401,
+          "donor_fit_rms_mm_s": 0.03192357581025649,
+          "tip_mm_s": 1.64569058465113,
+          "nose_mm_s": 1.7459213616407676,
+          "concentration_bounds": [
+            0.0,
+            0.9683783472317394
+          ],
+          "inventory_error": 5.493083318797153e-16
+        },
+        {
+          "fraction": 0.95,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            6.818181818181819,
+            9.65909090909091
+          ],
+          "nearest_donor_um": [
+            6.648096894732808,
+            9.546622396123702
+          ],
+          "measured_stretch_s_inv": 1524.4303655604836,
+          "tip_measured_stretch_s_inv": 2114.218809158789,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2235.038131444146
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1275.0695973267325,
+          "free_surface_slip_rms_mm_s": 3.084896522037771,
+          "donor_fit_rms_mm_s": 0.7169348098584,
+          "tip_mm_s": 1.8375468312596657,
+          "nose_mm_s": 1.9263478806025165,
+          "concentration_bounds": [
+            0.0,
+            0.9627844770637461
+          ],
+          "inventory_error": 1.0166022528450225e-15
+        },
+        {
+          "fraction": 0.95,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            6.818181818181819,
+            9.65909090909091
+          ],
+          "nearest_donor_um": [
+            6.648096894732808,
+            9.546622396123702
+          ],
+          "measured_stretch_s_inv": 1524.4303655604836,
+          "tip_measured_stretch_s_inv": 2114.218809158789,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2235.038131444146
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1026.0687668474943,
+          "free_surface_slip_rms_mm_s": 8.8299207642401,
+          "donor_fit_rms_mm_s": 0.36141577459904894,
+          "tip_mm_s": 1.8743618051279813,
+          "nose_mm_s": 1.9618446057838506,
+          "concentration_bounds": [
+            0.0,
+            0.9615966895968271
+          ],
+          "inventory_error": 1.172007250088622e-15
+        },
+        {
+          "fraction": 0.99,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.636363636363638
+          ],
+          "nearest_donor_um": [
+            10.16041611085589,
+            13.277664350524505
+          ],
+          "measured_stretch_s_inv": 1304.7785176127604,
+          "tip_measured_stretch_s_inv": 1832.2713177180692,
+          "measured_stretch_range_s_inv": [
+            358.24137111122076,
+            1899.8197954197612
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1303.494532090779,
+          "free_surface_slip_rms_mm_s": 0.4571961460155289,
+          "donor_fit_rms_mm_s": 0.09390855705296491,
+          "tip_mm_s": 1.8353492130386706,
+          "nose_mm_s": 1.9221465871598105,
+          "concentration_bounds": [
+            0.0,
+            0.9628763444528758
+          ],
+          "inventory_error": 9.61787991842199e-16
+        },
+        {
+          "fraction": 0.99,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.636363636363638
+          ],
+          "nearest_donor_um": [
+            10.16041611085589,
+            13.277664350524505
+          ],
+          "measured_stretch_s_inv": 1304.7785176127604,
+          "tip_measured_stretch_s_inv": 1832.2713177180692,
+          "measured_stretch_range_s_inv": [
+            358.24137111122076,
+            1899.8197954197612
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1827.603777702385,
+          "free_surface_slip_rms_mm_s": 4.067105732597094,
+          "donor_fit_rms_mm_s": 0.010547236825602392,
+          "tip_mm_s": 1.7486095986608015,
+          "nose_mm_s": 1.8443364718946462,
+          "concentration_bounds": [
+            0.0,
+            0.965265517013109
+          ],
+          "inventory_error": 6.192451285926533e-16
+        },
+        {
+          "fraction": 0.99,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.636363636363638
+          ],
+          "nearest_donor_um": [
+            10.16041611085589,
+            13.277664350524505
+          ],
+          "measured_stretch_s_inv": 1304.7785176127604,
+          "tip_measured_stretch_s_inv": 1832.2713177180692,
+          "measured_stretch_range_s_inv": [
+            358.24137111122076,
+            1899.8197954197612
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1300.3211928759947,
+          "free_surface_slip_rms_mm_s": 0.4571961460155289,
+          "donor_fit_rms_mm_s": 0.12005577863440495,
+          "tip_mm_s": 1.8342980879757063,
+          "nose_mm_s": 1.9231903405967405,
+          "concentration_bounds": [
+            0.0,
+            0.962900082551828
+          ],
+          "inventory_error": 1.0303811803821262e-15
+        },
+        {
+          "fraction": 0.99,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.636363636363638
+          ],
+          "nearest_donor_um": [
+            10.16041611085589,
+            13.277664350524505
+          ],
+          "measured_stretch_s_inv": 1304.7785176127604,
+          "tip_measured_stretch_s_inv": 1832.2713177180692,
+          "measured_stretch_range_s_inv": [
+            358.24137111122076,
+            1899.8197954197612
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1302.1046766330371,
+          "free_surface_slip_rms_mm_s": 4.067105732597094,
+          "donor_fit_rms_mm_s": 0.09571895585039303,
+          "tip_mm_s": 1.8322507340116105,
+          "nose_mm_s": 1.9223402263107285,
+          "concentration_bounds": [
+            0.0,
+            0.9629498378819451
+          ],
+          "inventory_error": 1.7259902572328582e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 1,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.954545454545455,
+            10.227272727272728
+          ],
+          "nearest_donor_um": [
+            5.101208598715311,
+            10.049686458439435
+          ],
+          "measured_stretch_s_inv": 1464.8045847112223,
+          "tip_measured_stretch_s_inv": 2006.0406188854195,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2096.0127853939844
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1461.2636687019246,
+          "free_surface_slip_rms_mm_s": 2.3017482992872362,
+          "donor_fit_rms_mm_s": 0.19890484541291753,
+          "tip_mm_s": 1.8105705610871696,
+          "nose_mm_s": 1.8995237151374726,
+          "concentration_bounds": [
+            0.0,
+            0.9635368261988696
+          ],
+          "inventory_error": 1.0269112993550764e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 1,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.954545454545455,
+            10.227272727272728
+          ],
+          "nearest_donor_um": [
+            5.101208598715311,
+            10.049686458439435
+          ],
+          "measured_stretch_s_inv": 1464.8045847112223,
+          "tip_measured_stretch_s_inv": 2006.0406188854195,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2096.0127853939844
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 2346.4755686364824,
+          "free_surface_slip_rms_mm_s": 7.699931375478145,
+          "donor_fit_rms_mm_s": 0.02769949293045206,
+          "tip_mm_s": 1.668227936364061,
+          "nose_mm_s": 1.7709024407394507,
+          "concentration_bounds": [
+            0.0,
+            0.9674685090664257
+          ],
+          "inventory_error": 5.04060611724395e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 1,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.954545454545455,
+            10.227272727272728
+          ],
+          "nearest_donor_um": [
+            5.101208598715311,
+            10.049686458439435
+          ],
+          "measured_stretch_s_inv": 1464.8045847112223,
+          "tip_measured_stretch_s_inv": 2006.0406188854195,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2096.0127853939844
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1286.2525287312305,
+          "free_surface_slip_rms_mm_s": 2.3017482992872362,
+          "donor_fit_rms_mm_s": 0.5147103699025144,
+          "tip_mm_s": 1.8360290380205926,
+          "nose_mm_s": 1.9248648468136356,
+          "concentration_bounds": [
+            0.0,
+            0.9628541240163795
+          ],
+          "inventory_error": 4.661921539836169e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 1,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            7.954545454545455,
+            10.227272727272728
+          ],
+          "nearest_donor_um": [
+            5.101208598715311,
+            10.049686458439435
+          ],
+          "measured_stretch_s_inv": 1464.8045847112223,
+          "tip_measured_stretch_s_inv": 2006.0406188854195,
+          "measured_stretch_range_s_inv": [
+            472.12503623538083,
+            2096.0127853939844
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1112.0147375791123,
+          "free_surface_slip_rms_mm_s": 7.699931375478145,
+          "donor_fit_rms_mm_s": 0.2789429899234748,
+          "tip_mm_s": 1.861850062049682,
+          "nose_mm_s": 1.9495196448656107,
+          "concentration_bounds": [
+            0.0,
+            0.9621666823864011
+          ],
+          "inventory_error": 9.010992813374686e-16
+        }
+      ],
+      "axial_cells": [
+        {
+          "fraction": 0.9,
+          "observations": [
+            {
+              "t_star": 1.8437448347107437,
+              "depths_um": [
+                5.4939262913582985,
+                7.766653564085458
+              ],
+              "ux_lab_m_s": [
+                0.2964929170797862,
+                0.3027194567647685
+              ],
+              "stretching_s_inv": 2739.6774613921443
+            },
+            {
+              "t_star": 1.8749845041322313,
+              "depths_um": [
+                7.337761232668472,
+                9.610488505395809
+              ],
+              "ux_lab_m_s": [
+                0.30116272046354153,
+                0.30663386052057695
+              ],
+              "stretching_s_inv": 2407.3016250957035
+            },
+            {
+              "t_star": 1.9062706611570248,
+              "depths_um": [
+                6.892795379741524,
+                9.165522652468862
+              ],
+              "ux_lab_m_s": [
+                0.2995314950466075,
+                0.3052138358905792
+              ],
+              "stretching_s_inv": 2500.2299713476873
+            },
+            {
+              "t_star": 1.9375103305785124,
+              "depths_um": [
+                6.464560739053393,
+                8.73728801178073
+              ],
+              "ux_lab_m_s": [
+                0.2979319600523389,
+                0.30381546880941046
+              ],
+              "stretching_s_inv": 2588.7438531116127
+            },
+            {
+              "t_star": 1.96875,
+              "depths_um": [
+                6.068737382517454,
+                8.34146465524479
+              ],
+              "ux_lab_m_s": [
+                0.2964128998470955,
+                0.30249037863878536
+              ],
+              "stretching_s_inv": 2674.090668343667
+            },
+            {
+              "t_star": 1.9999896694214876,
+              "depths_um": [
+                5.69394853847336,
+                7.966675811200696
+              ],
+              "ux_lab_m_s": [
+                0.29489283931344396,
+                0.301154321837127
+              ],
+              "stretching_s_inv": 2755.052310420453
+            },
+            {
+              "t_star": 2.031229338842975,
+              "depths_um": [
+                5.3299494504234435,
+                7.602676723150781
+              ],
+              "ux_lab_m_s": [
+                0.29344476982910817,
+                0.2998769830628199
+              ],
+              "stretching_s_inv": 2830.1738228330832
+            },
+            {
+              "t_star": 2.0625154958677685,
+              "depths_um": [
+                7.229083260516278,
+                9.501810533243615
+              ],
+              "ux_lab_m_s": [
+                0.2986063874456225,
+                0.30425537387237456
+              ],
+              "stretching_s_inv": 2485.5540277708287
+            },
+            {
+              "t_star": 2.093755165289256,
+              "depths_um": [
+                6.859142274799224,
+                9.131869547526561
+              ],
+              "ux_lab_m_s": [
+                0.2973600232452118,
+                0.303181166836975
+              ],
+              "stretching_s_inv": 2561.303180375921
+            },
+            {
+              "t_star": 2.1249948347107437,
+              "depths_um": [
+                6.492829427797143,
+                8.76555670052448
+              ],
+              "ux_lab_m_s": [
+                0.2961259725216714,
+                0.30211735735016837
+              ],
+              "stretching_s_inv": 2636.2093245388032
+            },
+            {
+              "t_star": 2.1562345041322315,
+              "depths_um": [
+                6.149746251551847,
+                8.422473524279185
+              ],
+              "ux_lab_m_s": [
+                0.2948974369765653,
+                0.301055191227146
+              ],
+              "stretching_s_inv": 2709.4118702556593
+            }
+          ]
+        },
+        {
+          "fraction": 0.99,
+          "observations": [
+            {
+              "t_star": 1.8437448347107437,
+              "depths_um": [
+                12.312108109540132,
+                14.584835382267293
+              ],
+              "ux_lab_m_s": [
+                0.31252196269586263,
+                0.31666795296168876
+              ],
+              "stretching_s_inv": 1824.235716963444
+            },
+            {
+              "t_star": 1.8749845041322313,
+              "depths_um": [
+                11.883215778123146,
+                14.155943050850308
+              ],
+              "ux_lab_m_s": [
+                0.31130921598838257,
+                0.315537313545147
+              ],
+              "stretching_s_inv": 1860.3629249764524
+            },
+            {
+              "t_star": 1.9062706611570248,
+              "depths_um": [
+                11.438249925196198,
+                13.710977197923357
+              ],
+              "ux_lab_m_s": [
+                0.31003996722486893,
+                0.31435783775696124
+              ],
+              "stretching_s_inv": 1899.8630341207136
+            },
+            {
+              "t_star": 1.9375103305785124,
+              "depths_um": [
+                11.010015284507892,
+                13.282742557235228
+              ],
+              "ux_lab_m_s": [
+                0.30879578156795234,
+                0.31320600159345685
+              ],
+              "stretching_s_inv": 1940.49681122208
+            },
+            {
+              "t_star": 1.96875,
+              "depths_um": [
+                10.614191927971952,
+                12.886919200699287
+              ],
+              "ux_lab_m_s": [
+                0.3076309669518118,
+                0.3121386422800909
+              ],
+              "stretching_s_inv": 1983.3771444429092
+            },
+            {
+              "t_star": 1.9999896694214876,
+              "depths_um": [
+                10.239403083927856,
+                12.512130356655193
+              ],
+              "ux_lab_m_s": [
+                0.30646026072275767,
+                0.3110713291732645
+              ],
+              "stretching_s_inv": 2028.870118222956
+            },
+            {
+              "t_star": 2.031229338842975,
+              "depths_um": [
+                12.14813126860528,
+                14.42085854133244
+              ],
+              "ux_lab_m_s": [
+                0.31007121791909925,
+                0.31437545445342463
+              ],
+              "stretching_s_inv": 1893.8640751031126
+            },
+            {
+              "t_star": 2.0625154958677685,
+              "depths_um": [
+                11.774537805970953,
+                14.047265078698114
+              ],
+              "ux_lab_m_s": [
+                0.30909377009279526,
+                0.313467271837556
+              ],
+              "stretching_s_inv": 1924.3407676946772
+            },
+            {
+              "t_star": 2.093755165289256,
+              "depths_um": [
+                11.404596820253898,
+                13.67732409298106
+              ],
+              "ux_lab_m_s": [
+                0.3081433558748897,
+                0.31259003692745924
+              ],
+              "stretching_s_inv": 1956.5396631306826
+            },
+            {
+              "t_star": 2.1249948347107437,
+              "depths_um": [
+                11.038283973251819,
+                13.311011245978976
+              ],
+              "ux_lab_m_s": [
+                0.3072094690984223,
+                0.31173338317181043
+              ],
+              "stretching_s_inv": 1990.5221922908836
+            },
+            {
+              "t_star": 2.1562345041322315,
+              "depths_um": [
+                10.695200797006521,
+                12.967928069733858
+              ],
+              "ux_lab_m_s": [
+                0.306282641398548,
+                0.31088792070416915
+              ],
+              "stretching_s_inv": 2026.3228944734099
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "n88_r2_w8",
+      "native_sha256": "b0b13dc9d192b830a4dc822a6a5926748f54ded075a588842c6fcb177376288d",
+      "dx_um": 2.272727272727273,
+      "frames": 11,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.8276124886091432,
+          "nose_mm_s": 1.9075278612504118,
+          "concentration_bounds": [
+            0.0,
+            0.963238427906078
+          ],
+          "inventory_error": 9.45260511142171e-16,
+          "layer_stretch": {
+            "tip_s_inv": 1911.9784580441153,
+            "nose_s_inv": 1388.1821777527769
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.0892124231630484,
+          "nose_mm_s": 2.0916092002012525,
+          "concentration_bounds": [
+            0.0,
+            0.9576467950685271
+          ],
+          "inventory_error": 7.858959396070524e-16,
+          "layer_stretch": {
+            "tip_s_inv": 130.51403224763283,
+            "nose_s_inv": 182.21237093266893
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.049875573036903,
+            12.919136610978972
+          ],
+          "measured_stretch_s_inv": 1355.3009959397923,
+          "tip_measured_stretch_s_inv": 1899.9845802823997,
+          "measured_stretch_range_s_inv": [
+            423.83039273247283,
+            1936.450689995689
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1355.3233722210693,
+          "free_surface_slip_rms_mm_s": 2.421821862229143,
+          "donor_fit_rms_mm_s": 0.06536909857637024,
+          "tip_mm_s": 1.8300715263812755,
+          "nose_mm_s": 1.912833360073578,
+          "concentration_bounds": [
+            0.0,
+            0.9630791274901309
+          ],
+          "inventory_error": 1.0136770161806225e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.049875573036903,
+            12.919136610978972
+          ],
+          "measured_stretch_s_inv": 1355.3009959397923,
+          "tip_measured_stretch_s_inv": 1899.9845802823997,
+          "measured_stretch_range_s_inv": [
+            423.83039273247283,
+            1936.450689995689
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1727.1140263782404,
+          "free_surface_slip_rms_mm_s": 5.19963477127167,
+          "donor_fit_rms_mm_s": 0.001925844557002556,
+          "tip_mm_s": 1.7738180117047853,
+          "nose_mm_s": 1.8577866483398715,
+          "concentration_bounds": [
+            0.0,
+            0.9646363858302396
+          ],
+          "inventory_error": 9.37247038819725e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.049875573036903,
+            12.919136610978972
+          ],
+          "measured_stretch_s_inv": 1355.3009959397923,
+          "tip_measured_stretch_s_inv": 1899.9845802823997,
+          "measured_stretch_range_s_inv": [
+            423.83039273247283,
+            1936.450689995689
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1204.1116520976477,
+          "free_surface_slip_rms_mm_s": 2.421821862229143,
+          "donor_fit_rms_mm_s": 0.411976603376222,
+          "tip_mm_s": 1.8588911800622658,
+          "nose_mm_s": 1.9344802804797714,
+          "concentration_bounds": [
+            0.0,
+            0.9622204753944696
+          ],
+          "inventory_error": 6.059265967268167e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.227272727272728,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.049875573036903,
+            12.919136610978972
+          ],
+          "measured_stretch_s_inv": 1355.3009959397923,
+          "tip_measured_stretch_s_inv": 1899.9845802823997,
+          "measured_stretch_range_s_inv": [
+            423.83039273247283,
+            1936.450689995689
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1050.3712565645803,
+          "free_surface_slip_rms_mm_s": 5.19963477127167,
+          "donor_fit_rms_mm_s": 0.1212119303428259,
+          "tip_mm_s": 1.8891600850753807,
+          "nose_mm_s": 1.9564205699932582,
+          "concentration_bounds": [
+            0.0,
+            0.9613207581015853
+          ],
+          "inventory_error": 8.787532886336566e-16
+        }
+      ],
+      "axial_cells": []
+    },
+    {
+      "case": "n88_r2",
+      "native_sha256": "dc92ac40fc456c53d9dcfc80b5c5aa726f9922d9457829b7fbee2e54c0ae8145",
+      "dx_um": 2.272727272727273,
+      "frames": 41,
+      "original": {
+        "continuity": {
+          "tip_mm_s": 1.8034886710029157,
+          "nose_mm_s": 1.8948595153840597,
+          "concentration_bounds": [
+            0.0,
+            0.9638253941292092
+          ],
+          "inventory_error": 9.230122369867057e-16,
+          "layer_stretch": {
+            "tip_s_inv": 2071.0959563633205,
+            "nose_s_inv": 1495.1746474682104
+          }
+        },
+        "normal": {
+          "tip_mm_s": 2.241396981270433,
+          "nose_mm_s": 2.304852570091247,
+          "concentration_bounds": [
+            0.0,
+            0.9511734909348531
+          ],
+          "inventory_error": 9.820016596696111e-16,
+          "layer_stretch": {
+            "tip_s_inv": -949.951748381938,
+            "nose_s_inv": -1220.682665139162
+          }
+        }
+      },
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            8.522727272727273
+          ],
+          "nearest_donor_um": [
+            5.032377312626518,
+            8.106284999738776
+          ],
+          "measured_stretch_s_inv": 1693.9624477707218,
+          "tip_measured_stretch_s_inv": 2294.162806757428,
+          "measured_stretch_range_s_inv": [
+            600.5027005336194,
+            2492.94549150968
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1689.6119471035868,
+          "free_surface_slip_rms_mm_s": 5.15328608302335,
+          "donor_fit_rms_mm_s": 0.33159818667312424,
+          "tip_mm_s": 1.7719309024996261,
+          "nose_mm_s": 1.8656895241281843,
+          "concentration_bounds": [
+            0.0,
+            0.9647226399845819
+          ],
+          "inventory_error": 6.57379638693821e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            8.522727272727273
+          ],
+          "nearest_donor_um": [
+            5.032377312626518,
+            8.106284999738776
+          ],
+          "measured_stretch_s_inv": 1693.9624477707218,
+          "tip_measured_stretch_s_inv": 2294.162806757428,
+          "measured_stretch_range_s_inv": [
+            600.5027005336194,
+            2492.94549150968
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 2909.5492161081875,
+          "free_surface_slip_rms_mm_s": 10.989142674548997,
+          "donor_fit_rms_mm_s": 0.03382777444376821,
+          "tip_mm_s": 1.5849475328028306,
+          "nose_mm_s": 1.6895162389449077,
+          "concentration_bounds": [
+            0.0,
+            0.9699075608716526
+          ],
+          "inventory_error": 8.600235575255613e-16
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            8.522727272727273
+          ],
+          "nearest_donor_um": [
+            5.032377312626518,
+            8.106284999738776
+          ],
+          "measured_stretch_s_inv": 1693.9624477707218,
+          "tip_measured_stretch_s_inv": 2294.162806757428,
+          "measured_stretch_range_s_inv": [
+            600.5027005336194,
+            2492.94549150968
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 1231.9941922466696,
+          "free_surface_slip_rms_mm_s": 5.15328608302335,
+          "donor_fit_rms_mm_s": 1.3444076795363813,
+          "tip_mm_s": 1.8464570127663233,
+          "nose_mm_s": 1.932550585409836,
+          "concentration_bounds": [
+            0.0,
+            0.9625733181524226
+          ],
+          "inventory_error": 1.601323038152278e-15
+        },
+        {
+          "fraction": 0.9,
+          "offset_cells": 0,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            8.522727272727273
+          ],
+          "nearest_donor_um": [
+            5.032377312626518,
+            8.106284999738776
+          ],
+          "measured_stretch_s_inv": 1693.9624477707218,
+          "tip_measured_stretch_s_inv": 2294.162806757428,
+          "measured_stretch_range_s_inv": [
+            600.5027005336194,
+            2492.94549150968
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 744.7403943971148,
+          "free_surface_slip_rms_mm_s": 10.989142674548997,
+          "donor_fit_rms_mm_s": 0.6105964817640313,
+          "tip_mm_s": 1.9304685063086748,
+          "nose_mm_s": 2.005519208669619,
+          "concentration_bounds": [
+            0.0,
+            0.9602170113348749
+          ],
+          "inventory_error": 5.187168772603637e-16
+        }
+      ],
+      "axial_cells": []
+    }
+  ],
+  "bordel_controls": [
+    {
+      "offset": 0.0,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.010323773662827,
+            7.2838583099535095
+          ],
+          "measured_stretch_s_inv": 95.6073446182608,
+          "tip_measured_stretch_s_inv": 97.81142312387573,
+          "measured_stretch_range_s_inv": [
+            90.99595195653629,
+            98.06004598147028
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.60723797140592,
+          "free_surface_slip_rms_mm_s": 0.41679923190181706,
+          "donor_fit_rms_mm_s": 0.0005065347216441305,
+          "tip_mm_s": 2.081955025958788,
+          "nose_mm_s": 2.082307878481809,
+          "concentration_bounds": [
+            0.0,
+            0.9557220170182424
+          ],
+          "inventory_error": 4.757071282958058e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.010323773662827,
+            7.2838583099535095
+          ],
+          "measured_stretch_s_inv": 95.6073446182608,
+          "tip_measured_stretch_s_inv": 97.81142312387573,
+          "measured_stretch_range_s_inv": [
+            90.99595195653629,
+            98.06004598147028
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 100.58123651991053,
+          "free_surface_slip_rms_mm_s": 0.41679923190181706,
+          "donor_fit_rms_mm_s": 0.10330817260958741,
+          "tip_mm_s": 2.0794063479805773,
+          "nose_mm_s": 2.081371392355315,
+          "concentration_bounds": [
+            0.0,
+            0.9557874258029453
+          ],
+          "inventory_error": 3.9369459103657803e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.010323773662827,
+            7.2838583099535095
+          ],
+          "measured_stretch_s_inv": 95.6073446182608,
+          "tip_measured_stretch_s_inv": 97.81142312387573,
+          "measured_stretch_range_s_inv": [
+            90.99595195653629,
+            98.06004598147028
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.44164742825706,
+          "free_surface_slip_rms_mm_s": 0.4171611501210797,
+          "donor_fit_rms_mm_s": 1.3885271773627435e-06,
+          "tip_mm_s": 2.081666902454521,
+          "nose_mm_s": 2.082022375789619,
+          "concentration_bounds": [
+            0.0,
+            0.9557306430712957
+          ],
+          "inventory_error": 1.128045948511185e-15
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.010323773662827,
+            7.2838583099535095
+          ],
+          "measured_stretch_s_inv": 95.6073446182608,
+          "tip_measured_stretch_s_inv": 97.81142312387573,
+          "measured_stretch_range_s_inv": [
+            90.99595195653629,
+            98.06004598147028
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 106.95433124864988,
+          "free_surface_slip_rms_mm_s": 0.4171611501210797,
+          "donor_fit_rms_mm_s": 0.022939061143308338,
+          "tip_mm_s": 2.0763324704589117,
+          "nose_mm_s": 2.0801679967904034,
+          "concentration_bounds": [
+            0.0,
+            0.9558721011405014
+          ],
+          "inventory_error": 5.957382651408715e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.443440263700325,
+            12.692574934103769
+          ],
+          "measured_stretch_s_inv": 94.49923902318467,
+          "tip_measured_stretch_s_inv": 96.74222662994862,
+          "measured_stretch_range_s_inv": [
+            89.83762416454091,
+            96.87775570959079
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.49913926270415,
+          "free_surface_slip_rms_mm_s": 0.42006681381740424,
+          "donor_fit_rms_mm_s": 0.0004977861726267476,
+          "tip_mm_s": 2.082120830811644,
+          "nose_mm_s": 2.082470040027959,
+          "concentration_bounds": [
+            0.0,
+            0.9557174701305254
+          ],
+          "inventory_error": 8.775663238307496e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.443440263700325,
+            12.692574934103769
+          ],
+          "measured_stretch_s_inv": 94.49923902318467,
+          "tip_measured_stretch_s_inv": 96.74222662994862,
+          "measured_stretch_range_s_inv": [
+            89.83762416454091,
+            96.87775570959079
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 96.99949990940347,
+          "free_surface_slip_rms_mm_s": 0.42006681381740424,
+          "donor_fit_rms_mm_s": 0.06846228165986133,
+          "tip_mm_s": 2.0804666564918994,
+          "nose_mm_s": 2.0819246989489235,
+          "concentration_bounds": [
+            0.0,
+            0.9557579736396443
+          ],
+          "inventory_error": 7.296111775246197e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.443440263700325,
+            12.692574934103769
+          ],
+          "measured_stretch_s_inv": 94.49923902318467,
+          "tip_measured_stretch_s_inv": 96.74222662994862,
+          "measured_stretch_range_s_inv": [
+            89.83762416454091,
+            96.87775570959079
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.4005251267523,
+          "free_surface_slip_rms_mm_s": 0.41721588839932744,
+          "donor_fit_rms_mm_s": 1.2752740650581909e-06,
+          "tip_mm_s": 2.0816730790572913,
+          "nose_mm_s": 2.0820284265599343,
+          "concentration_bounds": [
+            0.0,
+            0.9557304719693603
+          ],
+          "inventory_error": 1.7346787738355015e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.443440263700325,
+            12.692574934103769
+          ],
+          "measured_stretch_s_inv": 94.49923902318467,
+          "tip_measured_stretch_s_inv": 96.74222662994862,
+          "measured_stretch_range_s_inv": [
+            89.83762416454091,
+            96.87775570959079
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 99.56138230471059,
+          "free_surface_slip_rms_mm_s": 0.41721588839932744,
+          "donor_fit_rms_mm_s": 0.009353737464363448,
+          "tip_mm_s": 2.0787228688776245,
+          "nose_mm_s": 2.081349460823868,
+          "concentration_bounds": [
+            0.0,
+            0.9558061811839444
+          ],
+          "inventory_error": 9.949963182803908e-16
+        }
+      ]
+    },
+    {
+      "offset": 0.125,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.002017032479385,
+            7.276663658406466
+          ],
+          "measured_stretch_s_inv": 95.61185080705722,
+          "tip_measured_stretch_s_inv": 97.86818227139014,
+          "measured_stretch_range_s_inv": [
+            90.89299936190959,
+            98.01128791356476
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.61174433498782,
+          "free_surface_slip_rms_mm_s": 0.3810037548684684,
+          "donor_fit_rms_mm_s": 0.0005065521241959369,
+          "tip_mm_s": 2.081953286596665,
+          "nose_mm_s": 2.082310611561039,
+          "concentration_bounds": [
+            0.0,
+            0.955722197413041
+          ],
+          "inventory_error": 6.15202722404964e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.002017032479385,
+            7.276663658406466
+          ],
+          "measured_stretch_s_inv": 95.61185080705722,
+          "tip_measured_stretch_s_inv": 97.86818227139014,
+          "measured_stretch_range_s_inv": [
+            90.89299936190959,
+            98.01128791356476
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 106.90641869789758,
+          "free_surface_slip_rms_mm_s": 0.3810037548684684,
+          "donor_fit_rms_mm_s": 0.09576014899716133,
+          "tip_mm_s": 2.0794943132880497,
+          "nose_mm_s": 2.0818269536175853,
+          "concentration_bounds": [
+            0.0,
+            0.9557920049462578
+          ],
+          "inventory_error": 8.16072092466734e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.002017032479385,
+            7.276663658406466
+          ],
+          "measured_stretch_s_inv": 95.61185080705722,
+          "tip_measured_stretch_s_inv": 97.86818227139014,
+          "measured_stretch_range_s_inv": [
+            90.89299936190959,
+            98.01128791356476
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.44135737814098,
+          "free_surface_slip_rms_mm_s": 0.3796561208561059,
+          "donor_fit_rms_mm_s": 1.456541090040396e-06,
+          "tip_mm_s": 2.0816659256003476,
+          "nose_mm_s": 2.082023487294991,
+          "concentration_bounds": [
+            0.0,
+            0.9557306999479626
+          ],
+          "inventory_error": 4.103711024762498e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.002017032479385,
+            7.276663658406466
+          ],
+          "measured_stretch_s_inv": 95.61185080705722,
+          "tip_measured_stretch_s_inv": 97.86818227139014,
+          "measured_stretch_range_s_inv": [
+            90.89299936190959,
+            98.01128791356476
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 120.38853701428353,
+          "free_surface_slip_rms_mm_s": 0.3796561208561059,
+          "donor_fit_rms_mm_s": 0.021529688845746884,
+          "tip_mm_s": 2.076516129066314,
+          "nose_mm_s": 2.081146189416115,
+          "concentration_bounds": [
+            0.0,
+            0.9558798477895014
+          ],
+          "inventory_error": 5.649260111381981e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.42399546702513,
+            12.70239173516961
+          ],
+          "measured_stretch_s_inv": 94.5054572445405,
+          "tip_measured_stretch_s_inv": 96.68645369848258,
+          "measured_stretch_range_s_inv": [
+            89.83778874074898,
+            96.925024521646
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.50535885356162,
+          "free_surface_slip_rms_mm_s": 0.3867442777045951,
+          "donor_fit_rms_mm_s": 0.0004978516065327745,
+          "tip_mm_s": 2.082128190279842,
+          "nose_mm_s": 2.082470356983059,
+          "concentration_bounds": [
+            0.0,
+            0.9557172789434368
+          ],
+          "inventory_error": 5.150140984657316e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.42399546702513,
+            12.70239173516961
+          ],
+          "measured_stretch_s_inv": 94.5054572445405,
+          "tip_measured_stretch_s_inv": 96.68645369848258,
+          "measured_stretch_range_s_inv": [
+            89.83778874074898,
+            96.925024521646
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 101.41262158714214,
+          "free_surface_slip_rms_mm_s": 0.3867442777045951,
+          "donor_fit_rms_mm_s": 0.06256441033507053,
+          "tip_mm_s": 2.080600197094369,
+          "nose_mm_s": 2.082229329935608,
+          "concentration_bounds": [
+            0.0,
+            0.9557610946367622
+          ],
+          "inventory_error": 5.63633735977571e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.42399546702513,
+            12.70239173516961
+          ],
+          "measured_stretch_s_inv": 94.5054572445405,
+          "tip_measured_stretch_s_inv": 96.68645369848258,
+          "measured_stretch_range_s_inv": [
+            89.83778874074898,
+            96.925024521646
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.40051460757232,
+          "free_surface_slip_rms_mm_s": 0.37975978065712357,
+          "donor_fit_rms_mm_s": 1.24435180849494e-06,
+          "tip_mm_s": 2.0816725207931683,
+          "nose_mm_s": 2.082029425842115,
+          "concentration_bounds": [
+            0.0,
+            0.9557305137935685
+          ],
+          "inventory_error": 9.712315043420395e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.42399546702513,
+            12.70239173516961
+          ],
+          "measured_stretch_s_inv": 94.5054572445405,
+          "tip_measured_stretch_s_inv": 96.68645369848258,
+          "measured_stretch_range_s_inv": [
+            89.83778874074898,
+            96.925024521646
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 108.56181735843559,
+          "free_surface_slip_rms_mm_s": 0.37975978065712357,
+          "donor_fit_rms_mm_s": 0.00838681435777663,
+          "tip_mm_s": 2.0789962887556537,
+          "nose_mm_s": 2.0819726986866396,
+          "concentration_bounds": [
+            0.0,
+            0.9558103585873493
+          ],
+          "inventory_error": 8.227787949880372e-16
+        }
+      ]
+    },
+    {
+      "offset": 0.25,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.008362417319812,
+            7.274442028321384
+          ],
+          "measured_stretch_s_inv": 95.60567032615121,
+          "tip_measured_stretch_s_inv": 97.92379319762532,
+          "measured_stretch_range_s_inv": [
+            90.89256397592932,
+            98.01140391172414
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.6055619136405,
+          "free_surface_slip_rms_mm_s": 0.38424027565310626,
+          "donor_fit_rms_mm_s": 0.000506474363266006,
+          "tip_mm_s": 2.0819574254024626,
+          "nose_mm_s": 2.082310918345648,
+          "concentration_bounds": [
+            0.0,
+            0.9557224982619733
+          ],
+          "inventory_error": 1.412857271285036e-15
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.008362417319812,
+            7.274442028321384
+          ],
+          "measured_stretch_s_inv": 95.60567032615121,
+          "tip_measured_stretch_s_inv": 97.92379319762532,
+          "measured_stretch_range_s_inv": [
+            90.89256397592932,
+            98.01140391172414
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 106.53233184008286,
+          "free_surface_slip_rms_mm_s": 0.38424027565310626,
+          "donor_fit_rms_mm_s": 0.09654144522678303,
+          "tip_mm_s": 2.0807993913786595,
+          "nose_mm_s": 2.082430504494428,
+          "concentration_bounds": [
+            0.0,
+            0.9557961189318958
+          ],
+          "inventory_error": 1.3764303866702005e-15
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.008362417319812,
+            7.274442028321384
+          ],
+          "measured_stretch_s_inv": 95.60567032615121,
+          "tip_measured_stretch_s_inv": 97.92379319762532,
+          "measured_stretch_range_s_inv": [
+            90.89256397592932,
+            98.01140391172414
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.44055016365358,
+          "free_surface_slip_rms_mm_s": 0.38289108647692477,
+          "donor_fit_rms_mm_s": 1.5452576839648599e-06,
+          "tip_mm_s": 2.0816668085556884,
+          "nose_mm_s": 2.082022668620137,
+          "concentration_bounds": [
+            0.0,
+            0.9557308123033427
+          ],
+          "inventory_error": 9.503671089650478e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.008362417319812,
+            7.274442028321384
+          ],
+          "measured_stretch_s_inv": 95.60567032615121,
+          "tip_measured_stretch_s_inv": 97.92379319762532,
+          "measured_stretch_range_s_inv": [
+            90.89256397592932,
+            98.01140391172414
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 119.55658203245437,
+          "free_surface_slip_rms_mm_s": 0.38289108647692477,
+          "donor_fit_rms_mm_s": 0.021681880203837062,
+          "tip_mm_s": 2.0793299326408605,
+          "nose_mm_s": 2.0824512438964837,
+          "concentration_bounds": [
+            0.0,
+            0.9558864715251357
+          ],
+          "inventory_error": 7.1824572876815205e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.438340049020265,
+            12.702428305043565
+          ],
+          "measured_stretch_s_inv": 94.51655923660603,
+          "tip_measured_stretch_s_inv": 96.68547183932012,
+          "measured_stretch_range_s_inv": [
+            89.98919200274482,
+            96.98876073233868
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.51645846528245,
+          "free_surface_slip_rms_mm_s": 0.38984183620585944,
+          "donor_fit_rms_mm_s": 0.0004979760115525576,
+          "tip_mm_s": 2.082122527500589,
+          "nose_mm_s": 2.082469316048772,
+          "concentration_bounds": [
+            0.0,
+            0.9557173836885138
+          ],
+          "inventory_error": 6.991470293031515e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.438340049020265,
+            12.702428305043565
+          ],
+          "measured_stretch_s_inv": 94.51655923660603,
+          "tip_measured_stretch_s_inv": 96.68547183932012,
+          "measured_stretch_range_s_inv": [
+            89.98919200274482,
+            96.98876073233868
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 101.20868658301308,
+          "free_surface_slip_rms_mm_s": 0.38984183620585944,
+          "donor_fit_rms_mm_s": 0.0631993106881568,
+          "tip_mm_s": 2.0814378265501756,
+          "nose_mm_s": 2.082639347067925,
+          "concentration_bounds": [
+            0.0,
+            0.9557646016017495
+          ],
+          "inventory_error": 3.843957094994784e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.438340049020265,
+            12.702428305043565
+          ],
+          "measured_stretch_s_inv": 94.51655923660603,
+          "tip_measured_stretch_s_inv": 96.68547183932012,
+          "measured_stretch_range_s_inv": [
+            89.98919200274482,
+            96.98876073233868
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.400665741914,
+          "free_surface_slip_rms_mm_s": 0.38298888048972224,
+          "donor_fit_rms_mm_s": 1.2261991873534403e-06,
+          "tip_mm_s": 2.081673014137183,
+          "nose_mm_s": 2.082028570190944,
+          "concentration_bounds": [
+            0.0,
+            0.9557306199293181
+          ],
+          "inventory_error": 6.70251436829064e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.438340049020265,
+            12.702428305043565
+          ],
+          "measured_stretch_s_inv": 94.51655923660603,
+          "tip_measured_stretch_s_inv": 96.68547183932012,
+          "measured_stretch_range_s_inv": [
+            89.98919200274482,
+            96.98876073233868
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 108.1313006656435,
+          "free_surface_slip_rms_mm_s": 0.38298888048972224,
+          "donor_fit_rms_mm_s": 0.008501631590453342,
+          "tip_mm_s": 2.0807109566629536,
+          "nose_mm_s": 2.0828171059322433,
+          "concentration_bounds": [
+            0.0,
+            0.9558149492801566
+          ],
+          "inventory_error": 1.392205189915082e-15
+        }
+      ]
+    },
+    {
+      "offset": 0.375,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.029298104033074,
+            7.269317637836126
+          ],
+          "measured_stretch_s_inv": 95.5846600854863,
+          "tip_measured_stretch_s_inv": 97.9222353524551,
+          "measured_stretch_range_s_inv": [
+            90.8921083083484,
+            98.01151090548802
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.58455266910116,
+          "free_surface_slip_rms_mm_s": 0.3953181398756935,
+          "donor_fit_rms_mm_s": 0.0005062751251401218,
+          "tip_mm_s": 2.0819630619522513,
+          "nose_mm_s": 2.082310322760563,
+          "concentration_bounds": [
+            0.0,
+            0.9557226046124632
+          ],
+          "inventory_error": 7.505105647843144e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.029298104033074,
+            7.269317637836126
+          ],
+          "measured_stretch_s_inv": 95.5846600854863,
+          "tip_measured_stretch_s_inv": 97.9222353524551,
+          "measured_stretch_range_s_inv": [
+            90.8921083083484,
+            98.01151090548802
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 100.84139860617137,
+          "free_surface_slip_rms_mm_s": 0.3953181398756935,
+          "donor_fit_rms_mm_s": 0.09830473430656012,
+          "tip_mm_s": 2.0826145471321373,
+          "nose_mm_s": 2.082805662686885,
+          "concentration_bounds": [
+            0.0,
+            0.9557926480376085
+          ],
+          "inventory_error": 4.4196159293687866e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.029298104033074,
+            7.269317637836126
+          ],
+          "measured_stretch_s_inv": 95.5846600854863,
+          "tip_measured_stretch_s_inv": 97.9222353524551,
+          "measured_stretch_range_s_inv": [
+            90.8921083083484,
+            98.01151090548802
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.43945151170692,
+          "free_surface_slip_rms_mm_s": 0.39538743894064304,
+          "donor_fit_rms_mm_s": 1.5852647691477762e-06,
+          "tip_mm_s": 2.0816690688205277,
+          "nose_mm_s": 2.0820205238450202,
+          "concentration_bounds": [
+            0.0,
+            0.9557308665388075
+          ],
+          "inventory_error": 5.842580319779126e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.029298104033074,
+            7.269317637836126
+          ],
+          "measured_stretch_s_inv": 95.5846600854863,
+          "tip_measured_stretch_s_inv": 97.9222353524551,
+          "measured_stretch_range_s_inv": [
+            90.8921083083484,
+            98.01151090548802
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 107.4281168300287,
+          "free_surface_slip_rms_mm_s": 0.39538743894064304,
+          "donor_fit_rms_mm_s": 0.021879288396448263,
+          "tip_mm_s": 2.083243702684913,
+          "nose_mm_s": 2.0832651222756766,
+          "concentration_bounds": [
+            0.0,
+            0.9558783776340185
+          ],
+          "inventory_error": 1.3923133590757715e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.428781072746157,
+            12.691727443936587
+          ],
+          "measured_stretch_s_inv": 94.53532986848111,
+          "tip_measured_stretch_s_inv": 96.73986067430556,
+          "measured_stretch_range_s_inv": [
+            89.9448187885493,
+            96.9888657615434
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.53522685006648,
+          "free_surface_slip_rms_mm_s": 0.39869824470144527,
+          "donor_fit_rms_mm_s": 0.0004981346517882963,
+          "tip_mm_s": 2.0821200360951346,
+          "nose_mm_s": 2.082467749924124,
+          "concentration_bounds": [
+            0.0,
+            0.9557174999233418
+          ],
+          "inventory_error": 1.0818013809862032e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.428781072746157,
+            12.691727443936587
+          ],
+          "measured_stretch_s_inv": 94.53532986848111,
+          "tip_measured_stretch_s_inv": 96.73986067430556,
+          "measured_stretch_range_s_inv": [
+            89.9448187885493,
+            96.9888657615434
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.43758068263605,
+          "free_surface_slip_rms_mm_s": 0.39869824470144527,
+          "donor_fit_rms_mm_s": 0.06497643425460158,
+          "tip_mm_s": 2.0826387333132668,
+          "nose_mm_s": 2.082898434102151,
+          "concentration_bounds": [
+            0.0,
+            0.9557605188197665
+          ],
+          "inventory_error": 5.06758175905e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.428781072746157,
+            12.691727443936587
+          ],
+          "measured_stretch_s_inv": 94.53532986848111,
+          "tip_measured_stretch_s_inv": 96.73986067430556,
+          "measured_stretch_range_s_inv": [
+            89.9448187885493,
+            96.9888657615434
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.40119572297945,
+          "free_surface_slip_rms_mm_s": 0.39544152791872955,
+          "donor_fit_rms_mm_s": 1.1828685384105695e-06,
+          "tip_mm_s": 2.0816749491631072,
+          "nose_mm_s": 2.082026459104835,
+          "concentration_bounds": [
+            0.0,
+            0.9557306751771824
+          ],
+          "inventory_error": 8.232716641202661e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.428781072746157,
+            12.691727443936587
+          ],
+          "measured_stretch_s_inv": 94.53532986848111,
+          "tip_measured_stretch_s_inv": 96.73986067430556,
+          "measured_stretch_range_s_inv": [
+            89.9448187885493,
+            96.9888657615434
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 100.42950481081826,
+          "free_surface_slip_rms_mm_s": 0.39544152791872955,
+          "donor_fit_rms_mm_s": 0.008871032374776286,
+          "tip_mm_s": 2.083177159174153,
+          "nose_mm_s": 2.0833539177868072,
+          "concentration_bounds": [
+            0.0,
+            0.9558060118130687
+          ],
+          "inventory_error": 1.3150332668613635e-15
+        }
+      ]
+    },
+    {
+      "offset": 0.5,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.006596279519687,
+            7.265211141850187
+          ],
+          "measured_stretch_s_inv": 95.56760124555434,
+          "tip_measured_stretch_s_inv": 97.86437069177913,
+          "measured_stretch_range_s_inv": [
+            90.89163208430391,
+            98.00965997341626
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.56749499421451,
+          "free_surface_slip_rms_mm_s": 0.406233466981745,
+          "donor_fit_rms_mm_s": 0.0005061218845351108,
+          "tip_mm_s": 2.081965917041435,
+          "nose_mm_s": 2.082307132258755,
+          "concentration_bounds": [
+            0.0,
+            0.9557224785201788
+          ],
+          "inventory_error": 5.083493502955896e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.006596279519687,
+            7.265211141850187
+          ],
+          "measured_stretch_s_inv": 95.56760124555434,
+          "tip_measured_stretch_s_inv": 97.86437069177913,
+          "measured_stretch_range_s_inv": [
+            90.89163208430391,
+            98.00965997341626
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 93.3259197558192,
+          "free_surface_slip_rms_mm_s": 0.406233466981745,
+          "donor_fit_rms_mm_s": 0.0997676251095114,
+          "tip_mm_s": 2.0838283572923584,
+          "nose_mm_s": 2.082732162885482,
+          "concentration_bounds": [
+            0.0,
+            0.9557722952741781
+          ],
+          "inventory_error": 5.733304590688568e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.006596279519687,
+            7.265211141850187
+          ],
+          "measured_stretch_s_inv": 95.56760124555434,
+          "tip_measured_stretch_s_inv": 97.86437069177913,
+          "measured_stretch_range_s_inv": [
+            90.89163208430391,
+            98.00965997341626
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.43887017647417,
+          "free_surface_slip_rms_mm_s": 0.40809414531073873,
+          "donor_fit_rms_mm_s": 1.5557403404569626e-06,
+          "tip_mm_s": 2.0816714850599705,
+          "nose_mm_s": 2.082018338259295,
+          "concentration_bounds": [
+            0.0,
+            0.9557308629030804
+          ],
+          "inventory_error": 7.707907136595031e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.006596279519687,
+            7.265211141850187
+          ],
+          "measured_stretch_s_inv": 95.56760124555434,
+          "tip_measured_stretch_s_inv": 97.86437069177913,
+          "measured_stretch_range_s_inv": [
+            90.89163208430391,
+            98.00965997341626
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 91.41279667052646,
+          "free_surface_slip_rms_mm_s": 0.40809414531073873,
+          "donor_fit_rms_mm_s": 0.021958505229051076,
+          "tip_mm_s": 2.0858758248627973,
+          "nose_mm_s": 2.083116127473413,
+          "concentration_bounds": [
+            0.0,
+            0.9558512996938421
+          ],
+          "inventory_error": 7.824614229552296e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.433932108120727,
+            12.695198758543134
+          ],
+          "measured_stretch_s_inv": 94.54835045627024,
+          "tip_measured_stretch_s_inv": 96.7946437529429,
+          "measured_stretch_range_s_inv": [
+            89.94462532087255,
+            96.98897927484892
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.5482456538321,
+          "free_surface_slip_rms_mm_s": 0.40684660082171004,
+          "donor_fit_rms_mm_s": 0.0004982139249488315,
+          "tip_mm_s": 2.0821220136343497,
+          "nose_mm_s": 2.0824667499307923,
+          "concentration_bounds": [
+            0.0,
+            0.9557176208366501
+          ],
+          "inventory_error": 8.990641151809407e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.433932108120727,
+            12.695198758543134
+          ],
+          "measured_stretch_s_inv": 94.54835045627024,
+          "tip_measured_stretch_s_inv": 96.7946437529429,
+          "measured_stretch_range_s_inv": [
+            89.94462532087255,
+            96.98897927484892
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 92.43181071160033,
+          "free_surface_slip_rms_mm_s": 0.40684660082171004,
+          "donor_fit_rms_mm_s": 0.06673554036174266,
+          "tip_mm_s": 2.083455759691643,
+          "nose_mm_s": 2.0828546683469242,
+          "concentration_bounds": [
+            0.0,
+            0.955742358204795
+          ],
+          "inventory_error": 1.0150943577329667e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.433932108120727,
+            12.695198758543134
+          ],
+          "measured_stretch_s_inv": 94.54835045627024,
+          "tip_measured_stretch_s_inv": 96.7946437529429,
+          "measured_stretch_range_s_inv": [
+            89.94462532087255,
+            96.98897927484892
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.40164410632619,
+          "free_surface_slip_rms_mm_s": 0.40809631231054155,
+          "donor_fit_rms_mm_s": 1.2168312592206738e-06,
+          "tip_mm_s": 2.0816773175048646,
+          "nose_mm_s": 2.0820243646780168,
+          "concentration_bounds": [
+            0.0,
+            0.9557306806864448
+          ],
+          "inventory_error": 7.290570875754351e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.433932108120727,
+            12.695198758543134
+          ],
+          "measured_stretch_s_inv": 94.54835045627024,
+          "tip_measured_stretch_s_inv": 96.7946437529429,
+          "measured_stretch_range_s_inv": [
+            89.94462532087255,
+            96.98897927484892
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 90.21678892669901,
+          "free_surface_slip_rms_mm_s": 0.40809631231054155,
+          "donor_fit_rms_mm_s": 0.009268017612329597,
+          "tip_mm_s": 2.084860021225566,
+          "nose_mm_s": 2.0832688458109483,
+          "concentration_bounds": [
+            0.0,
+            0.9557845323744261
+          ],
+          "inventory_error": 1.1500905169048877e-15
+        }
+      ]
+    },
+    {
+      "offset": 0.625,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.015108406822588,
+            7.277283591811631
+          ],
+          "measured_stretch_s_inv": 95.55624569418394,
+          "tip_measured_stretch_s_inv": 97.80766786295698,
+          "measured_stretch_range_s_inv": [
+            90.89127194666786,
+            97.89384293564376
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.55613968370723,
+          "free_surface_slip_rms_mm_s": 0.4134467421479151,
+          "donor_fit_rms_mm_s": 0.0005060575955288768,
+          "tip_mm_s": 2.0819628341598757,
+          "nose_mm_s": 2.082304618546582,
+          "concentration_bounds": [
+            0.0,
+            0.9557223765720336
+          ],
+          "inventory_error": 8.057357543384669e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.015108406822588,
+            7.277283591811631
+          ],
+          "measured_stretch_s_inv": 95.55624569418394,
+          "tip_measured_stretch_s_inv": 97.80766786295698,
+          "measured_stretch_range_s_inv": [
+            90.89127194666786,
+            97.89384293564376
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 88.31353859301555,
+          "free_surface_slip_rms_mm_s": 0.4134467421479151,
+          "donor_fit_rms_mm_s": 0.1006256524863482,
+          "tip_mm_s": 2.0836927260014226,
+          "nose_mm_s": 2.082251783431754,
+          "concentration_bounds": [
+            0.0,
+            0.9557743060873508
+          ],
+          "inventory_error": 6.614173862282124e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.015108406822588,
+            7.277283591811631
+          ],
+          "measured_stretch_s_inv": 95.55624569418394,
+          "tip_measured_stretch_s_inv": 97.80766786295698,
+          "measured_stretch_range_s_inv": [
+            90.89127194666786,
+            97.89384293564376
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.43898222808163,
+          "free_surface_slip_rms_mm_s": 0.41650564875724816,
+          "donor_fit_rms_mm_s": 1.474317924359369e-06,
+          "tip_mm_s": 2.0816723359287628,
+          "nose_mm_s": 2.082017226837198,
+          "concentration_bounds": [
+            0.0,
+            0.9557308179106504
+          ],
+          "inventory_error": 4.999501837349046e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.386363636363638
+          ],
+          "nearest_donor_um": [
+            5.015108406822588,
+            7.277283591811631
+          ],
+          "measured_stretch_s_inv": 95.55624569418394,
+          "tip_measured_stretch_s_inv": 97.80766786295698,
+          "measured_stretch_range_s_inv": [
+            90.89127194666786,
+            97.89384293564376
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 80.75793734000798,
+          "free_surface_slip_rms_mm_s": 0.41650564875724816,
+          "donor_fit_rms_mm_s": 0.021956520283772527,
+          "tip_mm_s": 2.0855908302969017,
+          "nose_mm_s": 2.082084125308368,
+          "concentration_bounds": [
+            0.0,
+            0.9558525755651875
+          ],
+          "inventory_error": 8.360455572377295e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.461040317481311,
+            12.703712685957356
+          ],
+          "measured_stretch_s_inv": 94.54524384019479,
+          "tip_measured_stretch_s_inv": 96.8504726506472,
+          "measured_stretch_range_s_inv": [
+            89.83709088651784,
+            96.98910082599305
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.54513800982663,
+          "free_surface_slip_rms_mm_s": 0.4123208184096746,
+          "donor_fit_rms_mm_s": 0.0004981725696614988,
+          "tip_mm_s": 2.082125894056051,
+          "nose_mm_s": 2.082467789358112,
+          "concentration_bounds": [
+            0.0,
+            0.9557177741073072
+          ],
+          "inventory_error": 7.074465905574502e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.461040317481311,
+            12.703712685957356
+          ],
+          "measured_stretch_s_inv": 94.54524384019479,
+          "tip_measured_stretch_s_inv": 96.8504726506472,
+          "measured_stretch_range_s_inv": [
+            89.83709088651784,
+            96.98910082599305
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 89.02912879174873,
+          "free_surface_slip_rms_mm_s": 0.4123208184096746,
+          "donor_fit_rms_mm_s": 0.06782219636772746,
+          "tip_mm_s": 2.083382054209374,
+          "nose_mm_s": 2.0825398826311305,
+          "concentration_bounds": [
+            0.0,
+            0.9557454876415309
+          ],
+          "inventory_error": 7.96741789896278e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.461040317481311,
+            12.703712685957356
+          ],
+          "measured_stretch_s_inv": 94.54524384019479,
+          "tip_measured_stretch_s_inv": 96.8504726506472,
+          "measured_stretch_range_s_inv": [
+            89.83709088651784,
+            96.98910082599305
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.4017956927585,
+          "free_surface_slip_rms_mm_s": 0.41647376265118846,
+          "donor_fit_rms_mm_s": 1.2565464829802691e-06,
+          "tip_mm_s": 2.081678403330994,
+          "nose_mm_s": 2.0820233832038424,
+          "concentration_bounds": [
+            0.0,
+            0.9557306467150151
+          ],
+          "inventory_error": 6.063880782665369e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.461040317481311,
+            12.703712685957356
+          ],
+          "measured_stretch_s_inv": 94.54524384019479,
+          "tip_measured_stretch_s_inv": 96.8504726506472,
+          "measured_stretch_range_s_inv": [
+            89.83709088651784,
+            96.98910082599305
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 83.28410625877505,
+          "free_surface_slip_rms_mm_s": 0.41647376265118846,
+          "donor_fit_rms_mm_s": 0.009502825609563358,
+          "tip_mm_s": 2.084712224263042,
+          "nose_mm_s": 2.0826239885417235,
+          "concentration_bounds": [
+            0.0,
+            0.955789045883879
+          ],
+          "inventory_error": 5.766578384752371e-16
+        }
+      ]
+    },
+    {
+      "offset": 0.75,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.017192305971943,
+            7.2706576168358685
+          ],
+          "measured_stretch_s_inv": 95.56932727258415,
+          "tip_measured_stretch_s_inv": 97.80886360047813,
+          "measured_stretch_range_s_inv": [
+            90.79322750343476,
+            98.12562969457346
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.56922321067209,
+          "free_surface_slip_rms_mm_s": 0.41008842914403004,
+          "donor_fit_rms_mm_s": 0.0005062065438015549,
+          "tip_mm_s": 2.081955132865811,
+          "nose_mm_s": 2.082302758219157,
+          "concentration_bounds": [
+            0.0,
+            0.9557223080964617
+          ],
+          "inventory_error": 8.080470735931251e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.017192305971943,
+            7.2706576168358685
+          ],
+          "measured_stretch_s_inv": 95.56932727258415,
+          "tip_measured_stretch_s_inv": 97.80886360047813,
+          "measured_stretch_range_s_inv": [
+            90.79322750343476,
+            98.12562969457346
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 88.74714426903229,
+          "free_surface_slip_rms_mm_s": 0.41008842914403004,
+          "donor_fit_rms_mm_s": 0.09997502470195045,
+          "tip_mm_s": 2.0823189410088148,
+          "nose_mm_s": 2.0816461220459024,
+          "concentration_bounds": [
+            0.0,
+            0.9557811467545994
+          ],
+          "inventory_error": 8.841166798000801e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.017192305971943,
+            7.2706576168358685
+          ],
+          "measured_stretch_s_inv": 95.56932727258415,
+          "tip_measured_stretch_s_inv": 97.80886360047813,
+          "measured_stretch_range_s_inv": [
+            90.79322750343476,
+            98.12562969457346
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.44003450814368,
+          "free_surface_slip_rms_mm_s": 0.4131541075823831,
+          "donor_fit_rms_mm_s": 1.3845991577620593e-06,
+          "tip_mm_s": 2.081671173837687,
+          "nose_mm_s": 2.0820179687419267,
+          "concentration_bounds": [
+            0.0,
+            0.9557307484834742
+          ],
+          "inventory_error": 8.454028271605791e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.017192305971943,
+            7.2706576168358685
+          ],
+          "measured_stretch_s_inv": 95.56932727258415,
+          "tip_measured_stretch_s_inv": 97.80886360047813,
+          "measured_stretch_range_s_inv": [
+            90.79322750343476,
+            98.12562969457346
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 81.70986758358993,
+          "free_surface_slip_rms_mm_s": 0.4131541075823831,
+          "donor_fit_rms_mm_s": 0.021879255579429692,
+          "tip_mm_s": 2.082644840086146,
+          "nose_mm_s": 2.08077645394612,
+          "concentration_bounds": [
+            0.0,
+            0.9558650476818528
+          ],
+          "inventory_error": 7.234945724428606e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.454728777763114,
+            12.69219312822193
+          ],
+          "measured_stretch_s_inv": 94.53096396915878,
+          "tip_measured_stretch_s_inv": 96.85145427844566,
+          "measured_stretch_range_s_inv": [
+            89.83727485606153,
+            96.98922996944093
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.53085723242903,
+          "free_surface_slip_rms_mm_s": 0.4091147165427938,
+          "donor_fit_rms_mm_s": 0.0004980517597139319,
+          "tip_mm_s": 2.082128539421726,
+          "nose_mm_s": 2.0824693664797707,
+          "concentration_bounds": [
+            0.0,
+            0.9557177555644902
+          ],
+          "inventory_error": 5.519565308811205e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.454728777763114,
+            12.69219312822193
+          ],
+          "measured_stretch_s_inv": 94.53096396915878,
+          "tip_measured_stretch_s_inv": 96.85145427844566,
+          "measured_stretch_range_s_inv": [
+            89.83727485606153,
+            96.98922996944093
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 89.2417781497101,
+          "free_surface_slip_rms_mm_s": 0.4091147165427938,
+          "donor_fit_rms_mm_s": 0.06729634175237421,
+          "tip_mm_s": 2.0824566356035485,
+          "nose_mm_s": 2.082134753809273,
+          "concentration_bounds": [
+            0.0,
+            0.9557512881914207
+          ],
+          "inventory_error": 4.587205902683676e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.454728777763114,
+            12.69219312822193
+          ],
+          "measured_stretch_s_inv": 94.53096396915878,
+          "tip_measured_stretch_s_inv": 96.85145427844566,
+          "measured_stretch_range_s_inv": [
+            89.83727485606153,
+            96.98922996944093
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.40165288536363,
+          "free_surface_slip_rms_mm_s": 0.41312560163991746,
+          "donor_fit_rms_mm_s": 1.2635943875591272e-06,
+          "tip_mm_s": 2.0816775992841645,
+          "nose_mm_s": 2.082024225385647,
+          "concentration_bounds": [
+            0.0,
+            0.9557305801687714
+          ],
+          "inventory_error": 1.1190103035279644e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.454728777763114,
+            12.69219312822193
+          ],
+          "measured_stretch_s_inv": 94.53096396915878,
+          "tip_measured_stretch_s_inv": 96.85145427844566,
+          "measured_stretch_range_s_inv": [
+            89.83727485606153,
+            96.98922996944093
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 83.72985992446127,
+          "free_surface_slip_rms_mm_s": 0.41312560163991746,
+          "donor_fit_rms_mm_s": 0.009424492119797977,
+          "tip_mm_s": 2.0828126805972356,
+          "nose_mm_s": 2.081789892275245,
+          "concentration_bounds": [
+            0.0,
+            0.9557980145057774
+          ],
+          "inventory_error": 7.941850914411601e-16
+        }
+      ]
+    },
+    {
+      "offset": 0.875,
+      "liquid_only": [
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.01575235131844,
+            7.375024455965726
+          ],
+          "measured_stretch_s_inv": 95.59235457664339,
+          "tip_measured_stretch_s_inv": 97.86716608753933,
+          "measured_stretch_range_s_inv": [
+            90.79314558891981,
+            98.1256375464499
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 95.59224905685699,
+          "free_surface_slip_rms_mm_s": 0.4103997103682842,
+          "donor_fit_rms_mm_s": 0.0005064228187893453,
+          "tip_mm_s": 2.081948347339932,
+          "nose_mm_s": 2.0823040941702233,
+          "concentration_bounds": [
+            0.0,
+            0.9557223005151034
+          ],
+          "inventory_error": 8.78228926909903e-16
+        },
+        {
+          "fraction": 0.9,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.01575235131844,
+            7.375024455965726
+          ],
+          "measured_stretch_s_inv": 95.59235457664339,
+          "tip_measured_stretch_s_inv": 97.86716608753933,
+          "measured_stretch_range_s_inv": [
+            90.79314558891981,
+            98.1256375464499
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 93.60579876870624,
+          "free_surface_slip_rms_mm_s": 0.4103997103682842,
+          "donor_fit_rms_mm_s": 0.10074068293918366,
+          "tip_mm_s": 2.0805198362857613,
+          "nose_mm_s": 2.0812849180301263,
+          "concentration_bounds": [
+            0.0,
+            0.9557834638365639
+          ],
+          "inventory_error": 1.9601901364702127e-15
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.01575235131844,
+            7.375024455965726
+          ],
+          "measured_stretch_s_inv": 95.59235457664339,
+          "tip_measured_stretch_s_inv": 97.86716608753933,
+          "measured_stretch_range_s_inv": [
+            90.79314558891981,
+            98.1256375464499
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.44120245902332,
+          "free_surface_slip_rms_mm_s": 0.41236789117107475,
+          "donor_fit_rms_mm_s": 1.3304176258834173e-06,
+          "tip_mm_s": 2.081668837188112,
+          "nose_mm_s": 2.0820200885814457,
+          "concentration_bounds": [
+            0.0,
+            0.9557306798171743
+          ],
+          "inventory_error": 1.4409125817588584e-15
+        },
+        {
+          "fraction": 0.9,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            5.113636363636364,
+            7.954545454545455
+          ],
+          "nearest_donor_um": [
+            5.01575235131844,
+            7.375024455965726
+          ],
+          "measured_stretch_s_inv": 95.59235457664339,
+          "tip_measured_stretch_s_inv": 97.86716608753933,
+          "measured_stretch_range_s_inv": [
+            90.79314558891981,
+            98.1256375464499
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 92.06820096396389,
+          "free_surface_slip_rms_mm_s": 0.41236789117107475,
+          "donor_fit_rms_mm_s": 0.022190584138792394,
+          "tip_mm_s": 2.078772828488714,
+          "nose_mm_s": 2.0799933263267816,
+          "concentration_bounds": [
+            0.0,
+            0.9558670781351261
+          ],
+          "inventory_error": 1.130705473668392e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.432595673019298,
+            12.670193109630905
+          ],
+          "measured_stretch_s_inv": 94.51229524928283,
+          "tip_measured_stretch_s_inv": 96.79700381630816,
+          "measured_stretch_range_s_inv": [
+            89.8374527457445,
+            96.87795614484993
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 94.51219120323138,
+          "free_surface_slip_rms_mm_s": 0.4112213151003783,
+          "donor_fit_rms_mm_s": 0.000497908162060062,
+          "tip_mm_s": 2.0821266097357296,
+          "nose_mm_s": 2.082469842133357,
+          "concentration_bounds": [
+            0.0,
+            0.955717562778444
+          ],
+          "inventory_error": 8.250894155094593e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 1,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.432595673019298,
+            12.670193109630905
+          ],
+          "measured_stretch_s_inv": 94.51229524928283,
+          "tip_measured_stretch_s_inv": 96.79700381630816,
+          "measured_stretch_range_s_inv": [
+            89.8374527457445,
+            96.87795614484993
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 92.40168225125767,
+          "free_surface_slip_rms_mm_s": 0.4112213151003783,
+          "donor_fit_rms_mm_s": 0.06731320208966057,
+          "tip_mm_s": 2.081225105475778,
+          "nose_mm_s": 2.0818770711166876,
+          "concentration_bounds": [
+            0.0,
+            0.9557542297534513
+          ],
+          "inventory_error": 1.0773892272691717e-15
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": false,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.432595673019298,
+            12.670193109630905
+          ],
+          "measured_stretch_s_inv": 94.51229524928283,
+          "tip_measured_stretch_s_inv": 96.79700381630816,
+          "measured_stretch_range_s_inv": [
+            89.8374527457445,
+            96.87795614484993
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 97.4012089908572,
+          "free_surface_slip_rms_mm_s": 0.41237611595957746,
+          "donor_fit_rms_mm_s": 1.2845810955218696e-06,
+          "tip_mm_s": 2.0816754193363023,
+          "nose_mm_s": 2.0820262971376544,
+          "concentration_bounds": [
+            0.0,
+            0.9557305043441079
+          ],
+          "inventory_error": 4.482313241193483e-16
+        },
+        {
+          "fraction": 0.99,
+          "degree": 2,
+          "anchored": true,
+          "oxygen_dr_um": 0.1,
+          "first_sample_um": [
+            10.795454545454545,
+            13.068181818181818
+          ],
+          "nearest_donor_um": [
+            10.432595673019298,
+            12.670193109630905
+          ],
+          "measured_stretch_s_inv": 94.51229524928283,
+          "tip_measured_stretch_s_inv": 96.79700381630816,
+          "measured_stretch_range_s_inv": [
+            89.8374527457445,
+            96.87795614484993
+          ],
+          "measured_stretching_fraction": 1.0,
+          "fitted_layer_stretch_s_inv": 90.18109219498581,
+          "free_surface_slip_rms_mm_s": 0.41237611595957746,
+          "donor_fit_rms_mm_s": 0.009321979188164785,
+          "tip_mm_s": 2.0802828502107094,
+          "nose_mm_s": 2.08125649668346,
+          "concentration_bounds": [
+            0.0,
+            0.9558015275066243
+          ],
+          "inventory_error": 1.8320742947560036e-15
+        }
+      ]
+    }
+  ]
+}

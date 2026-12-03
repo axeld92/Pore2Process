@@ -70,7 +70,9 @@ The analytical liquid velocities are sampled at the same Cartesian cell widths a
 - **Tracking the moving surface.** At the finest spacing the tracked tip shifted by up to 0.0191 µm from its exact position. Supplying the known surface motion while retaining the same sampled liquid velocities gave 52.79–81.03 s⁻¹ across starting positions. All 32 then gave stretching. The mean stayed low. Surface tracking explains the reversals in this test, while the liquid sampling accounts for the low average.
 - **Checking the velocities themselves.** A one-sided calculation using only exterior liquid cells recovered tip gradients of 99.832 s⁻¹ from axial speeds and 99.839 s⁻¹ from transverse gradients on the finest grid, against 99.857 s⁻¹ at the pole. At 0.8 µm the same checks gave 99.671 and 99.677 s⁻¹, against 99.692 s⁻¹. The original centred stencils also gave the correct sign in a smooth continuation of the field through the surface. The one-sided check uses three successive axial planes with a liquid fraction of at least 0.9. [Independent checks](../../../../tests/mass_transfer/test_bordel_tip.py)
 
-This supports using continuity as the first estimate to check on the actual OpenLB bubble. Its shape, near-surface velocity field and oxygen uptake in the square channel still require an independent comparison. The benchmark can be replayed from the repository root.
+The square-channel comparison now uses one-sided velocity differences along the full 80 µm nose. Those velocities support the continuity estimate of about 1.9 mm/s. [Liquid-side check on the OpenLB bubble](nose_refinement/README.md#oxygen-uptake-from-liquid-side-cells)
+
+The Bordel benchmark can be replayed from the repository root.
 
 ```sh
 source scripts/env.sh
@@ -96,7 +98,7 @@ The reference solves axisymmetric advection and diffusion in spherical coordinat
 
 In the moving-grid solver, halving the inner oxygen-cell width from 0.05 to 0.025 µm shifted each method’s mean tip rate by 0.0009 mm/s. Their separation stayed at 0.0060 mm/s. Compared with giving that solver the analytical velocities directly on the same oxygen grid, sampling raised the mean tip rate by 0.008% for continuity and 0.30% for normal velocity. All oxygen balances closed within 8 × 10⁻¹⁵ of cumulative gas uptake. [Oxygen refinement and balances](reference/bordel_oxygen.json)
 
-Diffusion accounts for most of the short-time uptake in this case. Switching on Bordel’s flow reduces the tip rate by only 0.72% relative to still liquid. This explains how an error in the direction of liquid motion can give a relatively small uptake error here. Our square-channel bubble has much stronger near-surface strain, and its two nose uptake estimates still differ by 9.7–21.7% on the finest local flow grid, depending on the interface and velocity-correction widths. An independent liquid-side estimate on that bubble is the next check before using its flux in a channel-wide calculation. [Square-channel nose comparison](nose_refinement/README.md)
+Diffusion accounts for most of the short-time uptake in this case. Switching on Bordel’s flow reduces the tip rate by only 0.72% relative to still liquid. This explains how an error in the direction of liquid motion can give a relatively small uptake error here. Our square-channel bubble has much stronger near-surface strain, and its two nose uptake estimates differ by 9.7–21.7% on the finest local flow grid, depending on the interface and velocity-correction widths. An independent estimate using the velocities of exterior liquid cells favors the lower rate in both comparisons. [Square-channel nose comparison](nose_refinement/README.md#oxygen-uptake-from-liquid-side-cells)
 
 To replay the oxygen benchmark from the repository root, use the project environment.
 
