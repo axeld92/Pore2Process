@@ -4,6 +4,8 @@ Following the moving Taylor bubble gave a higher local oxygen flux in the wall f
 
 Direct measurements of the native velocity gradients confirm normal stretching in the resolved liquid ahead of the nose. At 0.8 µm the two flow measurements disagree on the sign. [Independent bubble-nose strain check](NOSE_STRAIN.md)
 
+Locally refining the three-dimensional momentum and phase fields tests the effect of flow resolution on the two oxygen estimates. On the 88-cell background, refining the nose to 2.27 µm gives a 21.7% difference with the original cell-based width choices and a 9.7% difference with the dimensional phase and velocity-correction widths held fixed. [Local refinement study and native replay](nose_refinement/README.md)
+
 ## Regional oxygen uptake
 
 The table uses 0.1 µm oxygen cells. Rates are averaged over 0.10–0.20 ms and divided by the difference between saturation and the initial liquid concentration. The last two columns express the difference between film and nose as a percentage of the nose flux. Frozen controls use the same flow grid, oxygen solver and velocity reconstruction as their moving counterparts.

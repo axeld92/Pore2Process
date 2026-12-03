@@ -1,0 +1,30 @@
+schema_version = 1
+parent_protocol = "../protocol.toml"
+channel_width_m = 0.0004
+reference_speed_m_s = 0.5
+oxygen_diffusivity_m2_s = 2e-9
+flow_model = "The square-duct parent and the three-dimensional patch both use two D3Q19 lattices with stock MultiPhaseIncompressibleTRT, ConservativePhaseFieldBGK and Liang coupling."
+patch_boundary = "Two cell-centred outer layers prescribed from the parent. The parent runs independently. All interior fine nodes evolve the momentum and phase populations and update the interfacial coupling every fine step."
+scaling = "For ratio r, dx_f=dx_p/r and dt_f=dt_p/r^2. Lattice velocity scales as 1/r, pressure as 1/r^2, acceleration as 1/r^3 and surface tension as 1/r. Momentum and phase relaxation times retain the parent values."
+momentum_tau_even = 0.635
+momentum_tau_odd = 1.6
+phase_tau = 0.8
+phase_width_in_fine_cells = 4
+fixed_width_control = "Use 4r cells through the diffuse interface for the same dimensional width as the parent."
+parent_kinetic_snapshot_stride_t_star = 0.0078125
+parent_kinetic_snapshot_window_t_star = [1.5, 2.15625]
+patch_start_t_star = 1.625
+patch_early_start_t_star = 1.5
+coarse_observation_stride_t_star = 0.03125
+oxygen_exposure_window_t_star = [1.875, 2.125]
+uptake_averaging_window_s = [0.0001, 0.0002]
+tracked_liquid_fraction = 0.5
+sampled_meridian_length_um = 80.0
+buffered_meridian_length_um = 112.0
+short_buffer_control_um = 100.0
+inner_oxygen_spacing_um = 0.1
+refined_oxygen_spacing_um = 0.05
+oxygen_arclength_spacing_um = 2.0
+normal_taper = "The measured-normal reconstruction removes interfacial slip over one local flow cell. A second comparison holds the correction length at one parent flow cell."
+reported_rate = "Time- and arclength-integrated oxygen flux divided by the initial concentration driving force and time-integrated central-meridian length."
+comparison = "Signed gap = 100*(measured-normal flux / continuity flux - 1). Inspect changes in each rate as well as in the gap."
