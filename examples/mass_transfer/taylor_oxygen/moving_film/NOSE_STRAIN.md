@@ -78,3 +78,29 @@ module=examples.mass_transfer.taylor_oxygen.moving_film
 .venv/bin/python -m "$module.bordel_tip"
 .venv/bin/python -m "$module.plot_bordel_tip" results/bordel-tip.png
 ```
+
+## Oxygen uptake at Bordel’s tip
+
+The reference calculation gives **2.077 mm/s** at the tip. Sampling the flow on our 2.27 µm Cartesian grid gives the same value to three decimal places from continuity. Using the sampled normal velocity gives **2.083 mm/s** on average, 0.29% above the reference. Only the bubble’s starting position within a grid cell changes across the 32 runs. [Results for every position and oxygen grid](reference/bordel_oxygen.json)
+
+| Flow supplied to the oxygen calculation | First 2 µm at the tip (mm/s) | First 80 µm along the nose (mm/s) |
+| --- | ---: | ---: |
+| Published analytical flow, independent spherical solver | 2.07717 | 2.07752 |
+| Published analytical flow, moving-grid solver | 2.07703 | 2.07738 |
+| Sampled flow, continuity (mean and range) | 2.07719 (2.07716–2.07723) | 2.07754 (2.07753–2.07756) |
+| Sampled flow, normal velocity (mean and range) | 2.08319 (2.07154–2.09484) | 2.08291 (2.07902–2.08686) |
+
+The entries are the oxygen flux into the liquid divided by the difference between the saturated surface concentration and the initial liquid concentration. They are time and arclength averages along the central meridian. We kept the square-channel oxygen conditions for this round-tube benchmark. The liquid starts oxygen-free, the gas surface stays saturated, and oxygen diffuses without reaction at 2.0 × 10⁻⁹ m²/s. Uptake was averaged from 0.10 to 0.20 ms after first contact. Bordel’s paper gives the flow and treats steady mass transfer. We calculated transient uptake over our own exposure interval. [Bordel et al., Eqs. 24–33](https://doi.org/10.1016/j.ces.2024.119949)
+
+The reference solves axisymmetric advection and diffusion in spherical coordinates using the published radial and tangential velocities throughout the liquid. Halving its radial spacing from 0.025 to 0.0125 µm changed the tip rate by 0.00063 mm/s. Extending the domain from 8 to 12 µm into the liquid and from 112 to 144 µm along the cap gave the same reported rates on the matched grid. With the flow switched off, the numerical tip rate was 2.09251 mm/s, within 0.011% of the exact transient diffusion result for a saturated sphere, 2.09229 mm/s. The analytical time-mean flux per concentration difference is $D/R_F + 2\sqrt{D/\pi}/(\sqrt{t_1}+\sqrt{t_2})$. [Reference solver and boundary conditions](bordel_oxygen.py) · [Regression tests](../../../../tests/mass_transfer/test_bordel_oxygen.py)
+
+In the moving-grid solver, halving the inner oxygen-cell width from 0.05 to 0.025 µm shifted each method’s mean tip rate by 0.0009 mm/s. Their separation stayed at 0.0060 mm/s. Compared with giving that solver the analytical velocities directly on the same oxygen grid, sampling raised the mean tip rate by 0.008% for continuity and 0.30% for normal velocity. All oxygen balances closed within 8 × 10⁻¹⁵ of cumulative gas uptake. [Oxygen refinement and balances](reference/bordel_oxygen.json)
+
+Diffusion accounts for most of the short-time uptake in this case. Switching on Bordel’s flow reduces the tip rate by only 0.72% relative to still liquid. This explains how an error in the direction of liquid motion can give a relatively small uptake error here. Our square-channel bubble has much stronger near-surface strain, and its two nose uptake estimates still differ by 9.7–21.7% on the finest local flow grid, depending on the interface and velocity-correction widths. An independent liquid-side estimate on that bubble is the next check before using its flux in a channel-wide calculation. [Square-channel nose comparison](nose_refinement/README.md)
+
+To replay the oxygen benchmark from the repository root, use the project environment.
+
+```sh
+source scripts/env.sh
+.venv/bin/python -m examples.mass_transfer.taylor_oxygen.moving_film.bordel_oxygen
+```

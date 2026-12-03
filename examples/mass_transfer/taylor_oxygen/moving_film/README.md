@@ -8,6 +8,8 @@ Locally refining the three-dimensional momentum and phase fields tests the effec
 
 Sampling Bordel’s analytical bubble on the same grids gives a check on the two velocity reconstructions. At 2.27 µm, continuity recovered 99.70 s⁻¹ of the known 99.77 s⁻¹ tip stretching. Sampling normal velocity gave 66.82 s⁻¹ on average and predicted compression at 12 of 32 starting positions. [Bordel benchmark](NOSE_STRAIN.md#testing-both-methods-on-bordels-analytical-bubble)
 
+For that same bubble, the independent transient oxygen calculation gave a local tip uptake of 2.077 mm/s. Continuity recovered 2.077 mm/s across all 32 positions to three decimal places. The normal-velocity estimates ranged from 2.072 to 2.095 mm/s. [Oxygen uptake at Bordel’s tip](NOSE_STRAIN.md#oxygen-uptake-at-bordels-tip)
+
 ## Regional oxygen uptake
 
 The table uses 0.1 µm oxygen cells. Rates are averaged over 0.10–0.20 ms and divided by the difference between saturation and the initial liquid concentration. The last two columns express the difference between film and nose as a percentage of the nose flux. Frozen controls use the same flow grid, oxygen solver and velocity reconstruction as their moving counterparts.

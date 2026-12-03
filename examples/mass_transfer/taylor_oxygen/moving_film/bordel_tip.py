@@ -135,14 +135,14 @@ def exact_field():
                 ut_U0=angular*np.sin(theta[:, None])/cap.U, un_U0=radial/cap.U, duz_dz_H_U0=span_div*cap.H/cap.U)
 
 
-def frames(fields, times):
+def frames(fields, times, *, oxygen_spacing_um=.1):
     """Use the same face-velocity adapter and 2 µm nose segments as the moving-bubble case."""
     data = {key: np.stack([field[key] for field in fields]) for key in CAP_KEYS}
     with TemporaryFile(suffix='.npz') as source:
         np.savez(source, **data, age_s=times, station_fraction=cap.S/cap.S[-1],
                  eta_H=cap.ETA, H_m=cap.H, U0_m_s=cap.U)
         source.seek(0)
-        return oxygen_study.carrier_trajectory(source, .1)
+        return oxygen_study.carrier_trajectory(source, oxygen_spacing_um)
 
 
 def measure(tr, state, w, wn, duration, h):
