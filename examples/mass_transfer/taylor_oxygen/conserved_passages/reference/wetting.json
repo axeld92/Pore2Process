@@ -1,0 +1,127 @@
+{
+  "probes": {
+    "probe": {
+      "folder": "exact24x1-matched-probe-4gky5udz",
+      "completed": true,
+      "initial": {
+        "step": 0.0,
+        "transition_sites": 3136.0,
+        "exactly_one": 3136.0,
+        "nonfinite_ghosts": 0.0,
+        "mean_ghost": 1.0,
+        "max_fixed_one_error": 0.0,
+        "max_angle_error": 0.12665493130989702,
+        "cell_theta_min": 1.0471975511965976,
+        "cell_theta_max": 1.0471975511965976
+      },
+      "n": 24,
+      "max_finite_angle_error_over_probe": 0.1316495328606302,
+      "wall_trace_sha256": "97046299426c677eca67fa9bf1e8ac511654bfd32b1deb450ebaf53abd825dac",
+      "log_sha256": "12e01c33a573edbb867b7b1910c8c49a14d26ae9395a8e2c38e62181da9fa8b7"
+    },
+    "stock-angle": {
+      "folder": "exact24x1-matched-stock-angle-9uu8x1h4",
+      "completed": false,
+      "initial": {
+        "step": 0.0,
+        "transition_sites": 3136.0,
+        "exactly_one": 0.0,
+        "nonfinite_ghosts": 3136.0,
+        "mean_ghost": 0.0,
+        "max_fixed_one_error": 0.0,
+        "max_angle_error": 0.0,
+        "cell_theta_min": 1.0471975511965976,
+        "cell_theta_max": 1.0471975511965976
+      },
+      "n": 24,
+      "max_finite_angle_error_over_probe": 0.0,
+      "wall_trace_sha256": "1dd3cc3f419e6f71b1a8dd0b2db7e911571d5326684b8594d9f35973690c4eda",
+      "log_sha256": "95544c3866bf9aae7f2548dcfb72a3740d5b623dc5c11cf801e03c759a13ed21"
+    },
+    "liquid": {
+      "folder": "exact24x1-matched-liquid-vxrhknc6",
+      "completed": true,
+      "initial": {
+        "step": 0.0,
+        "transition_sites": 3136.0,
+        "exactly_one": 0.0,
+        "nonfinite_ghosts": 0.0,
+        "mean_ghost": 0.9526200803579788,
+        "max_fixed_one_error": 0.12665493130989702,
+        "max_angle_error": 1.1102230246251565e-16,
+        "cell_theta_min": 1.0471975511965976,
+        "cell_theta_max": 1.0471975511965976
+      },
+      "n": 24,
+      "max_finite_angle_error_over_probe": 2.220446049250313e-16,
+      "wall_trace_sha256": "b9fc3dfbaeb6f5c458dd5a7240e1c6ca84a22c5c9cbc56cd46df5c99b40c910c",
+      "log_sha256": "12e01c33a573edbb867b7b1910c8c49a14d26ae9395a8e2c38e62181da9fa8b7"
+    },
+    "gas": {
+      "folder": "exact24x1-matched-gas-tvvf3o0t",
+      "completed": true,
+      "initial": {
+        "step": 0.0,
+        "transition_sites": 3136.0,
+        "exactly_one": 0.0,
+        "nonfinite_ghosts": 0.0,
+        "mean_ghost": 0.047379919642021553,
+        "max_fixed_one_error": 0.9967321176363213,
+        "max_angle_error": 4.163336342344337e-17,
+        "cell_theta_min": 2.0943951023931953,
+        "cell_theta_max": 2.0943951023931953
+      },
+      "n": 24,
+      "max_finite_angle_error_over_probe": 6.938893903907228e-17,
+      "wall_trace_sha256": "35d59ee25e3c1d78a6b8d664460a6f0455057dc48a299110c72b7cbd004ad447",
+      "log_sha256": "12e01c33a573edbb867b7b1910c8c49a14d26ae9395a8e2c38e62181da9fa8b7"
+    }
+  },
+  "initial_public_field_max_difference": [
+    6.661338147750939e-16,
+    2.3635607360183997e-17,
+    1.919037845299343e-17,
+    1.870248747537495e-17
+  ],
+  "wall_contact_at_oxygen_start": {
+    "liquid24": {
+      "flow": "exact24x1-matched-liquid-4hz3on2j",
+      "n": 24,
+      "phase_setup": "liquid",
+      "step": 3000,
+      "exposure_start_star_actual": 1.875,
+      "native_field_sha256": "f11b9bafd5623c4a47ed46026a175450ed4561422b864d20e3a11a36f3d5ed39",
+      "min_near_wall_liquid_fraction": 0.0233120239993182,
+      "face_samples": 9216,
+      "both_adjacent_nodes_gas": 408,
+      "fully_gas_face_area_fraction": 0.044270833333333336,
+      "interpolated_wall_gas_fraction": 0.05295138888888889
+    },
+    "gas24": {
+      "flow": "exact24x1-matched-gas-sm182b0b",
+      "n": 24,
+      "phase_setup": "gas",
+      "step": 3000,
+      "exposure_start_star_actual": 1.875,
+      "native_field_sha256": "5b78d8e5075393266cb139d6c2af641d0e8faf4fbf8ad21f0bbc5f80ab2269e6",
+      "min_near_wall_liquid_fraction": 0.03554023682176932,
+      "face_samples": 9216,
+      "both_adjacent_nodes_gas": 408,
+      "fully_gas_face_area_fraction": 0.044270833333333336,
+      "interpolated_wall_gas_fraction": 0.049479166666666664
+    },
+    "gas32": {
+      "flow": "exact32x3-matched-gas-g69nye74",
+      "n": 32,
+      "phase_setup": "gas",
+      "step": 1778,
+      "exposure_start_star_actual": 1.8752343749999998,
+      "native_field_sha256": "1892ffa761f88fc28838e45c57b9e995869935f28c10ca6d13a0e0b1a34e643b",
+      "min_near_wall_liquid_fraction": 0.0018901229866661318,
+      "face_samples": 16384,
+      "both_adjacent_nodes_gas": 1040,
+      "fully_gas_face_area_fraction": 0.0634765625,
+      "interpolated_wall_gas_fraction": 0.06689453125
+    }
+  }
+}

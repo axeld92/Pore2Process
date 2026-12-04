@@ -15,7 +15,10 @@ from . import fitted, native
 
 def ready_history(folder, n, scale, count):
     """A live history is ready after two complete observations beyond the crossing."""
-    content = (folder/'hydro.csv').read_bytes()
+    path=folder/'hydro.csv'
+    if not path.exists(): return None
+    content = path.read_bytes()
+    if content.count(b'\n')<2: return None
     history = np.genfromtxt(BytesIO(content[:content.rfind(b'\n')+1]), delimiter=',', names=True, ndmin=1)
     if len(history)<2 or history['step'][-1]*.36*scale/n**2<=crossings.first.START:
         return None
@@ -45,7 +48,7 @@ def catalogue(folder, output, count, wait=False):
     command = read_json(folder/'command.json')
     n, scale = command['n'], command['time_step_scale']
     while (ready:=ready_history(folder,n,scale,count)) is None:
-        if not wait:
+        if not wait or (folder/'termination.json').exists():
             raise ValueError('The native crossing and its two terminal observations are not complete')
         sleep(25)
     history,reference_clock,ends,steps,times=ready

@@ -96,3 +96,34 @@ def test_native_wall_controls_isolate_the_leak_in_the_phase_wall():
                 assert all(links[key]['q_min']==links[key]['q_max']==.5 for key in diagnostics.LINKS[2:])
                 assert max(mismatch.values())==0 and abs(case['relative_gas_gain'])<1e-12
         assert cases['original']['relative_gas_gain']==pytest.approx(cases['momentum_only']['relative_gas_gain'],rel=1e-5)
+
+
+def test_prescribed_angle_and_actual_wetting_profile():
+    from examples.mass_transfer.taylor_oxygen.conserved_passages import wetting
+    r=read_json(series.native.HERE/'reference/wetting.json')
+    controls=r['probes']
+    fixed=controls['probe']['initial']
+    count=fixed['transition_sites']
+    assert count>1000 and fixed['exactly_one']==count
+    assert fixed['cell_theta_min']==pytest.approx(np.pi/3)
+    assert fixed['max_angle_error']>.1
+    assert not controls['stock-angle']['completed']
+    assert controls['stock-angle']['initial']['nonfinite_ghosts']==count
+    for k in ('liquid','gas'):
+        assert controls[k]['completed'] and controls[k]['initial']['nonfinite_ghosts']==0
+        assert controls[k]['max_finite_angle_error_over_probe']<2e-14
+    assert max(r['initial_public_field_max_difference'])<2e-15
+    phi=np.linspace(.0051,.9949,22)
+    expected=.5*(1+np.tanh(np.arctanh(2*phi-1)+.25))
+    np.testing.assert_allclose(wetting.prescribed_liquid_ghost(phi),expected,rtol=0.,atol=2*np.finfo(float).eps)
+    for row in r['wall_contact_at_oxygen_start'].values():
+        assert row['face_samples']==16*row['n']**2
+        assert row['fully_gas_face_area_fraction']>.04
+        assert row['both_adjacent_nodes_gas']/row['face_samples']==row['fully_gas_face_area_fraction']
+
+
+def test_wait_detects_a_native_run_that_ended_before_its_crossing(tmp_path):
+    write_json(tmp_path/'command.json',dict(n=8,time_step_scale=1))
+    write_json(tmp_path/'termination.json',dict(completed=False,returncode=1))
+    with pytest.raises(ValueError,match='not complete'):
+        series.catalogue(tmp_path,tmp_path/'catalogue',2,wait=True)
