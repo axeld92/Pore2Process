@@ -2,6 +2,8 @@
 
 The full liquid-volume oxygen calculation gives **2.97 ± 0.05 s⁻¹** per total channel volume through a 5.73 ms passage and **6.04 ± 0.06 s⁻¹** over the original 0.10–0.20 ms exposure. The model uses a saturated bubble surface and computes oxygen transfer into the films and the recirculating liquid slug. These values describe the reduced-property flow in this computational case. [Whole-passage calculation, verification and limitations](passage/README.md)
 
+Keeping oxygen in the same liquid gave **1.78 ± 0.06 s⁻¹ over passages 9–10** with the bubble and flow evolving. In the extended 48-cell calculation, the bubble shape and liquid velocity were held fixed in the moving frame after 6.0 ms. The last three 24-passage averages were **1.57, 1.48 and 1.40 s⁻¹**. At passage 96 the slug centre and surrounding liquid had similar mean oxygen concentrations, while the normalized uptake rate was still declining. [Consecutive passages and independent liquid inventories](repeated_passages/README.md)
+
 The original uniform-grid OpenLB study reproduced the analytical oxygen flux through a liquid film and gave mesh-consistent, dimensionless transfer rates around one laminar bubble at reduced Péclet number. At a Péclet number representative of oxygen in water, that uniform-grid scalar calculation produced negative liquid concentrations. The passage study uses OpenLB particle transport to resolve oxygen absorption at physical diffusivity throughout the liquid.
 
 The follow-on study tests interfacial resolution at physical oxygen diffusivity in a flowing film and on the nose and wall-film side of the frozen bubble. [Resolved-layer calculations](LAYERS.md)

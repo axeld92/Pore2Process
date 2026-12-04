@@ -1,0 +1,59 @@
+width_m = 0.0004
+period_m = 0.0016
+oxygen_diffusivity_m2_s = 2.0e-9
+reference_reynolds = 8
+reference_capillary_number = 0.08
+gas_to_liquid_density_ratio = 0.2
+oxygen_initial_fraction = 0.0
+gas_surface_saturation = 1.0
+initialization = "Initialize the oxygen deficit once at flow age 1.875. Stop a forward path permanently at its first hit. Backward samples trace all the way to that same initial time."
+passage = "Advance of the unwrapped gas centroid by one 1.60 mm period. There is no concentration reset or change of liquid inventory at a crossing."
+coefficient = "Log ratio of the two consecutive volume-mean liquid oxygen deficits, multiplied by liquid holdup and divided by the duration of that individual passage."
+mixing = "Volume means in the gas-free slug, its central 200 µm square and the surrounding liquid. Report the outer-minus-core difference and divide it by the mean remaining slug deficit to measure spatial contrast."
+moving_flow = "Fresh native two-phase simulations from rest, with the same drive, initial bubble and collision models as the one-passage study. Retain the connected Taylor bubble."
+native_snapshots = "Every 0.10 ms through the early flow history, then every 0.40 ms after native age 9.375 H/U, with denser early samples as in the original study."
+long_extension = "Use the original 48-cell moving history exactly to 6.0 ms after first exposure. Thereafter hold the last observed bubble shape and 3D liquid velocity fixed in the translating frame. Continue every oxygen trajectory through the join."
+plateau_tolerance = 0.10
+plateau_test = "For N >= 6, compare the last three disjoint blocks of max(2, floor(N/4)) passages. For each of the first two blocks, compare its coefficient with the last using shared replicas. Both Bonferroni simultaneous 95% intervals for relative change must fit within ±10%."
+intervals = "Unless specified otherwise, uncertainty is a two-sided 95% Student interval across independent stratified trajectory replicas."
+scope = "Finite-time passive absorption by one connected bubble in a periodic laminar unit cell. A steady coefficient refers to a stable normalized uptake rate over the observed passages."
+literature_comparison = "Butler et al. (2021), DOI 10.1016/j.ijheatmasstransfer.2021.121670. Periodic, axisymmetric cells on converged hydrodynamics, low-to-moderate Schmidt number. A methodological comparison only."
+
+[flows]
+moving_32 = "flow32-9c6pf6bu"
+moving_40 = "flow40-09559d3n"
+
+[liquid_donor_check_at_32]
+unsuitable_angular_divisions_per_width = [22, 24]
+first_unsupported_native_age_H_over_U = [62.374921875, 72.8750390625]
+accepted_angular_divisions_per_width = 28
+reason = "The fixed-volume surface intersected a sampling stencil containing no native liquid velocity donor on these fitted meshes. The archived native observations were retained."
+
+[liquid_donor_check_at_40]
+unsuitable_angular_divisions_per_width = [28]
+first_unsupported_native_age_H_over_U = [45.375075]
+accepted_angular_divisions_per_width = 32
+
+[runs]
+held_48 = "forward48-p32-cge4j3s1"
+held_48_coarse = "forward48-p32-41i63zcz"
+held_48_six = "forward48-p6-k3zh6l3w"
+held_mix_3 = "backward48-p3-qsozqr7k"
+held_mix_10 = "backward48-p10-xhs_i0ny"
+held_mix_32 = "backward48-p32-jlsgfqwj"
+held_long = "forward48-p96-guijn3rz"
+held_long_coarse = "forward48-p96-t6uxj78y"
+held_mix_96 = "backward48-p96-s8fy2vxg"
+held_zero_D = "nodiff48-p32-in16p3cm"
+held_long_zero_D = "nodiff48-p96-emh14x3c"
+sphere = "forward0-p8-lill4q5x"
+moving_32_three_coarse = "forward32-p3-fk3i7eo8"
+moving_mix_3 = "backward32-p3-hml_sgh4"
+moving_32_half_cadence_six = "forward32-p6-91jhhyyw"
+check_32_mix_6 = "backward32-p6-v7ia4oyu"
+moving_32 = "forward32-p10-mcpvta4v"
+moving_mix_10 = "backward32-p10-maq5lw3x"
+moving_32_zero_D = "nodiff32-p10-uqi30cof"
+moving_40 = "forward40-p6-_tk6u8en"
+moving_mix_6 = "backward40-p6-el8ewl5w"
+moving_40_zero_D = "nodiff40-p6-xvbcs4zc"

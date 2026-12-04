@@ -2,6 +2,8 @@
 
 Solving three-dimensional oxygen transport through one complete bubble-and-slug passage gives **2.97 s⁻¹ per total channel volume** over 5.73 ms. The same method gives **6.04 s⁻¹** in the original 0.10–0.20 ms window. The nose flux emerges from the solution, and 54% of the absorbed oxygen reaches the liquid slug by passage end. [Whole-passage results, mixing profile and downloadable 3D field](passage/README.md)
 
+The same liquid keeps its oxygen in the consecutive-passage study. With the bubble and flow evolving, the coefficient falls to **1.78 ± 0.06 s⁻¹ over passages 9–10**. In a separate 96-passage extension with a steadily translating flow, it reaches **1.40 ± 0.03 s⁻¹** over the final 24 passages. The slug centre and surrounding liquid then reach 62% and 64% saturation. [Successive passage rates, mixing and flow assumptions](repeated_passages/README.md)
+
 This standalone example starts with a liquid film with a known analytical solution and a three-dimensional bubble in a periodic square channel. A follow-on study resolves the oxygen layer at physical diffusivity in a flowing film and along the nose and wall-film side of the frozen bubble. [Original unit-cell results](REPORT.md) · [Resolved-layer results and figure](LAYERS.md)
 
 The moving-interface study follows the bubble through a 0.20 ms absorption interval. It compares the original flow grid with two finer grids and measures liquid velocity relative to the moving gas surface. [Moving-interface results and reproduction](moving_film/README.md)
