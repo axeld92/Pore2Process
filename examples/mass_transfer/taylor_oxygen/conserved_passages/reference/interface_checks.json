@@ -1,0 +1,762 @@
+{
+  "mobility": {
+    "completed": {
+      "mob-double": {
+        "at_crossings": {
+          "primary_volume_H3": [
+            0.7890820319961219,
+            0.7615067568641963,
+            0.7753589529332232,
+            0.7684915904312213
+          ],
+          "primary_area_H2": [
+            4.37039504585293,
+            4.306943789324889,
+            4.337688751760383,
+            4.286738521826871
+          ],
+          "secondary_area_fraction": [
+            0.016464858407547397,
+            0.06511963649373266,
+            0.06340591944939741,
+            0.07109612859877763
+          ],
+          "primary_centroid_offset_H": [
+            -0.009854440751791432,
+            -0.02293678430943491,
+            -0.011812319783613698,
+            -0.01959529791969029
+          ],
+          "minimum_film_H": [
+            0.05671197175979614,
+            0.05410965712992668,
+            0.055029612251689876,
+            0.05500553074742546
+          ],
+          "primary_length_H": [
+            1.561229944229126,
+            1.5870295166892392,
+            1.5621850736546432,
+            1.53342793463269
+          ]
+        },
+        "ranges": {
+          "primary_volume_H3": [
+            0.7585273692033028,
+            0.7890820319961219
+          ],
+          "primary_area_H2": [
+            4.226095175087582,
+            4.442560824504884
+          ],
+          "secondary_area_fraction": [
+            0.01646485840754741,
+            0.10256485881369304
+          ],
+          "primary_centroid_offset_H": [
+            -0.026328750423111006,
+            -0.004818809776974499
+          ],
+          "minimum_film_H": [
+            0.053500235080718994,
+            0.05671197175979614
+          ],
+          "primary_length_H": [
+            1.4863126277923584,
+            1.9063868522644043
+          ]
+        },
+        "max_connected_period_error": 0.003270177177699285,
+        "end_connected_sharp_volume_relative_change": -0.0260941711127467,
+        "n": 24,
+        "passages": 3,
+        "flow": "exact24x3-matched-mob2-xxveoc3u",
+        "series": "series-mob-double",
+        "phase_mobility_ratio": 2,
+        "phase_tau": 2.3,
+        "mean_bubble_speed_m_s": [
+          0.28068046914710437,
+          0.2834344949004604,
+          0.28284254180455726
+        ],
+        "gas_volume_drift": 2.6079138848444927e-13,
+        "phase_range": [
+          -0.00016031072993549778,
+          1.000615075011747
+        ],
+        "cap_width_10_to_90_cells": {
+          "front": {
+            "minimum": 4.5283983073883505,
+            "median": 4.659050760912894,
+            "maximum": 14.76449321413719
+          },
+          "rear": {
+            "minimum": 4.522898449340257,
+            "median": 4.563013335439047,
+            "maximum": 4.596426227119689
+          }
+        }
+      },
+      "mob-fourfold-base": {
+        "at_crossings": {
+          "primary_volume_H3": [
+            0.824287220291332,
+            0.8043156274766515,
+            0.8161938323296984,
+            0.8111471655023689
+          ],
+          "primary_area_H2": [
+            4.5361228694909865,
+            4.429532432801355,
+            4.485649630168858,
+            4.463874343363181
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.06419421201669104,
+            0.017861746146160363,
+            0.03172960649124716
+          ],
+          "primary_centroid_offset_H": [
+            -0.003921627895608225,
+            0.008389888097128713,
+            -0.0027417786056409973,
+            -0.006642628375659751
+          ],
+          "minimum_film_H": [
+            0.05782929062843323,
+            0.054229682611540625,
+            0.05448669575070939,
+            0.05431159292623933
+          ],
+          "primary_length_H": [
+            1.6205030679702759,
+            1.5657940342786167,
+            1.5853645331253878,
+            1.5792526464334056
+          ]
+        },
+        "ranges": {
+          "primary_volume_H3": [
+            0.8004291291586143,
+            0.824287220291332
+          ],
+          "primary_area_H2": [
+            4.414070135820451,
+            4.5361228694909865
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.07627204330426685
+          ],
+          "primary_centroid_offset_H": [
+            -0.01102297985924585,
+            0.013078809060462371
+          ],
+          "minimum_film_H": [
+            0.054083555936813354,
+            0.05782929062843323
+          ],
+          "primary_length_H": [
+            1.5601835250854492,
+            1.6205030679702759
+          ]
+        },
+        "max_connected_period_error": 0.003080106424449003,
+        "end_connected_sharp_volume_relative_change": -0.015941111866709434,
+        "n": 24,
+        "passages": 3,
+        "flow": "exact24x1-matched-mob4-1np7c8_z",
+        "series": "series-mob-fourfold-base",
+        "phase_mobility_ratio": 4.0,
+        "phase_tau": 1.7,
+        "mean_bubble_speed_m_s": [
+          0.283702205257659,
+          0.28584214156905197,
+          0.2871147998470345
+        ],
+        "gas_volume_drift": 1.0550449403012863e-12,
+        "phase_range": [
+          -9.322764717989429e-07,
+          1.0000325077896233
+        ],
+        "cap_width_10_to_90_cells": {
+          "front": {
+            "minimum": 4.59014328154008,
+            "median": 4.625277202282973,
+            "maximum": 13.425036361508635
+          },
+          "rear": {
+            "minimum": 4.516889891636888,
+            "median": 4.569532554610884,
+            "maximum": 5.177630598737256
+          }
+        }
+      },
+      "mob-original": {
+        "at_crossings": {
+          "primary_volume_H3": [
+            0.7771477323935712,
+            0.7525055833092229,
+            0.7524133878853294,
+            0.754240615027907
+          ],
+          "primary_area_H2": [
+            4.3102077401576295,
+            4.1885467056517225,
+            4.201829996819561,
+            4.205626349928058
+          ],
+          "secondary_area_fraction": [
+            0.010832793582923878,
+            0.08975033905266593,
+            0.0853063853398827,
+            0.09285988529752735
+          ],
+          "primary_centroid_offset_H": [
+            -0.011548221008596288,
+            -0.021428047024792667,
+            -0.020226989622470083,
+            -0.02265844425990236
+          ],
+          "minimum_film_H": [
+            0.05577477812767029,
+            0.05294541790797824,
+            0.0533420733519044,
+            0.05407862399381525
+          ],
+          "primary_length_H": [
+            1.5274178981781006,
+            1.4711206970733774,
+            1.4896562919129985,
+            1.4891347858625517
+          ]
+        },
+        "ranges": {
+          "primary_volume_H3": [
+            0.7454419001037678,
+            0.7771477323935712
+          ],
+          "primary_area_H2": [
+            4.160676151578033,
+            4.344825837899601
+          ],
+          "secondary_area_fraction": [
+            0.010832793582923883,
+            0.11182675067369063
+          ],
+          "primary_centroid_offset_H": [
+            -0.027241059424842468,
+            -0.0030889869183288545
+          ],
+          "minimum_film_H": [
+            0.052591413259506226,
+            0.05577477812767029
+          ],
+          "primary_length_H": [
+            1.4626097679138184,
+            1.6033830642700195
+          ]
+        },
+        "max_connected_period_error": 0.0024684793118796566,
+        "end_connected_sharp_volume_relative_change": -0.029475885228554377,
+        "n": 24,
+        "passages": 3,
+        "flow": "exact24x3-matched-u7piux0a",
+        "series": "series-mob-original",
+        "phase_mobility_ratio": 1.0,
+        "phase_tau": 1.4,
+        "mean_bubble_speed_m_s": [
+          0.282720790903067,
+          0.2821227893864747,
+          0.2827679500187971
+        ],
+        "gas_volume_drift": 4.4775294583132563e-13,
+        "phase_range": [
+          8.898191712791714e-06,
+          0.9999343425122504
+        ],
+        "cap_width_10_to_90_cells": {
+          "front": {
+            "minimum": 4.5516913816149795,
+            "median": 4.717998256624796,
+            "maximum": 4.949735042652602
+          },
+          "rear": {
+            "minimum": 4.541718342792224,
+            "median": 4.742712981945136,
+            "maximum": 4.923564725438329
+          }
+        }
+      },
+      "mob-quarter": {
+        "at_crossings": {
+          "primary_volume_H3": [
+            0.7640028017957918,
+            0.7162977010085358,
+            0.7090670437851865,
+            0.6958346248833792
+          ],
+          "primary_area_H2": [
+            4.278788492362218,
+            4.061508654126157,
+            4.026257791947738,
+            3.9555753075811286
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.13168213359336015,
+            0.15500875908579972,
+            0.15679586652150798
+          ],
+          "primary_centroid_offset_H": [
+            -0.00549951197849173,
+            -0.004737570236460111,
+            0.012705011113488929,
+            -0.02894134325827084
+          ],
+          "minimum_film_H": [
+            0.061302900314331055,
+            0.06015107006663397,
+            0.05976060171552005,
+            0.057806462136035526
+          ],
+          "primary_length_H": [
+            1.544555902481079,
+            1.465505337431248,
+            1.4547857284065422,
+            1.4010591900541673
+          ]
+        },
+        "ranges": {
+          "primary_volume_H3": [
+            0.6752558980415821,
+            0.7640028017957918
+          ],
+          "primary_area_H2": [
+            3.867120681093376,
+            4.278788492362218
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.18692690313914406
+          ],
+          "primary_centroid_offset_H": [
+            -0.04191727171659866,
+            0.019074730510981366
+          ],
+          "minimum_film_H": [
+            0.05795273184776306,
+            0.061302900314331055
+          ],
+          "primary_length_H": [
+            1.3828078508377075,
+            1.8008050918579102
+          ]
+        },
+        "max_connected_period_error": 0.010392195119021341,
+        "end_connected_sharp_volume_relative_change": -0.08922503523833036,
+        "n": 24,
+        "passages": 3,
+        "flow": "exact24x3-matched-mob0.25-l1udnpuw",
+        "series": "series-mob-quarter",
+        "phase_mobility_ratio": 0.25,
+        "phase_tau": 0.725,
+        "mean_bubble_speed_m_s": [
+          0.26763784886169234,
+          0.26772864972238275,
+          0.2662964287897636
+        ],
+        "gas_volume_drift": 8.344436253082677e-13,
+        "phase_range": [
+          1.1436862577207663e-05,
+          1.0000245093961508
+        ],
+        "cap_width_10_to_90_cells": {
+          "front": {
+            "minimum": 4.633732206759561,
+            "median": 5.0564593290623385,
+            "maximum": 15.96876021866197
+          },
+          "rear": {
+            "minimum": 4.601586479215765,
+            "median": 4.912397805813676,
+            "maximum": 20.52822560382768
+          }
+        }
+      },
+      "mob-sixteenth": {
+        "at_crossings": {
+          "primary_volume_H3": [
+            0.736777304977187,
+            0.5970656681174963,
+            0.5940003755082333,
+            0.5495793604917235
+          ],
+          "primary_area_H2": [
+            4.211326872770851,
+            3.584152157328292,
+            3.5750308153979913,
+            3.3646186132588416
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.14488146554717382,
+            0.20445052031536587,
+            0.26665060801612245
+          ],
+          "primary_centroid_offset_H": [
+            0.006932822154676254,
+            0.013383765441004565,
+            -0.00948272729718297,
+            0.06648273218725989
+          ],
+          "minimum_film_H": [
+            0.07441651821136475,
+            0.07811318720134561,
+            0.07899072732400865,
+            0.07916917661574271
+          ],
+          "primary_length_H": [
+            1.5873701572418213,
+            1.3754824583716048,
+            1.3865603770532375,
+            1.290111374375117
+          ]
+        },
+        "ranges": {
+          "primary_volume_H3": [
+            0.5536445718478711,
+            0.736777304977187
+          ],
+          "primary_area_H2": [
+            3.3848975545115194,
+            4.211326872770851
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.25875882779377046
+          ],
+          "primary_centroid_offset_H": [
+            -0.024043685043526775,
+            0.05870683424098756
+          ],
+          "minimum_film_H": [
+            0.07413959503173828,
+            0.08424067497253418
+          ],
+          "primary_length_H": [
+            1.3048838376998901,
+            1.8009144067764282
+          ]
+        },
+        "max_connected_period_error": 0.019090266799437927,
+        "end_connected_sharp_volume_relative_change": -0.2540766975595967,
+        "n": 24,
+        "passages": 3,
+        "flow": "exact24x3-matched-mob0.0625-w425f1cl",
+        "series": "series-mob-sixteenth",
+        "phase_mobility_ratio": 0.0625,
+        "phase_tau": 0.55625,
+        "mean_bubble_speed_m_s": [
+          0.2563576441275842,
+          0.25089408953210796,
+          0.24744361958870614
+        ],
+        "gas_volume_drift": 1.1294298829511717e-12,
+        "phase_range": [
+          -0.0005039942566371636,
+          1.0006816398607659
+        ],
+        "cap_width_10_to_90_cells": {
+          "front": {
+            "minimum": 4.485667541053331,
+            "median": 6.7460822775564,
+            "maximum": 22.884992510645883
+          },
+          "rear": {
+            "minimum": 4.85569686042974,
+            "median": 5.175131678117082,
+            "maximum": 21.24323829455171
+          }
+        }
+      }
+    },
+    "failed": [
+      {
+        "flow": "exact24x3-matched-mob4-e0nzm4hk",
+        "n": 24,
+        "step_scale": 3,
+        "ratio": 4,
+        "native_step": 1998,
+        "last_phase_range": [
+          -0.00011244693497580727,
+          1.2176455583766272
+        ],
+        "last_max_lattice_speed": 0.2971608123163674,
+        "log_sha256": "b020ae58b3d54f5f4ff76efa3bbc1c445b0d8d66da1d25f12a59e5a684f9fd53"
+      }
+    ]
+  },
+  "phase_indicator_controls": {
+    "wet_gas_long_step": {
+      "flow": "exact24x3-matched-wet-gas-xh3f46ee",
+      "n": 24,
+      "step_scale": 3,
+      "last_native_step": 5805,
+      "last_max_speed": 0.5681439585849072,
+      "last_phase_range": [
+        -0.0005731624312592665,
+        0.9999999432742479
+      ],
+      "native_limit_exceeded": true,
+      "max_relative_raw_gas_change": 8.752998326144734e-13,
+      "history_sha256": "b5db8e269bb7027274a1398a6f357d0f8c6c69d6a880e6dfc99b2dd7fe740282"
+    },
+    "wet_gas_original_step": {
+      "flow": "exact24x1-matched-wet-gas-cust7z5f",
+      "n": 24,
+      "step_scale": 1,
+      "last_native_step": 53440,
+      "last_max_speed": 0.016023891080933297,
+      "last_phase_range": [
+        0.0002777262870048425,
+        0.9999999413751741
+      ],
+      "native_limit_exceeded": false,
+      "max_relative_raw_gas_change": 1.3242962282333792e-11,
+      "history_sha256": "a04b7ee9249b98ad95de038ec94116b26ece908599b875ebd9ae9e2a563a7776"
+    }
+  },
+  "initial_state": {
+    "liquid_source": "exact24x1-matched-probe-4gky5udz",
+    "gas_source": "exact24x1-matched-wet-gas-re8temkz",
+    "public_initial_field_max_difference": [
+      6.661338147750939e-16,
+      2.3635607360183997e-17,
+      1.919037845299343e-17,
+      1.870248747537495e-17
+    ],
+    "wet_gas_field_sha256": "8540ddc080c9c884793e588f87718abc57fb1bf8e23a4c5feb100de7efe22dd0",
+    "original_field_sha256": "6cc313b25e30e9b12fa49db18956cc90240314e2d3a23bd4cdceb6e121cbe709"
+  },
+  "secondary_phases": {
+    "coarse3-topology": {
+      "flow": "exact24x1-t9mq_43v",
+      "n": 24,
+      "frames": 96,
+      "passages": 3,
+      "max_detached_gas_cells": 814,
+      "max_isolated_liquid_cells": 0,
+      "frames_with_detached_gas": 73,
+      "frames_with_isolated_liquid": 0
+    },
+    "matched6-topology": {
+      "flow": "exact32x3-matched-ftv3bi4y",
+      "n": 32,
+      "frames": 126,
+      "passages": 6,
+      "max_detached_gas_cells": 195,
+      "max_isolated_liquid_cells": 0,
+      "frames_with_detached_gas": 126,
+      "frames_with_isolated_liquid": 0
+    },
+    "mob-original-topology": {
+      "flow": "exact24x3-matched-u7piux0a",
+      "n": 24,
+      "frames": 95,
+      "passages": 3,
+      "max_detached_gas_cells": 196,
+      "max_isolated_liquid_cells": 0,
+      "frames_with_detached_gas": 95,
+      "frames_with_isolated_liquid": 0
+    },
+    "wetgas-base-topology": {
+      "flow": "exact24x1-matched-wet-gas-cust7z5f",
+      "n": 24,
+      "frames": 67,
+      "passages": 1,
+      "max_detached_gas_cells": 0,
+      "max_isolated_liquid_cells": 8,
+      "frames_with_detached_gas": 0,
+      "frames_with_isolated_liquid": 18
+    },
+    "wetgas-base3-topology": {
+      "flow": "exact24x1-matched-wet-gas-cust7z5f",
+      "n": 24,
+      "frames": 97,
+      "passages": 3,
+      "max_detached_gas_cells": 0,
+      "max_isolated_liquid_cells": 8,
+      "frames_with_detached_gas": 0,
+      "frames_with_isolated_liquid": 47,
+      "geometry": {
+        "at_crossings": {
+          "primary_volume_H3": [
+            0.8481007398827074,
+            0.8534374506951449,
+            0.8543003894552689,
+            0.8542672063854515
+          ],
+          "primary_area_H2": [
+            4.633991024518982,
+            4.6272532968413,
+            4.630779251678205,
+            4.630791703560715
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.0,
+            0.0035540909154870436,
+            0.003482103278422716
+          ],
+          "primary_centroid_offset_H": [
+            0.003278977308933205,
+            0.003900110339875616,
+            0.0044493958818679685,
+            0.004428219521782501
+          ],
+          "minimum_film_H": [
+            0.05112740397453308,
+            0.043724567790675996,
+            0.04346639406834985,
+            0.043426703637670094
+          ],
+          "primary_length_H": [
+            1.643293023109436,
+            1.602544117818653,
+            1.6038003690128537,
+            1.6036814551345762
+          ]
+        },
+        "ranges": {
+          "primary_volume_H3": [
+            0.8481007398827074,
+            0.8543489896967363
+          ],
+          "primary_area_H2": [
+            4.617939641506132,
+            4.634767406426374
+          ],
+          "secondary_area_fraction": [
+            0.0,
+            0.004184885843591224
+          ],
+          "primary_centroid_offset_H": [
+            0.002021303614756242,
+            0.00456984887729256
+          ],
+          "minimum_film_H": [
+            0.043403953313827515,
+            0.05112740397453308
+          ],
+          "primary_length_H": [
+            1.601243257522583,
+            1.643293023109436
+          ]
+        },
+        "max_connected_period_error": 0.00015534288297280874,
+        "end_connected_sharp_volume_relative_change": 0.007270912773401195
+      }
+    },
+    "wetgas-fast-topology": {
+      "flow": "exact24x3-matched-wet-gas-xh3f46ee",
+      "n": 24,
+      "frames": 68,
+      "passages": 1,
+      "max_detached_gas_cells": 0,
+      "max_isolated_liquid_cells": 472,
+      "frames_with_detached_gas": 0,
+      "frames_with_isolated_liquid": 65
+    }
+  },
+  "pockets": {
+    "grid-coarse3-pocket-check": {
+      "passages": 3,
+      "grid": "grid-coarse3-pockets",
+      "runs": {
+        "backward": "backward24-p3-ge6q6g93",
+        "backward-pockets": "backward-pockets24-p3-0p5ucld2",
+        "pocket-advection": "pocket-advection24-p3-c1h_g8u6"
+      },
+      "apparent_uptake_without_diffusion_s_inv": {
+        "mean": 2.509669128674162,
+        "se": 0.03771398478351609,
+        "halfwidth": 0.08300792083644083
+      },
+      "connected_only_s_inv": {
+        "mean": 2.5962113505182747,
+        "se": 0.033354602106837786,
+        "halfwidth": 0.0734129842579113
+      },
+      "all_contours_s_inv": {
+        "mean": 5.127473114943834,
+        "se": 0.05160139127924207,
+        "halfwidth": 0.11357389644569395
+      },
+      "difference_s_inv": {
+        "mean": 2.53126176442556,
+        "se": 0.030251468672899347,
+        "halfwidth": 0.0665830336200286
+      }
+    },
+    "grid-matched6-pocket-check": {
+      "passages": 6,
+      "grid": "grid-matched6-pockets",
+      "runs": {
+        "backward": "backward32-p6-qic31bw4",
+        "backward-pockets": "backward-pockets32-p6-6s9qry9v",
+        "pocket-advection": "pocket-advection32-p6-fob116ta"
+      },
+      "apparent_uptake_without_diffusion_s_inv": {
+        "mean": 1.4867057521796667,
+        "se": 0.02111603719578162,
+        "halfwidth": 0.04647608450785843
+      },
+      "connected_only_s_inv": {
+        "mean": 2.4327299526882142,
+        "se": 0.03841784494007304,
+        "halfwidth": 0.08455710659580246
+      },
+      "all_contours_s_inv": {
+        "mean": 3.973740909651525,
+        "se": 0.04027138827779315,
+        "halfwidth": 0.08863672797571114
+      },
+      "difference_s_inv": {
+        "mean": 1.5410109569633106,
+        "se": 0.031401683803080976,
+        "halfwidth": 0.06911464005247123
+      }
+    },
+    "grid-wetgas3-pocket-check": {
+      "passages": 3,
+      "grid": "grid-wetgas3-pockets",
+      "runs": {
+        "backward": "backward24-p3-b5sc7sh1",
+        "backward-pockets": "backward-pockets24-p3-qgrf7279",
+        "pocket-advection": "pocket-advection24-p3-s8sb5yw0"
+      },
+      "apparent_uptake_without_diffusion_s_inv": {
+        "mean": 0.0,
+        "se": 0.0,
+        "halfwidth": 0.0
+      },
+      "connected_only_s_inv": {
+        "mean": 2.6087099764389077,
+        "se": 0.03633454715758578,
+        "halfwidth": 0.07997179909249617
+      },
+      "all_contours_s_inv": {
+        "mean": 2.608237826946596,
+        "se": 0.03639976246615753,
+        "halfwidth": 0.0801153370188734
+      },
+      "difference_s_inv": {
+        "mean": -0.0004721494923114837,
+        "se": 0.00043922595846675953,
+        "halfwidth": 0.0009667298165123646
+      }
+    }
+  }
+}

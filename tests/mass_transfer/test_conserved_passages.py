@@ -127,3 +127,18 @@ def test_wait_detects_a_native_run_that_ended_before_its_crossing(tmp_path):
     write_json(tmp_path/'termination.json',dict(completed=False,returncode=1))
     with pytest.raises(ValueError,match='not complete'):
         series.catalogue(tmp_path,tmp_path/'catalogue',2,wait=True)
+
+
+def test_all_contours_without_diffusion_records_zero_gas_hits():
+    from examples.mass_transfer.taylor_oxygen.conserved_passages.oxygen import pocket_inventory
+    sample=np.zeros((4,8,7))
+    sample[:,:,0]=.1
+    sample[:,:,4]=-1.
+    empty=pocket_inventory(sample,.12)
+    assert empty['gas_hits']==0
+    assert empty['kLa_total_s_inv']==dict(mean=0.,se=0.,halfwidth=0.)
+    sample[:2,0,4]=.02
+    partial=pocket_inventory(sample,.12)
+    assert partial['gas_hits']==2
+    assert partial['liquid_saturation']['mean']==pytest.approx(.0625)
+    assert partial['kLa_total_s_inv']['mean']==pytest.approx(-.4*np.log(.875)/.12)

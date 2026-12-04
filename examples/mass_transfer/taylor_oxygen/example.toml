@@ -22,10 +22,12 @@ reference_files = [
     "passage/reference/summary.json", "passage/reference/passage.png", "passage/reference/oxygen_field.vti",
     "repeated_passages/reference/summary.json", "repeated_passages/reference/passages.png",
     "repeated_passages/reference/oxygen_after_ten_passages.vti",
+    "conserved_passages/reference/wall_controls.json", "conserved_passages/reference/wetting.json",
+    "conserved_passages/reference/interface_checks.json",
 ]
 protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml", "moving_film/protocol.toml",
                   "moving_film/nose_refinement/protocol.toml", "whole_bubble/protocol.toml", "passage/protocol.toml",
-                  "repeated_passages/protocol.toml"]
+                  "repeated_passages/protocol.toml", "conserved_passages/protocol.toml"]
 
 [validation]
 planar_film_flux = "passed"
@@ -58,6 +60,11 @@ consecutive_passages_analytical_decay = "passed"
 consecutive_passages_independent_oxygen_inventories = "passed"
 consecutive_passages_zero_diffusion_advection = "passed"
 late_steady_kla_in_96_passage_extension = "conditional"
+square_duct_phase_wall_population_conservation = "passed"
+planar_3d_wall_angle_evaluation = "passed"
+fully_surrounding_film_at_60_degrees = "failed"
+oxygen_advection_at_detached_half_phase_contours = "failed"
+three_passage_oxygen_at_all_exterior_gas_with_gas_indicator = "passed"
 matched_experimental_transfer = "not_assessed"
 note = "Equivalence of the three late 24-passage coefficients within 10% remains unresolved in the 96-passage fixed-flow extension."
 scope = "The original high-Péclet unit cell failed its bounds test. The physical-diffusivity flowing film and local bubble calculations have separate analytical, balance and refinement checks. The moving-interface study compares frozen and tracked OpenLB flow fields at three resolutions. Reconstruction of the near-interface liquid velocity limits the regional flux estimates in this reduced-property scenario."

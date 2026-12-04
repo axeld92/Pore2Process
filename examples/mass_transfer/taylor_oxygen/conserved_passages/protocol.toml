@@ -5,14 +5,15 @@ physical_reference_speed_m_s = 0.5
 reynolds = 8
 capillary_number = 0.08
 gas_density_over_liquid_density = 0.2
-contact_angle_degrees = 60
+nominal_contact_angle_degrees = 60
+original_effective_wall = "The original 3D processor imposed a liquid phase value of one at the wall. Preserve this measured boundary condition for the no-reset comparison. Check the 60-degree liquid-side wall separately."
 phase_width_cells = 4
 start_flow_age_H_over_U = 1.875
 native_wall = "Pass the analytical ray intersection with the four duct planes to the stock OpenLB Bouzidi and wetting boundary setters. Verify q=0.5 on every outgoing wall link and no reflected internal or periodic axial links."
 native_gas = "Sum of 1-phi on all native fluid cells. Compare undisturbed binary snapshots with the independent running inventory, and the connected half-phase surface with this diffuse inventory."
 phase_budget = "Separate change across phase collision, streaming with wall reflection, and coupling. Compare every post-collision population to its actual receiver on instrumented steps, signed as gas gain."
 oxygen = "Full 3D advection-diffusion from oxygen-free liquid once, a saturated connected bubble and impermeable walls. Preserve each trajectory and its first-hit state through every passage. No interfacial mass-transfer coefficient input."
-flow_history = "Both native lattices evolve every step. The 24-cell long calculation and 32-cell comparison use the original diffusive time scaling. A second 32-cell calculation uses three times that step at the same reference Re, Ca, phase mobility and drive. It also preserves the measured stock TRT/Liang force response by holding the difference between the odd and even relaxation frequencies fixed. Compare speed, geometry and uptake with the original step."
+flow_history = "Both native lattices evolve every step. Compare 24 and 32 cells per side at the original time step and at three times that step. The longer 24-cell continuation preserves reference Re, Ca, phase mobility, driving acceleration and the measured stock TRT/Liang force response. Compare equal-duration speeds and uptake against original-step and finer-grid runs."
 plateau = "Primary endpoint at 96 passages. Follow the established test on the three last nonoverlapping blocks of floor(N/4) passages (minimum two). Both paired simultaneous 95% intervals for latest relative to either earlier mean must lie entirely inside +/-10%. Report each flow grid independently. Sampling intervals exclude grid/time-step uncertainty."
 control_horizons = [24, 96]
 native_relative_gas_conservation_tolerance = 1e-7
@@ -23,6 +24,9 @@ original = "original32x1-5gm0uo0w"
 base = "exact32x1-zo5v4lfs"
 coarse = "exact24x1-t9mq_43v"
 matched = "exact32x3-matched-ftv3bi4y"
+long = "exact24x3-matched-ooytaie1"
+original_step_long = "exact24x1-sw_6m_ji"
+wetgas_long = "exact24x1-matched-wet-gas-ov81pw5r"
 unmatched_trial = "exact32x3-w4kbtzhl"
 
 [wall_controls_32]
@@ -36,3 +40,40 @@ original = "original16x1-nfoal3n3"
 phase_only = "phase_only16x1-1z1ua61t"
 momentum_only = "momentum_only16x1-f8fcabh4"
 exact = "exact16x1-6caexaio"
+
+[mobility_check]
+native_width_cells = 24
+step_scale = 3
+preserve_trt_force_response = true
+ratios_to_original_phase_mobility = [1.0, 0.25, 0.0625]
+followup_ratios = [2.0, 4.0]
+followup_reason = "The lower mobilities increased detached area and broadened the rear cap in the equal-time screen. Test the opposite direction with the same hydrodynamic settings and three-passage endpoint."
+screening_passages = 3
+comparison = "At fixed native width, time step, forcing, applied wall liquid fraction and surface tension, compare peak detached area, connected volume variation, phase bounds and bubble speed. Use oxygen-free advection as an independent test of any extra transfer assigned to detached contours. The oxygen diffusivity is fixed in all runs."
+source = "Geier, Fakhari and Lee (2015), Conservative phase-field lattice Boltzmann model for interface tracking equation, https://doi.org/10.1103/PhysRevE.91.063309."
+
+[wetting]
+probe = "exact24x1-matched-probe-4gky5udz"
+stock_angle = "exact24x1-matched-stock-angle-9uu8x1h4"
+liquid_angle = "exact24x1-matched-liquid-vxrhknc6"
+gas_angle = "exact24x1-matched-gas-tvvf3o0t"
+angle_degrees_through_liquid = 60
+criterion = "Count the wall area for which the nearest fluid node and its solid ghost are both gas by the half-phase definition at oxygen startup. A fully surrounding liquid film is required by the existing oxygen coordinates."
+
+[contact_flows]
+liquid24 = "exact24x1-matched-liquid-4hz3on2j"
+gas24 = "exact24x1-matched-gas-sm182b0b"
+gas32 = "exact32x3-matched-gas-g69nye74"
+
+[oxygen_studies]
+tags = ["coarse3", "matched6", "base6", "coarse12", "matched16", "base24", "long12", "long96", "originalstep96", "wetgas3", "wetgas12", "wetgas96", "wetgasfine6"]
+long_record = "wetgas96"
+original_liquid_marker = "originalstep96"
+step_sensitivity = "long96"
+scalar_refinement_record = "wetgas96"
+comparison = "The 96-passage runs preserve the original applied fully liquid wall. The primary calculation uses the original time step. The first three passages with the gas indicator retained a closed outer contour and no detached external gas in any exposure frame, with at most eight isolated liquid cells. This independent topology check motivates a full 96-passage comparison of the two indicators at the same original time step. The distinct rates at six passages on the two 32-cell time steps motivate keeping both 24-cell time steps through the late 24-passage blocks. A separate 60-degree native run establishes whether the fitted liquid-film grid covers the intended geometry."
+
+[phase_indicator_controls]
+wet_gas_long_step = "exact24x3-matched-wet-gas-xh3f46ee"
+wet_gas_original_step = "exact24x1-matched-wet-gas-cust7z5f"
+comparison = "Retain the original fixed liquid wall, fluid properties and density field. Compare transporting the gas indicator versus the original liquid indicator. Classify detached gas and isolated liquid separately, and check the original speed limit."

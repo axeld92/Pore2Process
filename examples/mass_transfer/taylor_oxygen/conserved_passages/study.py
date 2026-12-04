@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from pore2process_demo.io import read_json, write_json
 from . import diagnostics, oxygen, series
 
+SEEDS={'base':410000,'coarse':430000,'matched':460000,'long':490000,'wetgas':520000,'originalstep':550000,'wetgasfine':580000}
 
 def case(source, label, count):
     source=source.resolve()
@@ -20,7 +21,7 @@ def case(source, label, count):
     if label=='original':
         return
     grid=base/('grid-'+tag)
-    coarse=label=='coarse'
+    coarse=record['n']<32
     m,nr=(22,32) if coarse else (28,36)
     if not grid.exists():
         with TemporaryDirectory(dir=base,prefix='fitting-'+tag+'-') as tmp:
@@ -37,10 +38,7 @@ def case(source, label, count):
         modes+=['backward']
     if count>=24:
         modes+=['nodiff']
-    if label=='matched' and count==24:
-        # The longer run supplies independent inventory and zero-diffusivity controls.
-        modes=['forward']
-    seed_base={'base':410000,'coarse':430000,'matched':460000}[label]+count
+    seed_base=SEEDS[label]+count
     for i,mode in enumerate(modes):
         if mode in summary['runs']:
             continue
@@ -59,7 +57,7 @@ def case(source, label, count):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('source',type=Path)
-    p.add_argument('label',choices=['base','coarse','matched','original'])
+    p.add_argument('label',choices=[*SEEDS,'original'])
     p.add_argument('counts',nargs='+',type=int)
     a=p.parse_args()
     for horizon in a.counts:

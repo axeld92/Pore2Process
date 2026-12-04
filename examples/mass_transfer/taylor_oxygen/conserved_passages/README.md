@@ -4,7 +4,7 @@ The original 32-cell run gained 11.2635% gas volume in ten passages. The error c
 
 ## Identifying the source
 
-The gas inventory is the sum of $1-\phi$ over all native fluid cells, including any detached gas. We counted it before and after collision, after streaming and wall reflection, and again after phase–momentum coupling. We also recorded every outgoing phase population. At an interior or periodic link we compared it with the receiving population at its neighbour. At a flat wall we compared it with the population returned to the same fluid node in the opposite direction. [Population diagnostics](phase_budget.h)
+Oxygen is a passive dissolved tracer with a saturated gas reservoir. The carrier model therefore conserves its gas inventory as oxygen enters the liquid. The gas inventory is the sum of $1-\phi$ over all native fluid cells, including any detached gas. We counted it before and after collision, after streaming and wall reflection, and again after phase–momentum coupling. We also recorded every outgoing phase population. At an interior or periodic link we compared it with the receiving population at its neighbour. At a flat wall we compared it with the population returned to the same fluid node in the opposite direction. [Population diagnostics](phase_budget.h)
 
 The generic cuboid intersection in OpenLB 1.9r0 uses a numerical ray search. Most wall fractions were $q=0.5001220703125$. In the stock Bouzidi boundary rule that value mixes in $1/4097$ of a neighbouring population. The exact half-link reflects the outgoing population with unit weight. The case now passes the analytical ray intersection with the four duct planes to the stock phase wetting and momentum boundary setters. This changes the wall location supplied to OpenLB. The solver accumulates the gas inventory directly from the evolving populations. The half-link distance follows from this mesh and these flat walls. [Case build](native.py) · [Bouzidi, Firdaouss and Lallemand (2001)](https://doi.org/10.1063/1.1399290) · [Mass conservation at phase-field walls, Lu, Yang and Xiao (2019)](https://www.global-sci.com/cicp/article/view/6749)
 
@@ -19,7 +19,7 @@ With the original geometry all population discrepancies occurred on wall links. 
 
 ## Conditions and rate calculation
 
-The periodic unit cell is 1.60 mm long and 400 µm wide. The computational case retains $Re=8$, $Ca=0.08$, a gas-to-liquid density ratio of 0.2 and a 60° contact angle. OpenLB advances the three-dimensional TRT momentum and conservative Allen–Cahn phase lattices at every native step. Oxygen starts at zero once, when the flow reaches $tU_0/H=1.875$. Molecular diffusion and the evolving liquid velocity determine oxygen uptake from a saturated, connected gas surface. The same liquid circulates across the axial periodic boundary. [Scenario and plateau criterion](protocol.toml)
+The periodic unit cell is 1.60 mm long and 400 µm wide. The computational case retains $Re=8$, $Ca=0.08$, a gas-to-liquid density ratio of 0.2 and the fully liquid wall value that actually generated the original bubble. OpenLB advances the three-dimensional TRT momentum and conservative Allen–Cahn phase lattices at every native step. The molecular oxygen diffusivity is $2.0\times10^{-9}$ m²/s. Oxygen starts at zero once, when the flow reaches $tU_0/H=1.875$. Molecular diffusion and the evolving liquid velocity determine oxygen uptake from a saturated, connected gas surface. The same liquid circulates across the axial periodic boundary. [Scenario and plateau criterion](protocol.toml)
 
 For each complete 1.60 mm advance of the gas centroid, the total-volume coefficient is
 
@@ -32,6 +32,22 @@ The independent backward calculation samples the oxygen already present in the l
 
 The native gas inventory and the volume enclosed by the connected half-phase contour are separate measurements. We measure the connected volume, area, wall clearance and detached area on the original three-dimensional fields. For the oxygen calculation, the conservative liquid grid follows the measured shape and keeps the connected bubble at its initial sharp volume. We record this radial correction independently of native gas conservation. Face velocities use native cells with $\phi>0.5$. When an interpolation stencil contains no liquid, its four closest actual liquid nodes provide an inverse-distance-squared average. Each frame records how often that extension was necessary and the distance to the nearest and fourth donors. [Native geometry measurements](diagnostics.py) · [Oxygen grid](fitted.py)
 
+## Gas pockets and oxygen uptake
+
+With the original liquid phase indicator, small disconnected gas pockets appeared in the liquid. On the 24-cell grid, counting those pockets as oxygen sources added $2.53 \pm 0.07$ s⁻¹ over the first three passages. Moving the same interfaces past liquid with oxygen diffusivity set to zero gave an apparent $2.51 \pm 0.08$ s⁻¹. At 32 cells, the corresponding six-passage values were $1.54 \pm 0.07$ and $1.49 \pm 0.05$ s⁻¹. This advection test shows that the motion of those contours creates spurious oxygen uptake. [Paired oxygen and zero-diffusivity controls](reference/interface_checks.json)
+
+We repeated the calculation with OpenLB transporting the gas fraction. The two formulations have the same initial density, velocity, surface force and fully liquid wall value. In an incompressible liquid, the conservative equations for a fraction and its complement are equivalent. In a discrete velocity field, they differ by the local velocity divergence. We therefore checked both the gas in the slug and the liquid inside the main bubble. [Phase implementation](wetting.py) · [Measured topology and initial fields](reference/interface_checks.json)
+
+At the original time step, all 97 sampled exposure frames in the three-passage check had one connected exterior gas region. At most eight native liquid cells were isolated inside the bubble. The connected sharp gas volume varied from 0.8481 to 0.8544 $H^3$. Including every exterior gas contour gave $2.6082 \pm 0.0801$ s⁻¹, compared with $2.6087 \pm 0.0800$ s⁻¹ at the main bubble. The zero-diffusivity control produced zero hits in 288,000 liquid quadrature trajectories. These sampling intervals are 95% intervals over independent replicas. At three times the flow time step, the same gas indicator developed up to 472 isolated liquid cells over the first passage and exceeded the native speed limit during the second. [Three-passage comparison and failed larger-step control](reference/interface_checks.json)
+
+## Wall wetting and the range of the oxygen model
+
+The original case stored a nominal 60° angle on each wall cell, as in the OpenLB two-dimensional bubble example. The installed three-dimensional processor reads a lattice parameter instead. At initialization all 3,136 tested wall sites in the diffuse interface had a liquid fraction of exactly one. The oxygen estimates for the original bubble therefore describe this fully wetted wall scenario. [Measured wall condition](reference/wetting.json)
+
+Assigning 60° to the stock parameter exposed a second issue. The three-dimensional processor normalizes a zero rotation axis at startup. All 3,136 tested sites then produced nonfinite wall values. For a plane, the normal displacement used by this processor simplifies to the length of the discrete wall normal times the cosine of the angle. Evaluating the same hyperbolic tangent profile directly gives finite wall values and agrees with an independent evaluation to double precision. We keep the stock wall reflection for the populations. [Planar evaluation](phase_marker.h) · [Startup controls](reference/wetting.json)
+
+With a liquid-side angle of 60°, both adjacent phase samples indicated gas on 4.4% of the wall area on the 24-cell grid and 6.3% on the 32-cell grid by the start of oxygen exposure. Contact is a result of these diffuse-interface simulations. The scalar grid used for the original bubble requires liquid between the bubble and all four walls. An uptake calculation for the 60° case would need to include the evolving contact lines and distinguish gas–solid area from gas–liquid area. [Native wall-contact measurements](reference/wetting.json)
+
 ## Reproduction
 
 From the repository root, activate the project environment and build the isolated native executable.
@@ -42,13 +58,16 @@ source .venv/bin/activate
 python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native build
 python -m examples.mass_transfer.taylor_oxygen.passage.run build
 python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native audit --n 32 --steps 320 --every 8 --mode exact
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native flow --n 24 --passages 96 --threads 3
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native build --match-force
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native flow --n 24 --scale 3 --match-force --passages 96 --threads 4
 ```
 
 Each native run prints its results directory. Pass that directory to the study driver. The numbers select complete passage counts from the same continuous flow.
 
 ```sh
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" coarse 3 12 96
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" long 12 96
 ```
 
-For the original time-step comparison, use `--n 32 --passages 24` and `study "$FLOW_DIR" base 6 24`. For the longer 32-cell calculation, build with `native build --match-force`, start with `native flow --match-force --n 32 --scale 3 --passages 96`, then run `study "$FLOW_DIR" matched 6 24 96`. The matched run keeps the stock TRT/Liang uniform-liquid acceleration response at its original value when the lattice time step changes. The unadjusted trial produced a substantially higher physical speed. [Uniform-acceleration derivation and native control](../moving_film/nose_refinement/README.md)
+At the original time step, use 24 cells across for the 12-passage check and 32 cells for the 24-passage check. Pass the flow directory to the study driver with `coarse 3 12` or `base 6 24`, respectively. For the equal-step cross-grid check, use `--n 32 --scale 3 --match-force --passages 16` and study label `matched`. These matched runs keep the stock TRT/Liang uniform-liquid acceleration response at its original value. [Uniform-acceleration derivation and control](../moving_film/nose_refinement/README.md)
+
+Build `native build --match-force --phase-setup probe` to check wall wetting. Run `native audit --n 24 --steps 160 --every 4 --match-force --snapshots 0 4 16 40 80 160 --phase-setup probe` and repeat with `stock-angle`, `liquid` and `gas`. The explicit stock-angle control reports a nonfinite native field. Each run writes its measured wall values to `wetting.csv`. The contact check reads the native 3D fields at the start of oxygen exposure. The two phase encodings initialize the same public liquid fraction and velocity to within double precision. [Run identifiers and conditions](protocol.toml)

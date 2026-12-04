@@ -97,6 +97,38 @@ def geometry(series):
                 end_connected_sharp_volume_relative_change=crossing['primary_volume_H3'][-1]/crossing['primary_volume_H3'][0]-1)
 
 
+def secondary_phases(source):
+    """Measure detached gas outside the main bubble and isolated liquid within the periodic cell."""
+    import pyvista as pv
+    from vtkmodules.vtkImagingMorphological import vtkImageConnectivityFilter
+    record=read_json(source/'passage.json')
+    n=record['n']
+    frames=[]
+    for row in record['frames']:
+        if not record['start_star']<=row['t_star']<=record['end_star']: continue
+        raw=np.memmap(source/row['file'],'<f8','r',shape=(4*n,n,n,4))
+        phi=np.roll(raw[...,0],2*n-round(row['centre_x_lu']),axis=0)
+        image=pv.ImageData(dimensions=phi.shape)
+        image.point_data['phase']=phi.ravel(order='F')
+        counts=[]
+        for gas in (True,False):
+            phase=phi<=.5 if gas else phi>.5
+            mask=vtkImageConnectivityFilter()
+            mask.SetInputData(image)
+            mask.SetScalarRange(*((-1e30,.5) if gas else (np.nextafter(.5,1.),1e30)))
+            mask.SetExtractionModeToLargestRegion()
+            mask.Update()
+            largest=pv.wrap(mask.GetOutput()).active_scalars.reshape(phi.shape,order='F')>0
+            counts.append(int(np.count_nonzero(phase & ~largest)))
+        frames.append((row['t_star'],*counts))
+    counts=np.asarray(frames)
+    return dict(flow=record['native_flow'],n=n,frames=len(counts),passages=record['passages'],
+                max_detached_gas_cells=int(counts[:,1].max()),max_isolated_liquid_cells=int(counts[:,2].max()),
+                frames_with_detached_gas=int(np.count_nonzero(counts[:,1])),
+                frames_with_isolated_liquid=int(np.count_nonzero(counts[:,2])))
+
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=['budget','geometry'])
