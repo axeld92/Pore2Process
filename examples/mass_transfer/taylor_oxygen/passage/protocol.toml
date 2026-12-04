@@ -1,0 +1,52 @@
+width_m = 0.0004
+period_m = 0.0016
+velocity_scale_m_s = 0.5
+oxygen_diffusivity_m2_s = 2.0e-9
+reference_reynolds = 8
+reference_capillary_number = 0.08
+gas_to_liquid_density_ratio = 0.2
+oxygen_initial_fraction = 0.0
+gas_surface_saturation_fraction = 1.0
+start_flow_age_H_over_U = 1.875
+passage = "First advance of the unwrapped OpenLB gas centroid by four channel widths after first oxygen exposure"
+liquid_slug = "Full channel cross-sections axially beyond either tip of the connected bubble, including both sides of the periodic seam"
+slug_core = "Central square of half the channel width in both transverse directions, in the gas-free slug"
+walls = "Reflect oxygen on all four walls and apply periodicity in the channel direction"
+volume_basis = "Total unit-cell volume. Multiply the liquid-volume coefficient by the sharp liquid holdup."
+uptake = "Initially oxygen-free, passive, dilute liquid. The entire gas surface stays at equilibrium. Bulk saturation follows the volume integral of the 3D equation."
+uncertainty = "Two-sided 95% intervals across independent stratified Monte Carlo replicates, excluding flow and geometry uncertainty"
+primary_geometry = "Largest connected gas-phase component. Extend liquid donor velocities into detached components for the single-bubble scenario. All-contour and zero-diffusivity sensitivities use interpolated native half-phase surfaces."
+particle_method_source = "https://doi.org/10.1017/jfm.2017.571"
+bridge_method_source = "https://numdam.org/item/PS_2001__5__261_0/"
+diffusivity_source = "https://doi.org/10.1016/j.cesx.2019.100007"
+
+[flows]
+coarse = "flow40-womdz4bc"
+fine = "flow48-ml75qana"
+
+[controls]
+planar_and_fourier = "controls-c1dvdcfc"
+passage_grid = "main48-m30"
+
+[runs]
+early_fine = "forward64-gtjyrtvp"
+early_coarse = "forward64-mklfcj2i"
+early_medium = "forward64-4vce8gz7"
+early_backward = "backward64-_9zze875"
+sphere_forward = "forward0-5lh_zw0u"
+sphere_backward = "backward0-5l6qgusk"
+frozen_64 = "forward64-tq8bfm11"
+moving_40_forward = "forward40-o9udaom8"
+moving_40_backward = "backward40-wzi2oqq3"
+moving_40_refined = "forward40-43_c9yq2"
+moving_40_double_snapshot_spacing = "forward40-4m8gtta6"
+moving_40_pockets = "backward-pockets40-eu9ffc7d"
+moving_40_pockets_zero_D = "pocket-advection40-ilwx9d3d"
+moving_40_zero_D = "nodiff40-c6lzljq7"
+no_diffusion = "nodiff48-pncpkx72"
+passage_forward = "forward48-a9eo4acb"
+passage_coarser_transport = "forward48-ra24qhw0"
+passage_backward = "backward48-id7adj9h"
+all_contours = "backward-pockets48-4fclxn42"
+pockets_zero_D = "pocket-advection48-0g7ma8s7"
+pocket_matched_primary = "backward48-___rgn0w"

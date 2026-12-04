@@ -1,6 +1,8 @@
 # Can OpenLB predict oxygen uptake around a Taylor bubble?
 
-OpenLB reproduced the analytical oxygen flux through a liquid film and gave mesh-consistent, dimensionless transfer rates around one laminar bubble at reduced Péclet number. At a Péclet number representative of oxygen in water, the 3D calculation produced negative liquid concentrations. Resolving oxygen transport at the interface is the next requirement for comparison with a measured $k_La$.
+The full liquid-volume oxygen calculation gives **2.97 ± 0.05 s⁻¹** per total channel volume through a 5.73 ms passage and **6.04 ± 0.06 s⁻¹** over the original 0.10–0.20 ms exposure. The model uses a saturated bubble surface and computes oxygen transfer into the films and the recirculating liquid slug. These values describe the reduced-property flow in this computational case. [Whole-passage calculation, verification and limitations](passage/README.md)
+
+The original uniform-grid OpenLB study reproduced the analytical oxygen flux through a liquid film and gave mesh-consistent, dimensionless transfer rates around one laminar bubble at reduced Péclet number. At a Péclet number representative of oxygen in water, that uniform-grid scalar calculation produced negative liquid concentrations. The passage study uses OpenLB particle transport to resolve oxygen absorption at physical diffusivity throughout the liquid.
 
 The follow-on study tests interfacial resolution at physical oxygen diffusivity in a flowing film and on the nose and wall-film side of the frozen bubble. [Resolved-layer calculations](LAYERS.md)
 

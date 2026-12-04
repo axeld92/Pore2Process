@@ -1,0 +1,2742 @@
+{
+  "earlier_kLa_total_s_inv": 6.033506729553588,
+  "earlier_liquid_fraction": 0.7876252909747319,
+  "runs": {
+    "early_fine": {
+      "mode": "forward",
+      "tile": 40,
+      "reps": 24,
+      "paths": 2304000,
+      "dt_us": 2.0,
+      "seed": 391827,
+      "end_star": 2.125,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "d7db10a01bf5f0152fce15daf73e8fa4472c73bd450d3d90c06d6913599b648b",
+      "source_run": "forward64-gtjyrtvp",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7906091935373993,
+          "se": 1.5390272350198197e-05,
+          "mc95_halfwidth": 3.1842473492560065e-05
+        },
+        "physical_liquid_fraction": 0.7906123979950465,
+        "exposure_ms": 0.2,
+        "liquid_saturation": {
+          "mean": 0.0025767094516877024,
+          "se": 5.233953246357805e-06,
+          "mc95_halfwidth": 1.0829049266714298e-05
+        },
+        "kLa_total_s_inv": {
+          "mean": 10.199039073307993,
+          "se": 0.02074354914462232,
+          "mc95_halfwidth": 0.04291840318022358
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 12.900175989109515,
+          "se": 0.026237318308221503,
+          "mc95_halfwidth": 0.05428501157971029
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 6.041711391184989,
+          "se": 0.028522442521291814,
+          "mc95_halfwidth": 0.05901293357655276
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0018142061027892735,
+            "se": 4.36402703069398e-06,
+            "mc95_halfwidth": 9.029171926505845e-06
+          },
+          {
+            "mean": 0.0025767094516877024,
+            "se": 5.233953246357805e-06,
+            "mc95_halfwidth": 1.0829049266714298e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.23479878242870098,
+            "se": 0.0008652616004169147,
+            "mc95_halfwidth": 0.0017902262512625965
+          },
+          "corner": {
+            "mean": 0.23878299406839162,
+            "se": 0.000756485044247011,
+            "mc95_halfwidth": 0.0015651675565470657
+          },
+          "front_cap": {
+            "mean": 0.3496598378192564,
+            "se": 0.0007636964385341642,
+            "mc95_halfwidth": 0.0015800879313271857
+          },
+          "rear_cap": {
+            "mean": 0.176758385683651,
+            "se": 0.0005410616907688869,
+            "mc95_halfwidth": 0.0011194566382008268
+          }
+        }
+      },
+      "grid_digest": "6caf144916eae24716e6613298c1aabb174d9169299392d4ea3cec987d1144dc"
+    },
+    "early_coarse": {
+      "mode": "forward",
+      "tile": 28,
+      "reps": 16,
+      "paths": 752640,
+      "dt_us": 4.0,
+      "seed": 317493,
+      "end_star": 2.125,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "9e99d5a95d9e55a6be5a83cc2eda32bdd3743cc9c13b79ae852179b67968e4ab",
+      "source_run": "forward64-mklfcj2i",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7908891125938289,
+          "se": 3.472292772300937e-05,
+          "mc95_halfwidth": 7.402928190545599e-05
+        },
+        "physical_liquid_fraction": 0.7908939814846823,
+        "exposure_ms": 0.2,
+        "liquid_saturation": {
+          "mean": 0.0025758964141924913,
+          "se": 9.994911882287372e-06,
+          "mc95_halfwidth": 2.1309152133036676e-05
+        },
+        "kLa_total_s_inv": {
+          "mean": 10.199449838962948,
+          "se": 0.039626825968899874,
+          "mc95_halfwidth": 0.08448439296569454
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 12.896102483693621,
+          "se": 0.05010384058620803,
+          "mc95_halfwidth": 0.10682138812979552
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 5.994623910453458,
+          "se": 0.07194554421716999,
+          "mc95_halfwidth": 0.15338790027100643
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0018196072665403011,
+            "se": 6.3115176921576335e-06,
+            "mc95_halfwidth": 1.3456155719680075e-05
+          },
+          {
+            "mean": 0.0025758964141924913,
+            "se": 9.994911882287372e-06,
+            "mc95_halfwidth": 2.1309152133036676e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.23566450388737004,
+            "se": 0.0026019982830372884,
+            "mc95_halfwidth": 0.005547460339435499
+          },
+          "corner": {
+            "mean": 0.23837740012645828,
+            "se": 0.0020017725530416634,
+            "mc95_halfwidth": 0.0042677790830848265
+          },
+          "front_cap": {
+            "mean": 0.3483796251403534,
+            "se": 0.002123285573033649,
+            "mc95_halfwidth": 0.00452684484170774
+          },
+          "rear_cap": {
+            "mean": 0.1775784708458183,
+            "se": 0.0010726978837044094,
+            "mc95_halfwidth": 0.002286991888057801
+          }
+        }
+      },
+      "grid_digest": "9e87c38a3d2331a6f29c98e45235d33256aaddfbe296593f4eadbfbb8d115e41"
+    },
+    "early_medium": {
+      "mode": "forward",
+      "tile": 28,
+      "reps": 16,
+      "paths": 752640,
+      "dt_us": 4.0,
+      "seed": 317493,
+      "end_star": 2.125,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "2135c4dd91a75b82cdb22023bc0cb2405988c1d295d8d7d36c07fe919fd3add0",
+      "source_run": "forward64-4vce8gz7",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7906631152123775,
+          "se": 3.4409888537123946e-05,
+          "mc95_halfwidth": 7.336188236114826e-05
+        },
+        "physical_liquid_fraction": 0.7906688434253168,
+        "exposure_ms": 0.2,
+        "liquid_saturation": {
+          "mean": 0.0025807062246712836,
+          "se": 1.3123001562760944e-05,
+          "mc95_halfwidth": 2.7978239331806335e-05
+        },
+        "kLa_total_s_inv": {
+          "mean": 10.21561257997866,
+          "se": 0.05201464428927974,
+          "mc95_halfwidth": 0.11089522162474441
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 12.920216428059597,
+          "se": 0.06578562532443186,
+          "mc95_halfwidth": 0.14025495319168874
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 5.9903695413316065,
+          "se": 0.08432936942932269,
+          "mc95_halfwidth": 0.17979021562331599
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.00182474297350883,
+            "se": 5.826986981629664e-06,
+            "mc95_halfwidth": 1.2423136244834445e-05
+          },
+          {
+            "mean": 0.0025807062246712836,
+            "se": 1.3123001562760944e-05,
+            "mc95_halfwidth": 2.7978239331806335e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.23368956123445586,
+            "se": 0.002463540069258753,
+            "mc95_halfwidth": 0.005252267427659662
+          },
+          "corner": {
+            "mean": 0.23915973584922554,
+            "se": 0.0019052927891135994,
+            "mc95_halfwidth": 0.0040620842263901944
+          },
+          "front_cap": {
+            "mean": 0.3486173538829426,
+            "se": 0.002148842092632247,
+            "mc95_halfwidth": 0.004581331341491951
+          },
+          "rear_cap": {
+            "mean": 0.17853334903337598,
+            "se": 0.0011270572709430394,
+            "mc95_halfwidth": 0.0024028861016505603
+          }
+        }
+      },
+      "grid_digest": "a9273b8982192413700615ff6fb2516597c984c721f6cd528ab07b72160bca8c"
+    },
+    "early_backward": {
+      "mode": "backward",
+      "tile": 24,
+      "reps": 12,
+      "paths": 414720,
+      "dt_us": 4.0,
+      "seed": 951453,
+      "end_star": 2.125,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "526a79bb618e0659005c74a9fbbfa7f031e67094b061f33874b6defe5419ee4d",
+      "source_run": "backward64-_9zze875",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7905905227080835,
+          "se": 8.02635057270918e-05,
+          "mc95_halfwidth": 0.00017674023961105614
+        },
+        "physical_liquid_fraction": 0.7906123979950465,
+        "exposure_ms": 0.2,
+        "liquid_saturation": {
+          "mean": 0.0025570821199541382,
+          "se": 1.0695104562884745e-05,
+          "mc95_halfwidth": 2.3550620247472208e-05
+        },
+        "kLa_total_s_inv": {
+          "mean": 10.121252589196361,
+          "se": 0.04238689595728763,
+          "mc95_halfwidth": 0.09333594489794736
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 12.801788354019429,
+          "se": 0.053612738763999454,
+          "mc95_halfwidth": 0.11805525075832679
+        },
+        "slug_liquid_saturation": {
+          "mean": 6.54475390332423e-06,
+          "se": 2.7780562566741546e-07,
+          "mc95_halfwidth": 6.117279877196488e-07
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.0019589050316644054,
+          "se": 8.593348435748707e-05,
+          "mc95_halfwidth": 0.0001892255325551865
+        },
+        "slug_raw_hits": 464,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "corner": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "front_cap": {
+            "mean": 0.43456276023304025,
+            "se": 0.03546287090450446,
+            "mc95_halfwidth": 0.07808924173171881
+          },
+          "rear_cap": {
+            "mean": 0.5654372397669597,
+            "se": 0.03546287090450446,
+            "mc95_halfwidth": 0.07808924173171881
+          }
+        }
+      },
+      "grid_digest": "6caf144916eae24716e6613298c1aabb174d9169299392d4ea3cec987d1144dc"
+    },
+    "sphere_forward": {
+      "mode": "forward",
+      "tile": 26,
+      "reps": 12,
+      "paths": 486720,
+      "dt_us": 4.0,
+      "seed": 124379,
+      "end_star": 0.25,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "5d9e0fe43904c72364ba7eebe46c5454b8dc35db6e004363c3bdfc4b9e18b355",
+      "source_run": "forward0-5lh_zw0u",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.9717612834076733,
+          "se": 2.0066357017862025e-05,
+          "mc95_halfwidth": 4.418611815333218e-05
+        },
+        "physical_liquid_fraction": 0.9717364328314223,
+        "exposure_ms": 0.2,
+        "liquid_saturation": {
+          "mean": 0.0005266801740161377,
+          "se": 2.883603794596487e-06,
+          "mc95_halfwidth": 6.349695555701465e-06
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.559645906646921,
+          "se": 0.014017874033296704,
+          "mc95_halfwidth": 0.03086735862131934
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 2.6340948225937004,
+          "se": 0.014425592742727323,
+          "mc95_halfwidth": 0.031765155219485565
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 1.5384084432772474,
+          "se": 0.02689720827052083,
+          "mc95_halfwidth": 0.059227652611686867
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.00036843564085021807,
+            "se": 2.420473264860072e-06,
+            "mc95_halfwidth": 5.329882129221879e-06
+          },
+          {
+            "mean": 0.0005266801740161377,
+            "se": 2.883603794596487e-06,
+            "mc95_halfwidth": 6.349695555701465e-06
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.19849200878409523,
+            "se": 0.0023766303916925653,
+            "mc95_halfwidth": 0.005233340122507028
+          },
+          "corner": {
+            "mean": 0.19869891618734592,
+            "se": 0.0022176833279758876,
+            "mc95_halfwidth": 0.0048833386882029045
+          },
+          "front_cap": {
+            "mean": 0.3033325660253125,
+            "se": 0.002887343015501331,
+            "mc95_halfwidth": 0.006357929320133931
+          },
+          "rear_cap": {
+            "mean": 0.29947650900324635,
+            "se": 0.0024976560015199704,
+            "mc95_halfwidth": 0.005499838515346974
+          }
+        }
+      },
+      "grid_digest": "269b4f0fa80c1124b5562f0885b3c4a2a5e361313b3ccb2c64e442eb2d6c0695"
+    },
+    "sphere_backward": {
+      "mode": "backward",
+      "tile": 34,
+      "reps": 16,
+      "paths": 1109760,
+      "dt_us": 2.0,
+      "seed": 404217,
+      "end_star": 0.25,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "c9548c89cd8135a19009e5ca27a55260e7c411b6187bb835beadb8207a19d2c0",
+      "source_run": "backward0-5l6qgusk",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.9717243268955423,
+          "se": 1.0955321920312679e-05,
+          "mc95_halfwidth": 2.3356746334106632e-05
+        },
+        "physical_liquid_fraction": 0.9717364328314223,
+        "exposure_ms": 0.2,
+        "liquid_saturation": {
+          "mean": 0.00051938238804282,
+          "se": 2.0881475196239584e-06,
+          "mc95_halfwidth": 4.45193051183828e-06
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.524169665568764,
+          "se": 0.01015091045895309,
+          "mc95_halfwidth": 0.021641741098487988
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 2.597586732663608,
+          "se": 0.010446156093350976,
+          "mc95_halfwidth": 0.022271204791024284
+        },
+        "slug_liquid_saturation": {
+          "mean": 2.700300698316532e-06,
+          "se": 3.583900710857007e-08,
+          "mc95_halfwidth": 7.64087631554714e-08
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.004548641504611536,
+          "se": 6.631233310828775e-05,
+          "mc95_halfwidth": 0.0001413778941868695
+        },
+        "slug_raw_hits": 4739,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "corner": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "front_cap": {
+            "mean": 0.5176585243420014,
+            "se": 0.006786431859526329,
+            "mc95_halfwidth": 0.014468672724510134
+          },
+          "rear_cap": {
+            "mean": 0.49289360541781113,
+            "se": 0.006069634014001462,
+            "mc95_halfwidth": 0.012940459717851118
+          }
+        }
+      },
+      "grid_digest": "269b4f0fa80c1124b5562f0885b3c4a2a5e361313b3ccb2c64e442eb2d6c0695"
+    },
+    "frozen_64": {
+      "mode": "forward",
+      "tile": 17,
+      "reps": 10,
+      "paths": 173400,
+      "dt_us": 5.0,
+      "seed": 27651,
+      "end_star": 8.807581060029445,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "2addc1505df4d06165078bb419308747b0fb38bd5cf7182f88becf25a723a61b",
+      "source_run": "forward64-tq8bfm11",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7903964885813466,
+          "se": 0.0002090142617055784,
+          "mc95_halfwidth": 0.0004729992742397239
+        },
+        "physical_liquid_fraction": 0.7906884779632875,
+        "exposure_ms": 5.546064848023557,
+        "liquid_saturation": {
+          "mean": 0.02119929124753856,
+          "se": 0.0002855387544277375,
+          "mc95_halfwidth": 0.00064617420126997
+        },
+        "kLa_total_s_inv": {
+          "mean": 3.054879790257128,
+          "se": 0.04159340168381096,
+          "mc95_halfwidth": 0.0941258680104642
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.8635693770650454,
+          "se": 0.05260403160414104,
+          "mc95_halfwidth": 0.11904292352017116
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 5.976772480694291,
+          "se": 0.10317617856964065,
+          "mc95_halfwidth": 0.23348769210309678
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0018235529861782042,
+            "se": 1.3733076298523582e-05,
+            "mc95_halfwidth": 3.1077951663558864e-05
+          },
+          {
+            "mean": 0.0025777840891693642,
+            "se": 1.4586887027668018e-05,
+            "mc95_halfwidth": 3.3010125343612724e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.2659130356741918,
+            "se": 0.012468511381468424,
+            "mc95_halfwidth": 0.02821624125626304
+          },
+          "corner": {
+            "mean": 0.21051272863125225,
+            "se": 0.010417343499707455,
+            "mc95_halfwidth": 0.023574448339837968
+          },
+          "front_cap": {
+            "mean": 0.39483382160543046,
+            "se": 0.011480786959573604,
+            "mc95_halfwidth": 0.025981020889515066
+          },
+          "rear_cap": {
+            "mean": 0.12874041408912545,
+            "se": 0.008580388931829497,
+            "mc95_halfwidth": 0.01941742015273015
+          }
+        }
+      },
+      "grid_digest": "d03ef31707a01817362c103d9a76056374677b266bc56c9690ff209da5a177a3"
+    },
+    "moving_40_forward": {
+      "mode": "forward",
+      "tile": 19,
+      "reps": 12,
+      "paths": 259920,
+      "dt_us": 5.0,
+      "seed": 661847,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "40f2a84fc368cdcb79b502c9e47d5961b8e76f72fbf635108c7948a7f5807433",
+      "source_run": "forward40-o9udaom8",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7914783823896113,
+          "se": 9.630735246745111e-05,
+          "mc95_halfwidth": 0.00021206879013332735
+        },
+        "physical_liquid_fraction": 0.7915821196381556,
+        "exposure_ms": 5.735589427090783,
+        "liquid_saturation": {
+          "mean": 0.021459338933888687,
+          "se": 0.0006104101799385896,
+          "mc95_halfwidth": 0.0013441232162247742
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.9941886698725586,
+          "se": 0.08611072752194726,
+          "mc95_halfwidth": 0.18961582200332786
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.7825370174369897,
+          "se": 0.10878306291368707,
+          "mc95_halfwidth": 0.2395403045359389
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 5.910390719215698,
+          "se": 0.15238184040967406,
+          "mc95_halfwidth": 0.3355448125821023
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0018181734023609156,
+            "se": 1.2440516937764524e-05,
+            "mc95_halfwidth": 2.739401829695748e-05
+          },
+          {
+            "mean": 0.002563192277150855,
+            "se": 1.738732259540798e-05,
+            "mc95_halfwidth": 3.8286884355088365e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.2692478543685372,
+            "se": 0.003921795650022693,
+            "mc95_halfwidth": 0.00863579402134997
+          },
+          "corner": {
+            "mean": 0.20938223985258064,
+            "se": 0.00870936018677639,
+            "mc95_halfwidth": 0.019178011131281612
+          },
+          "front_cap": {
+            "mean": 0.4120116830305902,
+            "se": 0.009740527695455806,
+            "mc95_halfwidth": 0.021448641985393684
+          },
+          "rear_cap": {
+            "mean": 0.10935822274829192,
+            "se": 0.005260410317065418,
+            "mc95_halfwidth": 0.011583423518178051
+          }
+        }
+      },
+      "grid_digest": "cb1326d8427c484b8728f0a01c54b143b3077d3c683bce88738421e8e544b39c"
+    },
+    "moving_40_backward": {
+      "mode": "backward",
+      "tile": 21,
+      "reps": 12,
+      "paths": 317520,
+      "dt_us": 5.0,
+      "seed": 420729,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "53d083e761d8e5ce9111dbad0936e82b4a2155e8c789bb6a951ba22e5cb5a9ae",
+      "source_run": "backward40-wzi2oqq3",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7915571636762241,
+          "se": 8.375752736199066e-05,
+          "mc95_halfwidth": 0.00018443407525110342
+        },
+        "physical_liquid_fraction": 0.7915821196381556,
+        "exposure_ms": 5.735589427090783,
+        "liquid_saturation": {
+          "mean": 0.021241032987609376,
+          "se": 0.0005128598915450842,
+          "mc95_halfwidth": 0.0011293174811822756
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.9633155407677614,
+          "se": 0.07234836840412652,
+          "mc95_halfwidth": 0.1593111072258866
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.7435352154269714,
+          "se": 0.09139717359608637,
+          "mc95_halfwidth": 0.20125657625858218
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.014545701912170278,
+          "se": 0.0006464774486266081,
+          "mc95_halfwidth": 0.001423543341875791
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.5259270619154436,
+          "se": 0.011146932548777005,
+          "mc95_halfwidth": 0.024545545472406963
+        },
+        "slug_raw_hits": 3277,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.3261624810499142,
+            "se": 0.01997072248283821,
+            "mc95_halfwidth": 0.04397553090720974
+          },
+          "corner": {
+            "mean": 0.2603899679688163,
+            "se": 0.01793538263388558,
+            "mc95_halfwidth": 0.03949371255981605
+          },
+          "front_cap": {
+            "mean": 0.16663222673995226,
+            "se": 0.012031228905446415,
+            "mc95_halfwidth": 0.026492766049793007
+          },
+          "rear_cap": {
+            "mean": 0.24681532424131722,
+            "se": 0.015492914539100235,
+            "mc95_halfwidth": 0.034115397815098716
+          }
+        }
+      },
+      "grid_digest": "cb1326d8427c484b8728f0a01c54b143b3077d3c683bce88738421e8e544b39c"
+    },
+    "moving_40_refined": {
+      "mode": "forward",
+      "tile": 28,
+      "reps": 16,
+      "paths": 752640,
+      "dt_us": 3.0,
+      "seed": 475610,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "78393216e673154ef730778b6587e4dd87b3a97f72a18e191db8005aa17b7807",
+      "source_run": "forward40-43_c9yq2",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7915398342188431,
+          "se": 4.400098063836085e-05,
+          "mc95_halfwidth": 9.381009072098534e-05
+        },
+        "physical_liquid_fraction": 0.7915235832997974,
+        "exposure_ms": 5.735589427090783,
+        "liquid_saturation": {
+          "mean": 0.02165806638870098,
+          "se": 0.000290455626615475,
+          "mc95_halfwidth": 0.0006192513959441927
+        },
+        "kLa_total_s_inv": {
+          "mean": 3.021792172535594,
+          "se": 0.04098526413139593,
+          "mc95_halfwidth": 0.08738058312813612
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.8176906365038272,
+          "se": 0.05178021855082535,
+          "mc95_halfwidth": 0.11039542595035966
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 5.954886752732394,
+          "se": 0.0650034404191623,
+          "mc95_halfwidth": 0.13858733497365402
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0018181409322241093,
+            "se": 8.152202963116297e-06,
+            "mc95_halfwidth": 1.7380496717363946e-05
+          },
+          {
+            "mean": 0.002568822664881315,
+            "se": 9.644534620642474e-06,
+            "mc95_halfwidth": 2.0562147811209755e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.2664833509895991,
+            "se": 0.0051480105232904185,
+            "mc95_halfwidth": 0.010975558435655173
+          },
+          "corner": {
+            "mean": 0.21389348254017498,
+            "se": 0.004707864919837208,
+            "mc95_halfwidth": 0.010037168009092929
+          },
+          "front_cap": {
+            "mean": 0.40674770365422,
+            "se": 0.004454794917852259,
+            "mc95_halfwidth": 0.009497622764861017
+          },
+          "rear_cap": {
+            "mean": 0.11287546281600587,
+            "se": 0.004045781051752632,
+            "mc95_halfwidth": 0.00862560520233661
+          }
+        }
+      },
+      "grid_digest": "b4f0f70eed22ae93b950b5b124917ad43fe074e00510858ca1dc5d509c940924"
+    },
+    "moving_40_double_snapshot_spacing": {
+      "mode": "forward",
+      "tile": 21,
+      "reps": 12,
+      "paths": 317520,
+      "dt_us": 5.0,
+      "seed": 420729,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "8a05d3846b5d0010124cd578e8be7a8338a3cc1707a077ec66b657d69334cd5a",
+      "source_run": "forward40-4m8gtta6",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7915622842831889,
+          "se": 7.383411189670863e-05,
+          "mc95_halfwidth": 0.0001625827143965524
+        },
+        "physical_liquid_fraction": 0.7915801461180121,
+        "exposure_ms": 5.735589427090783,
+        "liquid_saturation": {
+          "mean": 0.020927241531113878,
+          "se": 0.00028572216806897055,
+          "mc95_halfwidth": 0.0006291602140878731
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.9189245258161858,
+          "se": 0.04027762795167392,
+          "mc95_halfwidth": 0.08869133674958596
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.6874655587698633,
+          "se": 0.050882564638842206,
+          "mc95_halfwidth": 0.11204340733473053
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 5.961613664627175,
+          "se": 0.08775053567240285,
+          "mc95_halfwidth": 0.19322667955063105
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.00180051791468925,
+            "se": 6.830372377568128e-06,
+            "mc95_halfwidth": 1.5040479975405017e-05
+          },
+          {
+            "mean": 0.002552006550408683,
+            "se": 1.2240464532992469e-05,
+            "mc95_halfwidth": 2.6953502901649416e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.25674871328481547,
+            "se": 0.011997979700234356,
+            "mc95_halfwidth": 0.02641955129991605
+          },
+          "corner": {
+            "mean": 0.2022384085271829,
+            "se": 0.008770061476148715,
+            "mc95_halfwidth": 0.01931167537047947
+          },
+          "front_cap": {
+            "mean": 0.42726715538162224,
+            "se": 0.013600072058075575,
+            "mc95_halfwidth": 0.029947358671882415
+          },
+          "rear_cap": {
+            "mean": 0.11374572280637942,
+            "se": 0.006555579111039266,
+            "mc95_halfwidth": 0.014435385202508463
+          }
+        }
+      },
+      "grid_digest": "b02d5ff485ac436d9d263142c079596d5ca1d6a76715ef5fe3441f138d65174b"
+    },
+    "moving_40_pockets": {
+      "mode": "backward-pockets",
+      "tile": 18,
+      "reps": 10,
+      "paths": 194400,
+      "dt_us": 5.0,
+      "seed": 662781,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "9d0c706a4268fa0b81affc897634ad971cdb40ca78bb54154c3e4f2114ef1361",
+      "source_run": "backward-pockets40-eu9ffc7d",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7912259587395872,
+          "se": 0.00015674779352650765,
+          "mc95_halfwidth": 0.0003547202567504868
+        },
+        "physical_liquid_fraction": 0.7915821196381556,
+        "exposure_ms": 5.735589427090783,
+        "all_contours_liquid_fraction": {
+          "mean": 0.7912259587395872,
+          "se": 0.00015674779352650765,
+          "mc95_halfwidth": 0.0003547202567504868
+        },
+        "liquid_saturation": {
+          "mean": 0.024827238968214434,
+          "se": 0.0004710760111599761,
+          "mc95_halfwidth": 0.0010660450132550258
+        },
+        "kLa_total_s_inv": {
+          "mean": 3.4682768761948006,
+          "se": 0.06647818904287213,
+          "mc95_halfwidth": 0.15044014180401963
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 4.3834522553225055,
+          "se": 0.08418879405193862,
+          "mc95_halfwidth": 0.1905192409395371
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.019090836480445426,
+          "se": 0.0006926997716340765,
+          "mc95_halfwidth": 0.001567579583207915
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.5921537129896182,
+          "se": 0.011339962968424318,
+          "mc95_halfwidth": 0.025662336197544232
+        },
+        "slug_raw_hits": 2096,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.2620942969014013,
+            "se": 0.023615241830552053,
+            "mc95_halfwidth": 0.05344129226253929
+          },
+          "corner": {
+            "mean": 0.21907256803129777,
+            "se": 0.013585416126321343,
+            "mc95_halfwidth": 0.030743796693865198
+          },
+          "front_cap": {
+            "mean": 0.1239786349190087,
+            "se": 0.010397759664084084,
+            "mc95_halfwidth": 0.02353013011982228
+          },
+          "rear_cap": {
+            "mean": 0.184473922767403,
+            "se": 0.024396723501023548,
+            "mc95_halfwidth": 0.05520978528281629
+          },
+          "detached_pocket": {
+            "mean": 0.2103805773808892,
+            "se": 0.02217177478153133,
+            "mc95_halfwidth": 0.0501747263306054
+          }
+        },
+        "detached_pocket_oxygen_fraction": {
+          "mean": 0.12521701037386576,
+          "se": 0.013481066621914672,
+          "mc95_halfwidth": 0.0305076537653929
+        }
+      },
+      "grid_digest": "cb1326d8427c484b8728f0a01c54b143b3077d3c683bce88738421e8e544b39c"
+    },
+    "moving_40_pockets_zero_D": {
+      "mode": "pocket-advection",
+      "tile": 18,
+      "reps": 10,
+      "paths": 194400,
+      "dt_us": 5.0,
+      "seed": 662781,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "0b3f186672460b6113312890db6453bde0461604c46acd9d4e13c614caba9e63",
+      "source_run": "pocket-advection40-ilwx9d3d",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7912259587395872,
+          "se": 0.00015674779352650765,
+          "mc95_halfwidth": 0.0003547202567504868
+        },
+        "physical_liquid_fraction": 0.7915821196381556,
+        "exposure_ms": 5.735589427090783,
+        "all_contours_liquid_fraction": {
+          "mean": 0.7912259587395872,
+          "se": 0.00015674779352650765,
+          "mc95_halfwidth": 0.0003547202567504868
+        },
+        "liquid_saturation": {
+          "mean": 0.0031002989814175705,
+          "se": 0.00032431956491549865,
+          "mc95_halfwidth": 0.0007339351754037734
+        },
+        "kLa_total_s_inv": {
+          "mean": 0.42845195285128074,
+          "se": 0.044897206413961076,
+          "mc95_halfwidth": 0.1016023781147939
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 0.5414597888927151,
+          "se": 0.056712286474508294,
+          "mc95_halfwidth": 0.12833990429181227
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.004014071662092666,
+          "se": 0.0004191012193473353,
+          "mc95_halfwidth": 0.0009484260593830197
+        },
+        "slug_oxygen_fraction": {
+          "mean": 1.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "slug_raw_hits": 97,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "corner": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "front_cap": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "rear_cap": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "detached_pocket": {
+            "mean": 1.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          }
+        },
+        "detached_pocket_oxygen_fraction": {
+          "mean": 1.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        }
+      },
+      "grid_digest": "cb1326d8427c484b8728f0a01c54b143b3077d3c683bce88738421e8e544b39c"
+    },
+    "moving_40_zero_D": {
+      "mode": "nodiff",
+      "tile": 30,
+      "reps": 12,
+      "paths": 648000,
+      "dt_us": 2.5,
+      "seed": 763871,
+      "end_star": 9.044486783863478,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "de9d55849ed6467801f233fd92f1b176f82237fa7f90c1747a01ef4bf96338f4",
+      "source_run": "nodiff40-c6lzljq7",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7914931781788774,
+          "se": 3.3570671923263474e-05,
+          "mc95_halfwidth": 7.392261957502617e-05
+        },
+        "physical_liquid_fraction": 0.7915821196381556,
+        "exposure_ms": 5.735589427090783,
+        "liquid_saturation": {
+          "mean": 0.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "kLa_total_s_inv": {
+          "mean": 0.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 0.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "gas_hits": 0,
+        "axial_uniform_tracer_total_variation": 0.007034956067591598,
+        "expected_axial_volumes": [
+          0.0416664396734967,
+          0.04166666025922748,
+          0.041666900067276066,
+          0.04166635093903051,
+          0.04166665422519123,
+          0.04166699483577833,
+          0.04166614883140659,
+          0.0406136982261074,
+          0.023391807667002947,
+          0.01312758776885139,
+          0.01158904572725313,
+          0.012261886393656848,
+          0.013488278098080467,
+          0.015401164809106856,
+          0.018823648069141514,
+          0.024914326504461282,
+          0.03465884359047663,
+          0.04164568395261053,
+          0.04166699483577812,
+          0.041666654225191176,
+          0.04166635093903046,
+          0.041666900067276164,
+          0.04166666025922724,
+          0.04166643967349677
+        ],
+        "measured_axial_volumes": [
+          0.04067144620706101,
+          0.04105036011674548,
+          0.04181613837973649,
+          0.04234396785490696,
+          0.04137938604865717,
+          0.04231211726462675,
+          0.041164314292855164,
+          0.0406819485643953,
+          0.023667044471774982,
+          0.012830864446396098,
+          0.011284811403276085,
+          0.012002554359546261,
+          0.01308821621262952,
+          0.015274820267362169,
+          0.018889448853785917,
+          0.024702636987306865,
+          0.03447755970131423,
+          0.04255738358305581,
+          0.04226004063636713,
+          0.042377325676899176,
+          0.04085718369438072,
+          0.04263864250377936,
+          0.042122510060997626,
+          0.041042456591019655
+        ]
+      },
+      "grid_digest": "cb1326d8427c484b8728f0a01c54b143b3077d3c683bce88738421e8e544b39c"
+    },
+    "no_diffusion": {
+      "mode": "nodiff",
+      "tile": 32,
+      "reps": 12,
+      "paths": 737280,
+      "dt_us": 3.0,
+      "seed": 763871,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "9af2b3b178e1d954841e800537a7b3a14db784a951beb5410f6a07da9bde5bb4",
+      "source_run": "nodiff48-pncpkx72",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7910389087436228,
+          "se": 2.9295415322498462e-05,
+          "mc95_halfwidth": 6.450850454014161e-05
+        },
+        "physical_liquid_fraction": 0.7910534117152491,
+        "exposure_ms": 5.727541667092643,
+        "liquid_saturation": {
+          "mean": 0.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "kLa_total_s_inv": {
+          "mean": 0.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 0.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        },
+        "gas_hits": 0,
+        "axial_uniform_tracer_total_variation": 0.006382232395451643,
+        "expected_axial_volumes": [
+          0.04166666666666663,
+          0.04166666666666654,
+          0.041666666666666775,
+          0.04166666666666676,
+          0.04166666666666664,
+          0.041666666666666935,
+          0.0416666666666665,
+          0.04060047416958756,
+          0.023149792839276765,
+          0.012857556261563501,
+          0.011515742535432805,
+          0.012283257759101196,
+          0.013519405445666493,
+          0.01541036063136396,
+          0.018795310000862778,
+          0.024879349509435027,
+          0.034722978165507554,
+          0.04165251773078479,
+          0.041666666666666706,
+          0.041666666666666574,
+          0.04166666666666668,
+          0.04166666666666626,
+          0.041666666666666324,
+          0.04166666666666685
+        ],
+        "measured_axial_volumes": [
+          0.04111059641390897,
+          0.041854884206451996,
+          0.0414784394057106,
+          0.041481928394151345,
+          0.04212152141704875,
+          0.04235390082217855,
+          0.04036541873550867,
+          0.04118841825342866,
+          0.0222079575887679,
+          0.012696332432406365,
+          0.011756122130042748,
+          0.012527907984675521,
+          0.013682522131147476,
+          0.01571186968862644,
+          0.018055623277404998,
+          0.02501616730540918,
+          0.034831636211926746,
+          0.0421837237518933,
+          0.04096224991173363,
+          0.04167388651296202,
+          0.042492766971205805,
+          0.041966944076873375,
+          0.04138817474551576,
+          0.041929916374644015
+        ]
+      },
+      "grid_digest": "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71"
+    },
+    "passage_forward": {
+      "mode": "forward",
+      "tile": 32,
+      "reps": 20,
+      "paths": 1228800,
+      "dt_us": 2.5,
+      "seed": 614391,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "b9d9c0cb5d694923d8b27806546bdec2a39dae87631a4247e4f294f9bfaca4a4",
+      "source_run": "forward48-a9eo4acb",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7910746781818023,
+          "se": 3.3902691242982594e-05,
+          "mc95_halfwidth": 7.099223546280554e-05
+        },
+        "physical_liquid_fraction": 0.7910534117152491,
+        "exposure_ms": 5.727541667092643,
+        "liquid_saturation": {
+          "mean": 0.02128721260629623,
+          "se": 0.00018209015342031222,
+          "mc95_halfwidth": 0.00038129678126213375
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.971850622581948,
+          "se": 0.025696042787299207,
+          "mc95_halfwidth": 0.05380751359660454
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.756826756031625,
+          "se": 0.032483322120540774,
+          "mc95_halfwidth": 0.06802007652041238
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 6.07240621930791,
+          "se": 0.04078229464865283,
+          "mc95_halfwidth": 0.08539812499427903
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0018205116236182795,
+            "se": 6.388728067045871e-06,
+            "mc95_halfwidth": 1.3377996572394053e-05
+          },
+          {
+            "mean": 0.0025864552920384035,
+            "se": 8.16588827265715e-06,
+            "mc95_halfwidth": 1.7099370042944068e-05
+          }
+        ],
+        "uptake_history": [
+          {
+            "time_ms": 0.7159427083865804,
+            "bulk_saturation": {
+              "mean": 0.005018040546133522,
+              "se": 1.7182971917876186e-05,
+              "mc95_halfwidth": 3.598114319603273e-05
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 5.558452352269148,
+              "se": 0.01908155825450664,
+              "mc95_halfwidth": 0.0399567829849369
+            }
+          },
+          {
+            "time_ms": 1.4318854167731607,
+            "bulk_saturation": {
+              "mean": 0.00752576084732611,
+              "se": 3.0020664370408067e-05,
+              "mc95_halfwidth": 6.28632711916345e-05
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.7883051560998586,
+              "se": 0.02546757433804716,
+              "mc95_halfwidth": 0.05332910066387075
+            }
+          },
+          {
+            "time_ms": 2.1478281251597413,
+            "bulk_saturation": {
+              "mean": 0.009908612208793327,
+              "se": 4.6042190771070745e-05,
+              "mc95_halfwidth": 9.641234747462214e-05
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.656007294723863,
+              "se": 0.04099813507222184,
+              "mc95_halfwidth": 0.08585009484123252
+            }
+          },
+          {
+            "time_ms": 2.8637708335463214,
+            "bulk_saturation": {
+              "mean": 0.012229558730167744,
+              "se": 5.496860562718663e-05,
+              "mc95_halfwidth": 0.0001151042601833288
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.5931554993255834,
+              "se": 0.04370882367467382,
+              "mc95_halfwidth": 0.09152627677476696
+            }
+          },
+          {
+            "time_ms": 3.579713541932901,
+            "bulk_saturation": {
+              "mean": 0.014563360555850178,
+              "se": 9.437980709583871e-05,
+              "mc95_halfwidth": 0.00019763131605868625
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.6137235104393977,
+              "se": 0.07325744419007238,
+              "mc95_halfwidth": 0.15340108813401154
+            }
+          },
+          {
+            "time_ms": 4.295656250319483,
+            "bulk_saturation": {
+              "mean": 0.0167283159841424,
+              "se": 0.00011678256865699575,
+              "mc95_halfwidth": 0.0002445426987677491
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.4301581816440048,
+              "se": 0.09886156125337367,
+              "mc95_halfwidth": 0.20701610926456446
+            }
+          },
+          {
+            "time_ms": 5.011598958706062,
+            "bulk_saturation": {
+              "mean": 0.018903483776044692,
+              "se": 0.00014203962811150568,
+              "mc95_halfwidth": 0.00029743098126549286
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.447035939041271,
+              "se": 0.11600936830941948,
+              "mc95_halfwidth": 0.24292361723992437
+            }
+          },
+          {
+            "time_ms": 5.727541667092643,
+            "bulk_saturation": {
+              "mean": 0.02128721260629623,
+              "se": 0.00018209015342031222,
+              "mc95_halfwidth": 0.00038129678126213375
+            },
+            "interval_kLa_total_s_inv": {
+              "mean": 2.6879670471124624,
+              "se": 0.14524518623541785,
+              "mc95_halfwidth": 0.304143419976965
+            }
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.2549131783384739,
+            "se": 0.006169956115381491,
+            "mc95_halfwidth": 0.01291988810560884
+          },
+          "corner": {
+            "mean": 0.20776195013108856,
+            "se": 0.003409160181334051,
+            "mc95_halfwidth": 0.007138781419713503
+          },
+          "front_cap": {
+            "mean": 0.422563566065205,
+            "se": 0.00574062694205321,
+            "mc95_halfwidth": 0.01202087281665942
+          },
+          "rear_cap": {
+            "mean": 0.11476130546523237,
+            "se": 0.0030466245288087645,
+            "mc95_halfwidth": 0.006379631763325552
+          }
+        }
+      },
+      "grid_digest": "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71"
+    },
+    "passage_coarser_transport": {
+      "mode": "forward",
+      "tile": 24,
+      "reps": 12,
+      "paths": 414720,
+      "dt_us": 5.0,
+      "seed": 271931,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "ca63931b96e445dc93c754865725ee927ea0346414386f8e81ec192205c24a73",
+      "source_run": "forward48-ra24qhw0",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7911620607081469,
+          "se": 7.557312026544936e-05,
+          "mc95_halfwidth": 0.00016641201082451948
+        },
+        "physical_liquid_fraction": 0.7910853017917755,
+        "exposure_ms": 5.727541667092643,
+        "liquid_saturation": {
+          "mean": 0.021706278326693095,
+          "se": 0.0003095875960384778,
+          "mc95_halfwidth": 0.0006817118864767281
+        },
+        "kLa_total_s_inv": {
+          "mean": 3.0311537966052366,
+          "se": 0.04369310847625807,
+          "mc95_halfwidth": 0.09621222486472027
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.8316396344866965,
+          "se": 0.055231854740942596,
+          "mc95_halfwidth": 0.1216205441395556
+        },
+        "early_kLa_total_s_inv": {
+          "mean": 6.115227854255429,
+          "se": 0.06018936650878474,
+          "mc95_halfwidth": 0.132536985052344
+        },
+        "early_liquid_saturation": [
+          {
+            "mean": 0.0017981258502752426,
+            "se": 8.675022733127683e-06,
+            "mc95_halfwidth": 1.910240005834716e-05
+          },
+          {
+            "mean": 0.0025694548536782007,
+            "se": 1.1803064715088938e-05,
+            "mc95_halfwidth": 2.5990348502625843e-05
+          }
+        ],
+        "surface_shares": {
+          "wall_film": {
+            "mean": 0.252316804338287,
+            "se": 0.006527490706716675,
+            "mc95_halfwidth": 0.014373534536190119
+          },
+          "corner": {
+            "mean": 0.20451000757627466,
+            "se": 0.009296273548537633,
+            "mc95_halfwidth": 0.020470394353879866
+          },
+          "front_cap": {
+            "mean": 0.4236589341564116,
+            "se": 0.0062161715317155695,
+            "mc95_halfwidth": 0.013688009712837684
+          },
+          "rear_cap": {
+            "mean": 0.11951425392902683,
+            "se": 0.005773140493221534,
+            "mc95_halfwidth": 0.012712455366073818
+          }
+        }
+      },
+      "grid_digest": "9fb5600b853a33c17b8e2215fa595cc30a4d53dcb3c6ef00b0a5e821c8a0eee7"
+    },
+    "passage_backward": {
+      "mode": "backward",
+      "tile": 34,
+      "reps": 20,
+      "paths": 1387200,
+      "dt_us": 2.5,
+      "seed": 882317,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "b237ad69812b36101eaa00c836f986c45fc141e994bb4c40e27eee9e97386437",
+      "source_run": "backward48-id7adj9h",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.791086341774486,
+          "se": 2.64577563333111e-05,
+          "mc95_halfwidth": 5.540254176195344e-05
+        },
+        "physical_liquid_fraction": 0.7910534117152491,
+        "exposure_ms": 5.727541667092643,
+        "liquid_saturation": {
+          "mean": 0.02115243527445367,
+          "se": 0.000281973473150427,
+          "mc95_halfwidth": 0.0005904524527769942
+        },
+        "kLa_total_s_inv": {
+          "mean": 2.9528958792992968,
+          "se": 0.03978238634407364,
+          "mc95_halfwidth": 0.0833043170044902
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.732865361008307,
+          "se": 0.050290392222458284,
+          "mc95_halfwidth": 0.10530808131382764
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.014740898029888544,
+          "se": 0.0003339269846405061,
+          "mc95_halfwidth": 0.0006992431058372197
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.5381984389868292,
+          "se": 0.005340773107215276,
+          "mc95_halfwidth": 0.011183578886508786
+        },
+        "slug_raw_hits": 15107,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.3091863651762321,
+            "se": 0.00920534063248911,
+            "mc95_halfwidth": 0.019275983284432197
+          },
+          "corner": {
+            "mean": 0.25493727709461605,
+            "se": 0.010428244495546466,
+            "mc95_halfwidth": 0.0218367439736743
+          },
+          "front_cap": {
+            "mean": 0.19139862008526748,
+            "se": 0.008713238994907726,
+            "mc95_halfwidth": 0.018245522455336775
+          },
+          "rear_cap": {
+            "mean": 0.2444777376438843,
+            "se": 0.010597432968036691,
+            "mc95_halfwidth": 0.02219102463506883
+          }
+        },
+        "axial_profile": [
+          {
+            "x_H": -1.9166666666666665,
+            "saturation": {
+              "mean": 0.015491513365978368,
+              "se": 0.0012284260026194647,
+              "mc95_halfwidth": 0.002572324049485159
+            },
+            "liquid_volume_fraction": 0.0418654681607728
+          },
+          {
+            "x_H": -1.75,
+            "saturation": {
+              "mean": 0.018796159033644524,
+              "se": 0.0018210324403245125,
+              "mc95_halfwidth": 0.003813241930039529
+            },
+            "liquid_volume_fraction": 0.04139844839070555
+          },
+          {
+            "x_H": -1.5833333333333335,
+            "saturation": {
+              "mean": 0.020996835557182538,
+              "se": 0.00228733416519107,
+              "mc95_halfwidth": 0.0047896777419101
+            },
+            "liquid_volume_fraction": 0.04230109298958638
+          },
+          {
+            "x_H": -1.4166666666666667,
+            "saturation": {
+              "mean": 0.020005870946083228,
+              "se": 0.0015816178741588174,
+              "mc95_halfwidth": 0.0033119078284885636
+            },
+            "liquid_volume_fraction": 0.041670971348816734
+          },
+          {
+            "x_H": -1.25,
+            "saturation": {
+              "mean": 0.01843283772483989,
+              "se": 0.001337313511161729,
+              "mc95_halfwidth": 0.0028003344923726602
+            },
+            "liquid_volume_fraction": 0.04100358506966713
+          },
+          {
+            "x_H": -1.0833333333333335,
+            "saturation": {
+              "mean": 0.021598187982320154,
+              "se": 0.0012774357275053341,
+              "mc95_halfwidth": 0.0026749504133961695
+            },
+            "liquid_volume_fraction": 0.04179619847447847
+          },
+          {
+            "x_H": -0.9166666666666667,
+            "saturation": {
+              "mean": 0.02350106338533557,
+              "se": 0.001066856910862612,
+              "mc95_halfwidth": 0.0022339983713463097
+            },
+            "liquid_volume_fraction": 0.04184225869319152
+          },
+          {
+            "x_H": -0.7500000000000001,
+            "saturation": {
+              "mean": 0.04028432703965408,
+              "se": 0.0008748579232046728,
+              "mc95_halfwidth": 0.0018319524911905847
+            },
+            "liquid_volume_fraction": 0.04047308766811709
+          },
+          {
+            "x_H": -0.5833333333333334,
+            "saturation": {
+              "mean": 0.15585720391602845,
+              "se": 0.0011991962873695874,
+              "mc95_halfwidth": 0.0025111170257519156
+            },
+            "liquid_volume_fraction": 0.023090207915424783
+          },
+          {
+            "x_H": -0.41666666666666674,
+            "saturation": {
+              "mean": 0.05250453234367186,
+              "se": 0.0005122233328906451,
+              "mc95_halfwidth": 0.0010725956590730108
+            },
+            "liquid_volume_fraction": 0.012849995657588573
+          },
+          {
+            "x_H": -0.2500000000000001,
+            "saturation": {
+              "mean": 0.04033968416349841,
+              "se": 0.00045921961426256,
+              "mc95_halfwidth": 0.0009616058722658005
+            },
+            "liquid_volume_fraction": 0.011512505023233428
+          },
+          {
+            "x_H": -0.08333333333333337,
+            "saturation": {
+              "mean": 0.03331680949230866,
+              "se": 0.0003834890708462661,
+              "mc95_halfwidth": 0.0008030261143520812
+            },
+            "liquid_volume_fraction": 0.012289954899335678
+          },
+          {
+            "x_H": 0.08333333333333326,
+            "saturation": {
+              "mean": 0.02786305423594127,
+              "se": 0.00028043632283681485,
+              "mc95_halfwidth": 0.0005872336600202903
+            },
+            "liquid_volume_fraction": 0.013543454212819018
+          },
+          {
+            "x_H": 0.24999999999999978,
+            "saturation": {
+              "mean": 0.021424901453240965,
+              "se": 0.00021344320730227898,
+              "mc95_halfwidth": 0.00044695007609097217
+            },
+            "liquid_volume_fraction": 0.015332458495301063
+          },
+          {
+            "x_H": 0.4166666666666665,
+            "saturation": {
+              "mean": 0.016327360126081648,
+              "se": 0.0001347458467645296,
+              "mc95_halfwidth": 0.00028215780312492496
+            },
+            "liquid_volume_fraction": 0.0188059916274436
+          },
+          {
+            "x_H": 0.5833333333333333,
+            "saturation": {
+              "mean": 0.012561253878568287,
+              "se": 0.00011022767964173891,
+              "mc95_halfwidth": 0.00023081676116980127
+            },
+            "liquid_volume_fraction": 0.024907043104108365
+          },
+          {
+            "x_H": 0.7499999999999998,
+            "saturation": {
+              "mean": 0.014029523589798112,
+              "se": 8.121742104381917e-05,
+              "mc95_halfwidth": 0.00017006927966575734
+            },
+            "liquid_volume_fraction": 0.03476738762882355
+          },
+          {
+            "x_H": 0.9166666666666665,
+            "saturation": {
+              "mean": 0.011045404156112637,
+              "se": 0.00011275113891880351,
+              "mc95_halfwidth": 0.00023610088489597452
+            },
+            "liquid_volume_fraction": 0.04179155006251458
+          },
+          {
+            "x_H": 1.0833333333333333,
+            "saturation": {
+              "mean": 0.0036974756469125847,
+              "se": 0.00022157687045527431,
+              "mc95_halfwidth": 0.0004639819667333444
+            },
+            "liquid_volume_fraction": 0.04144205962496437
+          },
+          {
+            "x_H": 1.2499999999999998,
+            "saturation": {
+              "mean": 0.003741073214317684,
+              "se": 0.0006326490370584821,
+              "mc95_halfwidth": 0.0013247670836004615
+            },
+            "liquid_volume_fraction": 0.04175817060644333
+          },
+          {
+            "x_H": 1.4166666666666665,
+            "saturation": {
+              "mean": 0.006422671403967575,
+              "se": 0.000900070229380869,
+              "mc95_halfwidth": 0.0018847470603235396
+            },
+            "liquid_volume_fraction": 0.041576840037814346
+          },
+          {
+            "x_H": 1.5833333333333333,
+            "saturation": {
+              "mean": 0.00655828193358005,
+              "se": 0.0008741435629975068,
+              "mc95_halfwidth": 0.001830456620916779
+            },
+            "liquid_volume_fraction": 0.04132174602673184
+          },
+          {
+            "x_H": 1.7499999999999998,
+            "saturation": {
+              "mean": 0.013147581767280123,
+              "se": 0.0010425510485143055,
+              "mc95_halfwidth": 0.0021831018955889557
+            },
+            "liquid_volume_fraction": 0.04226174645188545
+          },
+          {
+            "x_H": 1.9166666666666665,
+            "saturation": {
+              "mean": 0.011873321724526162,
+              "se": 0.0014271078352210474,
+              "mc95_halfwidth": 0.002988363806952873
+            },
+            "liquid_volume_fraction": 0.04148411960471833
+          }
+        ]
+      },
+      "grid_digest": "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71"
+    },
+    "all_contours": {
+      "mode": "backward-pockets",
+      "tile": 26,
+      "reps": 16,
+      "paths": 648960,
+      "dt_us": 4.0,
+      "seed": 367418,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "cad5ef2641a7542fe8fc5e6ca7886c7589ec311dbad9d1732c509cfc0d95b855",
+      "source_run": "backward-pockets48-4fclxn42",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7909203897969059,
+          "se": 5.777659071915906e-05,
+          "mc95_halfwidth": 0.0001231796914132471
+        },
+        "physical_liquid_fraction": 0.7910534117152491,
+        "exposure_ms": 5.727541667092643,
+        "all_contours_liquid_fraction": {
+          "mean": 0.7909203897969059,
+          "se": 5.777659071915906e-05,
+          "mc95_halfwidth": 0.0001231796914132471
+        },
+        "liquid_saturation": {
+          "mean": 0.022638407266653105,
+          "se": 0.00039827838537790885,
+          "mc95_halfwidth": 0.0008491295176257017
+        },
+        "kLa_total_s_inv": {
+          "mean": 3.162283117051347,
+          "se": 0.05636610866620425,
+          "mc95_halfwidth": 0.12017254367634747
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.9981962186401874,
+          "se": 0.07113660403858683,
+          "mc95_halfwidth": 0.15166323981026714
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.016658094474624144,
+          "se": 0.0004652138249117677,
+          "mc95_halfwidth": 0.0009918358747118888
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.5679451612644375,
+          "se": 0.006689354785208109,
+          "mc95_halfwidth": 0.01426170440206369
+        },
+        "slug_raw_hits": 10468,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.31467014911272384,
+            "se": 0.012588803697840278,
+            "mc95_halfwidth": 0.026839329483795474
+          },
+          "corner": {
+            "mean": 0.22344623473873387,
+            "se": 0.013852434368454259,
+            "mc95_halfwidth": 0.029533390073544483
+          },
+          "front_cap": {
+            "mean": 0.15664091078499637,
+            "se": 0.00894558790864896,
+            "mc95_halfwidth": 0.019071993421239584
+          },
+          "rear_cap": {
+            "mean": 0.23609621314841261,
+            "se": 0.016367589359337825,
+            "mc95_halfwidth": 0.034895700514108244
+          },
+          "detached_pocket": {
+            "mean": 0.06914649221513332,
+            "se": 0.009178303730579866,
+            "mc95_halfwidth": 0.019568143553596276
+          }
+        },
+        "detached_pocket_oxygen_fraction": {
+          "mean": 0.04092339248384706,
+          "se": 0.0054561933975423495,
+          "mc95_halfwidth": 0.01163260432356029
+        }
+      },
+      "grid_digest": "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71"
+    },
+    "pockets_zero_D": {
+      "mode": "pocket-advection",
+      "tile": 26,
+      "reps": 16,
+      "paths": 648960,
+      "dt_us": 4.0,
+      "seed": 367418,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "a68590fd7a9d8f0709b39cfc5901853332c93c611116eeeed7aeb7d2292d21d4",
+      "source_run": "pocket-advection48-0g7ma8s7",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7909203897969059,
+          "se": 5.777659071915906e-05,
+          "mc95_halfwidth": 0.0001231796914132471
+        },
+        "physical_liquid_fraction": 0.7910534117152491,
+        "exposure_ms": 5.727541667092643,
+        "all_contours_liquid_fraction": {
+          "mean": 0.7909203897969059,
+          "se": 5.777659071915906e-05,
+          "mc95_halfwidth": 0.0001231796914132471
+        },
+        "liquid_saturation": {
+          "mean": 0.000869132773105226,
+          "se": 0.0001229065342658359,
+          "mc95_halfwidth": 0.0002620367310547622
+        },
+        "kLa_total_s_inv": {
+          "mean": 0.1200873442862001,
+          "se": 0.016988559919194682,
+          "mc95_halfwidth": 0.036219609747723064
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 0.15183201414034597,
+          "se": 0.021478536788752996,
+          "mc95_halfwidth": 0.045792240433621394
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.0010987110987408324,
+          "se": 0.00015893826104589463,
+          "mc95_halfwidth": 0.00033885637254984737
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.9664163806089463,
+          "se": 0.014551449823449072,
+          "mc95_halfwidth": 0.031023691023593425
+        },
+        "slug_raw_hits": 3275,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "corner": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "front_cap": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "rear_cap": {
+            "mean": 0.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          },
+          "detached_pocket": {
+            "mean": 1.0,
+            "se": 0.0,
+            "mc95_halfwidth": 0.0
+          }
+        },
+        "detached_pocket_oxygen_fraction": {
+          "mean": 1.0,
+          "se": 0.0,
+          "mc95_halfwidth": 0.0
+        }
+      },
+      "grid_digest": "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71"
+    },
+    "pocket_matched_primary": {
+      "mode": "backward",
+      "tile": 26,
+      "reps": 16,
+      "paths": 648960,
+      "dt_us": 4.0,
+      "seed": 367418,
+      "end_star": 9.034427083865802,
+      "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398",
+      "native_sources": {
+        "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+        "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f"
+      },
+      "raw_sha256": "0460e759bd961c74c50a254c4fbd09e459fe1af5806a959a456f063982bc1d9d",
+      "source_run": "backward48-___rgn0w",
+      "result": {
+        "volume_quadrature": {
+          "mean": 0.7910524558115924,
+          "se": 4.638694233389522e-05,
+          "mc95_halfwidth": 9.889696105586462e-05
+        },
+        "physical_liquid_fraction": 0.7910534117152491,
+        "exposure_ms": 5.727541667092643,
+        "liquid_saturation": {
+          "mean": 0.02170645595477813,
+          "se": 0.0003988400851310784,
+          "mc95_halfwidth": 0.0008503270614994593
+        },
+        "kLa_total_s_inv": {
+          "mean": 3.031152867714135,
+          "se": 0.056320153889313745,
+          "mc95_halfwidth": 0.12007456809201691
+        },
+        "kLa_liquid_s_inv": {
+          "mean": 3.831792926778048,
+          "se": 0.07119639844191328,
+          "mc95_halfwidth": 0.1517907214781591
+        },
+        "slug_liquid_saturation": {
+          "mean": 0.015495947293867298,
+          "se": 0.00045144540776160315,
+          "mc95_halfwidth": 0.000962481609347738
+        },
+        "slug_oxygen_fraction": {
+          "mean": 0.550966390966205,
+          "se": 0.006541733360239071,
+          "mc95_halfwidth": 0.0139469755240297
+        },
+        "slug_raw_hits": 6997,
+        "origins_of_slug_oxygen": {
+          "wall_film": {
+            "mean": 0.3386657706357348,
+            "se": 0.014159340887602682,
+            "mc95_halfwidth": 0.03018771477236892
+          },
+          "corner": {
+            "mean": 0.23983156482457835,
+            "se": 0.01434025712197164,
+            "mc95_halfwidth": 0.030573428184043537
+          },
+          "front_cap": {
+            "mean": 0.16832946014701936,
+            "se": 0.009598069318847626,
+            "mc95_halfwidth": 0.02046308378778314
+          },
+          "rear_cap": {
+            "mean": 0.25317320439266755,
+            "se": 0.016849186614757865,
+            "mc95_halfwidth": 0.03592246586266377
+          }
+        }
+      },
+      "grid_digest": "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71"
+    }
+  },
+  "grids": {
+    "6caf144916eae24716e6613298c1aabb174d9169299392d4ea3cec987d1144dc": {
+      "n": 64,
+      "m": 28,
+      "nr": 36,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 2.125,
+      "liquid_fraction": 0.7906123979950465,
+      "gas_volume_H3_range": [
+        0.8370387932747717,
+        0.8376105721599529
+      ],
+      "maximum_radial_rescale_fraction": 0.0002036984618341009,
+      "passage_s": 0.0002,
+      "maximum_relative_area_difference": 0.0004495298695832428,
+      "relative_projection_max": 0.013143784511225682,
+      "periodic_closure_max": 3.0248307285063284e-11,
+      "native_sha256": [
+        "d387f59d1d930fda9eb66e57a461b960dba0b68de2e8548e6af4764b2ca29bc5",
+        "f3d523751167f9b3277471f872d38daf88b2f769b970a78bbf570d1d667ce81d",
+        "40132c78704d5242c3da9b4a75066d6675b59444f10c51706be2d59c55d0dfa3",
+        "80f39549162edc4fff62c1f82f8ff405bbb0731236d2629e10dfb4268e552cc4",
+        "10ae5dfc11a0061c5b31b4a30cab9d2218ad0cf80e623b4758aa785b962b3b3a",
+        "3cbea2ef235c0b3508a716a9a22c2c9123c2283dd575e585bfdec4482423aaa8",
+        "bd2632319f22b66019047e091a1ecb863221054a8a973293adad698f5e670a5c",
+        "07db4e97e2ab474615754a77b0d3ffe3617bb821692f5e9f79d4072c46c36778",
+        "5d46c7232bb975bddfe32b3292da2cf6c48419aa2b957f8755471d309ed085ff",
+        "89bad9eabdb45c484aa15b53cc2bc10d441abbe0123bed41c72e2b16b3992f89",
+        "7dd4467ceca685672e57c9639016005a78107513950d6533a794103301516d45"
+      ],
+      "frame_count": 11,
+      "reconstruction_sha256": "218f5e1df56d53d58330f8f8dfe40f89dd060e32b76ff575c859ab80a8f9c935"
+    },
+    "9e87c38a3d2331a6f29c98e45235d33256aaddfbe296593f4eadbfbb8d115e41": {
+      "n": 64,
+      "m": 12,
+      "nr": 28,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 2.125,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7908939814846823,
+      "gas_volume_H3_range": [
+        0.835927828471754,
+        0.8364915733901247
+      ],
+      "maximum_radial_rescale_fraction": 0.00019784300623704176,
+      "passage_s": 0.0002,
+      "maximum_relative_area_difference": 0.0007660953074155596,
+      "relative_projection_max": 0.023972966609167187,
+      "periodic_closure_max": 1.2663944005947553e-11,
+      "native_sha256": [
+        "d387f59d1d930fda9eb66e57a461b960dba0b68de2e8548e6af4764b2ca29bc5",
+        "f3d523751167f9b3277471f872d38daf88b2f769b970a78bbf570d1d667ce81d",
+        "40132c78704d5242c3da9b4a75066d6675b59444f10c51706be2d59c55d0dfa3",
+        "80f39549162edc4fff62c1f82f8ff405bbb0731236d2629e10dfb4268e552cc4",
+        "10ae5dfc11a0061c5b31b4a30cab9d2218ad0cf80e623b4758aa785b962b3b3a",
+        "3cbea2ef235c0b3508a716a9a22c2c9123c2283dd575e585bfdec4482423aaa8",
+        "bd2632319f22b66019047e091a1ecb863221054a8a973293adad698f5e670a5c",
+        "07db4e97e2ab474615754a77b0d3ffe3617bb821692f5e9f79d4072c46c36778",
+        "5d46c7232bb975bddfe32b3292da2cf6c48419aa2b957f8755471d309ed085ff",
+        "89bad9eabdb45c484aa15b53cc2bc10d441abbe0123bed41c72e2b16b3992f89",
+        "7dd4467ceca685672e57c9639016005a78107513950d6533a794103301516d45"
+      ],
+      "frame_count": 11,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd"
+    },
+    "a9273b8982192413700615ff6fb2516597c984c721f6cd528ab07b72160bca8c": {
+      "n": 64,
+      "m": 20,
+      "nr": 28,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 2.125,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7906688434253168,
+      "gas_volume_H3_range": [
+        0.8367986316878145,
+        0.8373901300228377
+      ],
+      "maximum_radial_rescale_fraction": 0.00020948267186948755,
+      "passage_s": 0.0002,
+      "maximum_relative_area_difference": 0.0005301060251565737,
+      "relative_projection_max": 0.015147036707693363,
+      "periodic_closure_max": 1.0183352274950663e-11,
+      "native_sha256": [
+        "d387f59d1d930fda9eb66e57a461b960dba0b68de2e8548e6af4764b2ca29bc5",
+        "f3d523751167f9b3277471f872d38daf88b2f769b970a78bbf570d1d667ce81d",
+        "40132c78704d5242c3da9b4a75066d6675b59444f10c51706be2d59c55d0dfa3",
+        "80f39549162edc4fff62c1f82f8ff405bbb0731236d2629e10dfb4268e552cc4",
+        "10ae5dfc11a0061c5b31b4a30cab9d2218ad0cf80e623b4758aa785b962b3b3a",
+        "3cbea2ef235c0b3508a716a9a22c2c9123c2283dd575e585bfdec4482423aaa8",
+        "bd2632319f22b66019047e091a1ecb863221054a8a973293adad698f5e670a5c",
+        "07db4e97e2ab474615754a77b0d3ffe3617bb821692f5e9f79d4072c46c36778",
+        "5d46c7232bb975bddfe32b3292da2cf6c48419aa2b957f8755471d309ed085ff",
+        "89bad9eabdb45c484aa15b53cc2bc10d441abbe0123bed41c72e2b16b3992f89",
+        "7dd4467ceca685672e57c9639016005a78107513950d6533a794103301516d45"
+      ],
+      "frame_count": 11,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd"
+    },
+    "269b4f0fa80c1124b5562f0885b3c4a2a5e361313b3ccb2c64e442eb2d6c0695": {
+      "n": 0,
+      "m": 24,
+      "nr": 28,
+      "start_star": 0.0,
+      "end_star": 0.25,
+      "passage_s": 0.0002,
+      "liquid_fraction": 0.9717364328314223,
+      "exact_cumulative_kLa_s_inv": [
+        3.5794347097682047,
+        2.5346880557098217
+      ],
+      "exact_early_kLa_s_inv": 1.4899414016523762,
+      "chart_area_relative_error": 0.0004206514848226206,
+      "projection": {
+        "relative_side_projection": 0.006147193003309546,
+        "relative_outer_residual": 1.1157741774712609e-11
+      }
+    },
+    "d03ef31707a01817362c103d9a76056374677b266bc56c9690ff209da5a177a3": {
+      "n": 64,
+      "m": 24,
+      "nr": 32,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 8.807581060029445,
+      "steady_snapshot_t_star": 2.0,
+      "liquid_fraction": 0.7906884779632875,
+      "gas_volume_H3_range": [
+        0.8372460881468502,
+        0.8372460881468502
+      ],
+      "maximum_radial_rescale_fraction": 0.0,
+      "passage_s": 0.005546064848023557,
+      "maximum_relative_area_difference": 7.997489461875062e-05,
+      "relative_projection_max": 0.02692619440609828,
+      "periodic_closure_max": 1.2662885786288055e-11,
+      "native_sha256": [
+        "3cbea2ef235c0b3508a716a9a22c2c9123c2283dd575e585bfdec4482423aaa8",
+        "3cbea2ef235c0b3508a716a9a22c2c9123c2283dd575e585bfdec4482423aaa8"
+      ],
+      "frame_count": 2,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd"
+    },
+    "cb1326d8427c484b8728f0a01c54b143b3077d3c683bce88738421e8e544b39c": {
+      "n": 40,
+      "m": 20,
+      "nr": 28,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 9.044486783863478,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7915821196381556,
+      "gas_volume_H3_range": [
+        0.8260256352381772,
+        0.8337892304194474
+      ],
+      "maximum_radial_rescale_fraction": 0.00307594007955192,
+      "passage_s": 0.005735589427090783,
+      "maximum_relative_area_difference": 0.006271842506435421,
+      "relative_projection_max": 0.031762810647755504,
+      "periodic_closure_max": 6.928536325470569e-11,
+      "native_sha256": [
+        "49401f0f9d995a426957f9ba2371c3895bcdf51ce7317e30ee330b358e77c73c",
+        "f2ed87abf0b08d1d945a530b3ffec49cb69423ff8573dceff3b3150846a8ea0e",
+        "7bf7d18288248e5e9dbd084c4bea7f9f52714850dbc3f094831f94ecfd92900f",
+        "753f61f32fd065dd3c9156162898e40356945a3b9caf9ef5c32ceca3ad104d16",
+        "d5056d81ff5be1a14a936a8de70d586fbd91c7360b3b9ebfb7a9fac4bf668fef",
+        "293f1689261d588f2371fe63c61127488f881197f524480235fb45274a2cc1fc",
+        "e85b13a9628cef0ac733e7c98ce66393b9e1f5414651c0bc41fc82adcd330c75",
+        "b560d702f139e947efc69b4e77ec30447cd5ea63eaab091e9b18e988644c33c8",
+        "44a92414aeeeb04eb7273dc367c96bd07fb360793f1f2cd3e305f46c85724c6e",
+        "35a3bc5f5042714a4ed27df40493993d687ffd8e606e892c75e426d0763d0a84",
+        "87afdd650b8324de0e2531520b3d5dfccd31d1bef36cf75831b2f8e6ad3275e0",
+        "ce72950f6466f21a2c0a8009c41327d7af34741f6db663f3c1eb24006f8b9188",
+        "481e97e89ff1c786c41bdf68de0e50480b00021fa1f4cceaf6339b46f14c26aa",
+        "700cccb275772777678d011f10c50506435ef804e2bbf30becf6f8cd2edc9186",
+        "886979c501c493033ec9e90d59825b22d4434252d2f2103d47ad3768a74ee7bf",
+        "14ceeadc634eb2680e40052e9da2ec5039b4794377924e6bc0c8fdaa37a263de",
+        "14054c511ee2626507b9528a7ce9facb1e72f703bb399046dca8d1c4a10f7057",
+        "dc6ceef17edcc6c04f8279d685e06dfb7eee750c8a0a64021a6b17a57cbbc7f0",
+        "c9d3e44f421aef614c1c9dc2ff850e89e63e1be6730441350d70714597154a05",
+        "f5fc6e1fcfc06502876ae61d503ecf5199af6c5a971d270f46e4668020241c78",
+        "2b7c724c0ff1672f01e0833827271a5fc39e31c411c491be22555c958af49d05",
+        "27a2921fd7d3d1d4a8a1079721a9a24a59ad1cf35df6be78f1b89357bcc0e4a3",
+        "577aceab517018ebfa3926035a7b4bdbf18419793af89ba7afca48806fee1fe2",
+        "c375edc2a24c6354bc7e7bf5a963b7268a6b35e03880d0c8c3da3a6098b0c20e",
+        "c7768967824517b22c6c1cb509ee7ef56a6b3a108e0ad5db7962cfedc2ab24e7",
+        "53737077b2e819e104e8973d12eb42ad410761bb89799e1c91d84fc81ec341d5",
+        "bb02ae7d35a3eff077fbca02b8cf1fdd80915f65946963071682042a98705224",
+        "d8ee791152981aab06866a370883447ebb8c2c61f0fb00bdc91edef73a345557",
+        "21312398082d77d13e79c2dd4bfda4ec99d3d16553da895271dddfc36f7fe30a",
+        "446f9e4e3b9837bb7b5f97971101201269369d10e1ef439e509f8faa9a83d2e8",
+        "bf5f19908c3f3fee093221fdd6f9b519b16c179c6d338a43fbfb5df93b447183",
+        "42a8348fbd79d8412969edfbba93186b0748d46d51ab7d781747851ce58341e2",
+        "a18cfa4b1eb2f78851bbee72b5c441b2de7b35f7fbe03fa866c6645b33252662",
+        "2a1da06da029734d63655068acea124f6349b63184393b72b1c67c8b540b4f96",
+        "5430aa448c2ed90b28b9a7761a631d001ed1aed983698f57fe3ea20f41925ad7",
+        "1c9211bb0799cdfb37292f1eb6c5d012029f2694b92783a3e96fc4c76cca1a22",
+        "8eaab772855715f6e5cbd5ecc0a7f6c74725b7196bab943c0552f89729abf7fd",
+        "f4ac85c8c5019054f9d725327a8a1a4a7af927449437b893149d967bcbedf4ce",
+        "f1aacd66a4ef9de01562a8bd21769c0a6e703544829ef93d54f8a86d5a8fc08d",
+        "b860a1f6d1df82ec7f6f1d3b1226d75253ebbea211b03b0942c1eaa6fc7a6a02",
+        "3f63ea6bd8a9280995f81404ae4fd1465347d6328fd46ab6ad023701da718114",
+        "1be073d1a14df9a789c42e492e5b88121b72e65de33f44454bdc46d3310adf20",
+        "77ff79dec47c372370038df4c0fc5f72d96fc5a27e155d7375e1423c289e4f72",
+        "15d4ed62c5d64f9a3e81f9bd8c40b021cd6acda10012ad13c8ed39e79ec7568d",
+        "5a1f21c0951e9a52b902ee7137b63f2a21d81dc20938188861fa641571eaaa0c",
+        "285142b3481a11389f9eb3f1a33d3251961692c7c6480d231353699100d51ab1",
+        "400a61baadf88a540eb9424ac041043c178f3ce391695336794bb2b35451028f",
+        "fe91c34e86e435beb4688b0f1ef96a95ae942ebccd224b0d77390d06b7d8df5e",
+        "7850a7379a1f18b5b0ac7dbacad65dfed2f451de23ccaae90ea6ddf8ff184765",
+        "ad1517e3b40284316489c59b95e1a7a248924eb3e65917a4acc4bb3c8c75819d",
+        "ad90abfdd053cb58676d4e175e145a4df06493d15808557b21793e74df6833ba",
+        "14fc49f1a5737df48b970bb20c3f62f42cf561400d2157b67f2062e30144a54a",
+        "281e176fc514cec1beb52b027e29ed5fcc8ace1c560ee667b891f135c6199000",
+        "bdfb475fd9b5e97a1736ad4e4acfee85c2dec2bdf4081e3493dd7ec060843399",
+        "4bba3a850698132648064db947dbb582c65f8f4d1f27c3e2cf31a9e1e81000ae",
+        "1ceb386ea6de1c6ab72b70592488e19e2e1d5c0b6a454eefa8fe2114fe88cd7c",
+        "10a8b473f528c5dd722c7b92f254fd90b35a6d32b69698cab164106f46d8db3e",
+        "1eaf503ea62a1604bacf4ee0eac7883717c660df456f1a315dd996b04e96607c",
+        "4908c80780ecc2008459eaae7f2211e1e27100989b62fc12da46a15147044f88",
+        "c6e23783d62f82bd0a79199e35719e8a4d81e2840bb97875e0c17a6ac63ca598",
+        "a772283ade0649fda77103661ed7a0d81cc420cfb4328901fa47fbed11a198be",
+        "0f38c38bcd766dbf8afd04abc76bddb1d65fdd2f1ae3d415349a9ffdce2578f1",
+        "8e9d3e2a3b004d96ebf4a90c38c0728047bc4f076c17db58bd94ca4a825cfa93",
+        "7aa3e7b421ee02179d13e2343b74d695823a92fb3ae26845e982a81fccdbaeef",
+        "4952f61836ffbeae0f8e07914f93f4bf70bcac02fbfe0e69504bbf81aefb17c7",
+        "04749c576df462a52f444c20fb6dcb0c153b387c62419bdb2a9f24ba0377bcf3",
+        "45a32bcc3f6b4e9a8c9262c7e086d5fbe5d99f3a7ad5c444fefb96810cefe8fc",
+        "7d71db71a466dd713a1c9bd0f75352c4cd40a47f6bcf4a85d4aa850309df1738",
+        "d7a638e19044148a3067edf39db907f900a4c5e212d5d84aee5e46826c004b56"
+      ],
+      "frame_count": 69,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd",
+      "peak_secondary_area_fraction": 0.024930122905771346,
+      "peak_secondary_gas_cells": 111
+    },
+    "b4f0f70eed22ae93b950b5b124917ad43fe074e00510858ca1dc5d509c940924": {
+      "n": 40,
+      "m": 28,
+      "nr": 36,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 9.044486783863478,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7915235832997974,
+      "gas_volume_H3_range": [
+        0.8263014541263829,
+        0.8340169011507237
+      ],
+      "maximum_radial_rescale_fraction": 0.0030582078385912315,
+      "passage_s": 0.005735589427090783,
+      "maximum_relative_area_difference": 0.006196123652973062,
+      "relative_projection_max": 0.030677320177135682,
+      "periodic_closure_max": 4.414766179442096e-11,
+      "native_sha256": [
+        "49401f0f9d995a426957f9ba2371c3895bcdf51ce7317e30ee330b358e77c73c",
+        "f2ed87abf0b08d1d945a530b3ffec49cb69423ff8573dceff3b3150846a8ea0e",
+        "7bf7d18288248e5e9dbd084c4bea7f9f52714850dbc3f094831f94ecfd92900f",
+        "753f61f32fd065dd3c9156162898e40356945a3b9caf9ef5c32ceca3ad104d16",
+        "d5056d81ff5be1a14a936a8de70d586fbd91c7360b3b9ebfb7a9fac4bf668fef",
+        "293f1689261d588f2371fe63c61127488f881197f524480235fb45274a2cc1fc",
+        "e85b13a9628cef0ac733e7c98ce66393b9e1f5414651c0bc41fc82adcd330c75",
+        "b560d702f139e947efc69b4e77ec30447cd5ea63eaab091e9b18e988644c33c8",
+        "44a92414aeeeb04eb7273dc367c96bd07fb360793f1f2cd3e305f46c85724c6e",
+        "35a3bc5f5042714a4ed27df40493993d687ffd8e606e892c75e426d0763d0a84",
+        "87afdd650b8324de0e2531520b3d5dfccd31d1bef36cf75831b2f8e6ad3275e0",
+        "ce72950f6466f21a2c0a8009c41327d7af34741f6db663f3c1eb24006f8b9188",
+        "481e97e89ff1c786c41bdf68de0e50480b00021fa1f4cceaf6339b46f14c26aa",
+        "700cccb275772777678d011f10c50506435ef804e2bbf30becf6f8cd2edc9186",
+        "886979c501c493033ec9e90d59825b22d4434252d2f2103d47ad3768a74ee7bf",
+        "14ceeadc634eb2680e40052e9da2ec5039b4794377924e6bc0c8fdaa37a263de",
+        "14054c511ee2626507b9528a7ce9facb1e72f703bb399046dca8d1c4a10f7057",
+        "dc6ceef17edcc6c04f8279d685e06dfb7eee750c8a0a64021a6b17a57cbbc7f0",
+        "c9d3e44f421aef614c1c9dc2ff850e89e63e1be6730441350d70714597154a05",
+        "f5fc6e1fcfc06502876ae61d503ecf5199af6c5a971d270f46e4668020241c78",
+        "2b7c724c0ff1672f01e0833827271a5fc39e31c411c491be22555c958af49d05",
+        "27a2921fd7d3d1d4a8a1079721a9a24a59ad1cf35df6be78f1b89357bcc0e4a3",
+        "577aceab517018ebfa3926035a7b4bdbf18419793af89ba7afca48806fee1fe2",
+        "c375edc2a24c6354bc7e7bf5a963b7268a6b35e03880d0c8c3da3a6098b0c20e",
+        "c7768967824517b22c6c1cb509ee7ef56a6b3a108e0ad5db7962cfedc2ab24e7",
+        "53737077b2e819e104e8973d12eb42ad410761bb89799e1c91d84fc81ec341d5",
+        "bb02ae7d35a3eff077fbca02b8cf1fdd80915f65946963071682042a98705224",
+        "d8ee791152981aab06866a370883447ebb8c2c61f0fb00bdc91edef73a345557",
+        "21312398082d77d13e79c2dd4bfda4ec99d3d16553da895271dddfc36f7fe30a",
+        "446f9e4e3b9837bb7b5f97971101201269369d10e1ef439e509f8faa9a83d2e8",
+        "bf5f19908c3f3fee093221fdd6f9b519b16c179c6d338a43fbfb5df93b447183",
+        "42a8348fbd79d8412969edfbba93186b0748d46d51ab7d781747851ce58341e2",
+        "a18cfa4b1eb2f78851bbee72b5c441b2de7b35f7fbe03fa866c6645b33252662",
+        "2a1da06da029734d63655068acea124f6349b63184393b72b1c67c8b540b4f96",
+        "5430aa448c2ed90b28b9a7761a631d001ed1aed983698f57fe3ea20f41925ad7",
+        "1c9211bb0799cdfb37292f1eb6c5d012029f2694b92783a3e96fc4c76cca1a22",
+        "8eaab772855715f6e5cbd5ecc0a7f6c74725b7196bab943c0552f89729abf7fd",
+        "f4ac85c8c5019054f9d725327a8a1a4a7af927449437b893149d967bcbedf4ce",
+        "f1aacd66a4ef9de01562a8bd21769c0a6e703544829ef93d54f8a86d5a8fc08d",
+        "b860a1f6d1df82ec7f6f1d3b1226d75253ebbea211b03b0942c1eaa6fc7a6a02",
+        "3f63ea6bd8a9280995f81404ae4fd1465347d6328fd46ab6ad023701da718114",
+        "1be073d1a14df9a789c42e492e5b88121b72e65de33f44454bdc46d3310adf20",
+        "77ff79dec47c372370038df4c0fc5f72d96fc5a27e155d7375e1423c289e4f72",
+        "15d4ed62c5d64f9a3e81f9bd8c40b021cd6acda10012ad13c8ed39e79ec7568d",
+        "5a1f21c0951e9a52b902ee7137b63f2a21d81dc20938188861fa641571eaaa0c",
+        "285142b3481a11389f9eb3f1a33d3251961692c7c6480d231353699100d51ab1",
+        "400a61baadf88a540eb9424ac041043c178f3ce391695336794bb2b35451028f",
+        "fe91c34e86e435beb4688b0f1ef96a95ae942ebccd224b0d77390d06b7d8df5e",
+        "7850a7379a1f18b5b0ac7dbacad65dfed2f451de23ccaae90ea6ddf8ff184765",
+        "ad1517e3b40284316489c59b95e1a7a248924eb3e65917a4acc4bb3c8c75819d",
+        "ad90abfdd053cb58676d4e175e145a4df06493d15808557b21793e74df6833ba",
+        "14fc49f1a5737df48b970bb20c3f62f42cf561400d2157b67f2062e30144a54a",
+        "281e176fc514cec1beb52b027e29ed5fcc8ace1c560ee667b891f135c6199000",
+        "bdfb475fd9b5e97a1736ad4e4acfee85c2dec2bdf4081e3493dd7ec060843399",
+        "4bba3a850698132648064db947dbb582c65f8f4d1f27c3e2cf31a9e1e81000ae",
+        "1ceb386ea6de1c6ab72b70592488e19e2e1d5c0b6a454eefa8fe2114fe88cd7c",
+        "10a8b473f528c5dd722c7b92f254fd90b35a6d32b69698cab164106f46d8db3e",
+        "1eaf503ea62a1604bacf4ee0eac7883717c660df456f1a315dd996b04e96607c",
+        "4908c80780ecc2008459eaae7f2211e1e27100989b62fc12da46a15147044f88",
+        "c6e23783d62f82bd0a79199e35719e8a4d81e2840bb97875e0c17a6ac63ca598",
+        "a772283ade0649fda77103661ed7a0d81cc420cfb4328901fa47fbed11a198be",
+        "0f38c38bcd766dbf8afd04abc76bddb1d65fdd2f1ae3d415349a9ffdce2578f1",
+        "8e9d3e2a3b004d96ebf4a90c38c0728047bc4f076c17db58bd94ca4a825cfa93",
+        "7aa3e7b421ee02179d13e2343b74d695823a92fb3ae26845e982a81fccdbaeef",
+        "4952f61836ffbeae0f8e07914f93f4bf70bcac02fbfe0e69504bbf81aefb17c7",
+        "04749c576df462a52f444c20fb6dcb0c153b387c62419bdb2a9f24ba0377bcf3",
+        "45a32bcc3f6b4e9a8c9262c7e086d5fbe5d99f3a7ad5c444fefb96810cefe8fc",
+        "7d71db71a466dd713a1c9bd0f75352c4cd40a47f6bcf4a85d4aa850309df1738",
+        "d7a638e19044148a3067edf39db907f900a4c5e212d5d84aee5e46826c004b56"
+      ],
+      "frame_count": 69,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd",
+      "peak_secondary_area_fraction": 0.024930122905771346,
+      "peak_secondary_gas_cells": 111
+    },
+    "b02d5ff485ac436d9d263142c079596d5ca1d6a76715ef5fe3441f138d65174b": {
+      "n": 40,
+      "m": 20,
+      "nr": 28,
+      "stride": 2,
+      "start_star": 1.875,
+      "end_star": 9.044486783863478,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7915801461180121,
+      "gas_volume_H3_range": [
+        0.8260523371764356,
+        0.8337892304194474
+      ],
+      "maximum_radial_rescale_fraction": 0.0030682979181670955,
+      "passage_s": 0.005735589427090783,
+      "maximum_relative_area_difference": 0.006260988113695687,
+      "relative_projection_max": 0.03148271489949824,
+      "periodic_closure_max": 5.328807593391314e-11,
+      "native_sha256": [
+        "49401f0f9d995a426957f9ba2371c3895bcdf51ce7317e30ee330b358e77c73c",
+        "7bf7d18288248e5e9dbd084c4bea7f9f52714850dbc3f094831f94ecfd92900f",
+        "d5056d81ff5be1a14a936a8de70d586fbd91c7360b3b9ebfb7a9fac4bf668fef",
+        "e85b13a9628cef0ac733e7c98ce66393b9e1f5414651c0bc41fc82adcd330c75",
+        "44a92414aeeeb04eb7273dc367c96bd07fb360793f1f2cd3e305f46c85724c6e",
+        "87afdd650b8324de0e2531520b3d5dfccd31d1bef36cf75831b2f8e6ad3275e0",
+        "481e97e89ff1c786c41bdf68de0e50480b00021fa1f4cceaf6339b46f14c26aa",
+        "886979c501c493033ec9e90d59825b22d4434252d2f2103d47ad3768a74ee7bf",
+        "14054c511ee2626507b9528a7ce9facb1e72f703bb399046dca8d1c4a10f7057",
+        "c9d3e44f421aef614c1c9dc2ff850e89e63e1be6730441350d70714597154a05",
+        "2b7c724c0ff1672f01e0833827271a5fc39e31c411c491be22555c958af49d05",
+        "577aceab517018ebfa3926035a7b4bdbf18419793af89ba7afca48806fee1fe2",
+        "c7768967824517b22c6c1cb509ee7ef56a6b3a108e0ad5db7962cfedc2ab24e7",
+        "bb02ae7d35a3eff077fbca02b8cf1fdd80915f65946963071682042a98705224",
+        "21312398082d77d13e79c2dd4bfda4ec99d3d16553da895271dddfc36f7fe30a",
+        "bf5f19908c3f3fee093221fdd6f9b519b16c179c6d338a43fbfb5df93b447183",
+        "a18cfa4b1eb2f78851bbee72b5c441b2de7b35f7fbe03fa866c6645b33252662",
+        "5430aa448c2ed90b28b9a7761a631d001ed1aed983698f57fe3ea20f41925ad7",
+        "8eaab772855715f6e5cbd5ecc0a7f6c74725b7196bab943c0552f89729abf7fd",
+        "f1aacd66a4ef9de01562a8bd21769c0a6e703544829ef93d54f8a86d5a8fc08d",
+        "3f63ea6bd8a9280995f81404ae4fd1465347d6328fd46ab6ad023701da718114",
+        "77ff79dec47c372370038df4c0fc5f72d96fc5a27e155d7375e1423c289e4f72",
+        "5a1f21c0951e9a52b902ee7137b63f2a21d81dc20938188861fa641571eaaa0c",
+        "400a61baadf88a540eb9424ac041043c178f3ce391695336794bb2b35451028f",
+        "7850a7379a1f18b5b0ac7dbacad65dfed2f451de23ccaae90ea6ddf8ff184765",
+        "ad90abfdd053cb58676d4e175e145a4df06493d15808557b21793e74df6833ba",
+        "281e176fc514cec1beb52b027e29ed5fcc8ace1c560ee667b891f135c6199000",
+        "4bba3a850698132648064db947dbb582c65f8f4d1f27c3e2cf31a9e1e81000ae",
+        "10a8b473f528c5dd722c7b92f254fd90b35a6d32b69698cab164106f46d8db3e",
+        "4908c80780ecc2008459eaae7f2211e1e27100989b62fc12da46a15147044f88",
+        "a772283ade0649fda77103661ed7a0d81cc420cfb4328901fa47fbed11a198be",
+        "8e9d3e2a3b004d96ebf4a90c38c0728047bc4f076c17db58bd94ca4a825cfa93",
+        "4952f61836ffbeae0f8e07914f93f4bf70bcac02fbfe0e69504bbf81aefb17c7",
+        "45a32bcc3f6b4e9a8c9262c7e086d5fbe5d99f3a7ad5c444fefb96810cefe8fc",
+        "d7a638e19044148a3067edf39db907f900a4c5e212d5d84aee5e46826c004b56"
+      ],
+      "frame_count": 35,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd",
+      "peak_secondary_area_fraction": 0.0247075578278958,
+      "peak_secondary_gas_cells": 111
+    },
+    "2fe1c77e9490cecde5ef17c1c6fb5a78542a9854abd18d7ca96e03310b4f8a71": {
+      "n": 48,
+      "m": 30,
+      "nr": 40,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 9.034427083865802,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7910534117152491,
+      "gas_volume_H3_range": [
+        0.8303213105523339,
+        0.8358814254104376
+      ],
+      "maximum_radial_rescale_fraction": 0.0021891510170479744,
+      "passage_s": 0.0057275416670926425,
+      "maximum_relative_area_difference": 0.004429985454105001,
+      "relative_projection_max": 0.020886552863138747,
+      "periodic_closure_max": 2.8983604564886215e-11,
+      "native_sha256": [
+        "07e3ff995a29fb8aee317955ade0b9ee6f047c8333e3633d86f331cf89b532fa",
+        "efaf1861b7b849ac82a8d91813d42f92109cb25401714a1332ca6e03d7685803",
+        "767cf52911397fca2ac2d75d5158ebd475c10e33e0e1f7d210c0664819c0021f",
+        "54081b40b852785213997441929376ea059a92d016c50ce3d6bce6d3e73acd7f",
+        "766ded6fa8b9f0e5a698f048919ea985354e3bad5a974662a2bbf29304367ed5",
+        "c681eb30b162985fc122cd2a2200241489d2c1083f452672cb79def6ee3c5e0a",
+        "78133caa095e0c590a3c6f08af5185f43279e08668a80510cfe5e6bbfe0b66eb",
+        "20df8d742eb24dd67e8a4f58498189cccef0c75c297638348d3d6d8d94b6d5cd",
+        "40a93cc56f6e193d92306fa4ebb4ead86743d9db377cf3f33c092eccc32d7545",
+        "df948f6477b15f710b4f02a8fd198707aa236eae114f8d46cd93e0015b2f8098",
+        "26c992f8fba82d40884cfbf2a713e22e2e3a32f3f1354662db6dfe397fc882ca",
+        "dbb7d28e63b9de77149c173c94f7cabba6d1389c140b040ce092766fc6415f0a",
+        "2cf11356ca892e03129b4ce241cdddd8a0be0d8f2b481a1868ee1e2dbd77e84b",
+        "adc04abe72fc125cfda93f256005d754e4126dae28c7c26cdfffa2b10bf6bfaf",
+        "629739f9fcc9f4763e7af27e8162061ee5ff75d0c254b90bbe4b5edd9b15c03b",
+        "0369c6fe0ca2f9aa1a5d434f8546a48a7e3e1567d964d83801f1530ecf7a0ae4",
+        "50ab936ff9485e8916c2315c703e7afb56e4909277757127460b9bbf883455cd",
+        "1105695259325fef454b64e891880e3aa8973cc52a75fa5b1d6daab078f9040b",
+        "2c725360b141c073c368e1598bf8a6486e388076e51fcd3310fb7736c70a4464",
+        "72f40b0f6d48652ba3d4d61aadb4be09f7529a255375a089c0032d087252b6de",
+        "87d5bc7d54ec51885dba0cc62b5788331abbbd2e182bc1317e8053f44c8e5875",
+        "27ccf4284428a2b33a5fd1ad530043ed5dd0429bff30f4e0b02ee18635db99d1",
+        "b089f77a3f24dc264a5109757c3ae42301f1ff399d723c739426595457a87f0c",
+        "49da756fc32b29f774c35fa1d86e35d96347c1aaedc53b976a415c9a4446f242",
+        "6cf95331f96a1b6d83aab16f613d0fe0b406640e6e42cc5caf17182f0d794fda",
+        "8d3925e0bba5f8d328d02e7efbea41cbf99576025cbb2938235248cfd2c6ff89",
+        "6535f469634020f44f7b990aa350a2f619779147767b1357d723a4a833b1cbbf",
+        "38d891eb9276209da5c2939abc3ce8e7c1809fd18b5b0e0098b4fc2026eb2aea",
+        "6252892564c8cb47f5b8727197f8905623c12b9058ba51bd1c7de69aa8919a2e",
+        "8d6128027a30000c52ef54a9bb9dbb2720bce31e66e4607fdd58ab6c24af63a2",
+        "ed28e35c1239d83e06760353eef83b5d788ec7b29216a2e19da8bea39be0b44f",
+        "a89279c83610d2309237fcdaa6142b73b11f667e12a274b7c67e92aa84f14b13",
+        "260782b4ef6fb75154e8ac9c89b2004581897a114141ffe9d06fb47baa2af339",
+        "287094930a65dadf477cac7739d5b153be8e7752e69e81c7c1f464d25950bf36",
+        "a114d9bc892a552469bd0b2771fc5c2aef2d57d11ff38a142f3dd05ecb3900a7",
+        "33351f506e2d5fbc8d248751bfa8164e274789a1788224aafc476e359facd046",
+        "12b06f498524aa90196dc178f21990db4984ce8a1b08f647bde4466aeb159ac1",
+        "f2b3c10250835a9be2991f40ec28770f2002c568b4da5d8b18d036f6d49caa61",
+        "110ffc70c9ef3d430e83bfb123f94c2f0bdb2bced10654c89c099e88d6e484b2",
+        "56449c96fa08dfd733ade8613c04ca79602a3fc2ed623678ea34ee1cccd02e03",
+        "f3cc2dbb4bc36c88752b86131192b47a0c2cf4def4e6cabf4e97ed36e5d97505",
+        "da8a6490cc56ca2b9e7e1bce4a51822fffa5b023ad4628b096e59fd1e71c473d",
+        "04ef6de0c6be5d101633c50f4c150652b9f5fe78e02cc4e1360a778b80aa65e2",
+        "116062a54056fee085932727fae5ee202c1fd4c2b3378e6a2225a9aaf38fe3a4",
+        "40c74b4bab0124c8665a462665f82d516f6d71645cb89d20b10aef3ee30e0704",
+        "d709266146b6ce81c6f93c8a8e11819d955cc2de53d6f35ba7942dc78de5ab87",
+        "73bd942760acce5deac7d8a81217dfc6db27f8c40a0d42cad99c6f6121b847dd",
+        "7061eb09bafcb37f739f7ea8bf6b81f94d6f6ab80c5643b679b4a1841d055823",
+        "1b33f09b50aa232a3f94c7733002f974ba30136ce36aecd459d81ed4ee69acde",
+        "42cfb522f8150c90035244fad2902d23e4479cd7e57dbe2754dc1731ab4b2274",
+        "63b08edb6ca25b7fd5f472878b2fe9b259263ad8dd2f462b31f10a0bebbf7a11",
+        "fb1c26cec82e75236fb0421cbe13309577727ef8ebf4a92805ff777489ec590b",
+        "edce912a915a1d1917a8555998c78dfc9be90be43a1d570642f45b2037a7765e",
+        "3f60f642cb9b8fcd8839ef9ab3409412003e491dab5a0e583e24c1d6ae2d0228",
+        "6e0cf819050ca9baa8355e45d1fc73cffa691c2cada3224e4f4680445ad15238",
+        "a69ddf11b5dfea27a70d080778741fb8b7aa3cd152bdbaabd042b463352d2ba5",
+        "be7efaf5b8a2e1fecc94330809792a9e3980af08152de0d1d386fb1ca6f8d9a5",
+        "ac8f933435a7d47a6f398326a8f58ad717c436aad5cf5d1fba6a8a33ff82e490",
+        "8e46c640e782914a39c12aba551c51ba1e4c93cf2a2e903eb85b1712ec7ce805",
+        "f15022c50a07cc8087a3f8520cd440b262db0569ad62548a940c05a1706dee72",
+        "93312cfec99744146396502cc833af2116291667601b4bf8d92ac7598c6a7a76",
+        "7f1f87458bd06ad6b5dc1213c8a70999316884812baea743de983dc9d9a159af",
+        "c8a90df0bcb65a1d4bad2fccdf5c7ca84dbf0887bf52f63e6bb46e7dc29f8421",
+        "1a92f45e1dc96a343c276bebbc078ef298643bd71834c93a2eb82dc14d9f427e",
+        "30f545d4a31c51e15e5baaa7941395a07612db11451c4b976d54185e58445ae8",
+        "017de010c8e28efe89109998a63e94877770c57ae4e2aa5d9a5f65c3252d5c46",
+        "360dc9582469eea543b7665d12373393b09b326eee8e2d0ed26ad17ad300e642",
+        "9b549970bd47289407c40a09bf90929016c6a7ff7580ec7ee8f190e0e7e106b7",
+        "ddbeafbb96130b5c1b124ba10cc6ae41ba48ed964a422befde1ceecaace96e45"
+      ],
+      "frame_count": 69,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd",
+      "peak_secondary_area_fraction": 0.015015596988771973,
+      "peak_secondary_gas_cells": 105
+    },
+    "9fb5600b853a33c17b8e2215fa595cc30a4d53dcb3c6ef00b0a5e821c8a0eee7": {
+      "n": 48,
+      "m": 24,
+      "nr": 36,
+      "stride": 1,
+      "start_star": 1.875,
+      "end_star": 9.034427083865802,
+      "steady_snapshot_t_star": null,
+      "liquid_fraction": 0.7910853017917755,
+      "gas_volume_H3_range": [
+        0.8301944664728695,
+        0.8357592854503919
+      ],
+      "maximum_radial_rescale_fraction": 0.0021891984449446955,
+      "passage_s": 0.0057275416670926425,
+      "maximum_relative_area_difference": 0.0044635902656013915,
+      "relative_projection_max": 0.020989596927679283,
+      "periodic_closure_max": 3.6407702643813584e-11,
+      "native_sha256": [
+        "07e3ff995a29fb8aee317955ade0b9ee6f047c8333e3633d86f331cf89b532fa",
+        "efaf1861b7b849ac82a8d91813d42f92109cb25401714a1332ca6e03d7685803",
+        "767cf52911397fca2ac2d75d5158ebd475c10e33e0e1f7d210c0664819c0021f",
+        "54081b40b852785213997441929376ea059a92d016c50ce3d6bce6d3e73acd7f",
+        "766ded6fa8b9f0e5a698f048919ea985354e3bad5a974662a2bbf29304367ed5",
+        "c681eb30b162985fc122cd2a2200241489d2c1083f452672cb79def6ee3c5e0a",
+        "78133caa095e0c590a3c6f08af5185f43279e08668a80510cfe5e6bbfe0b66eb",
+        "20df8d742eb24dd67e8a4f58498189cccef0c75c297638348d3d6d8d94b6d5cd",
+        "40a93cc56f6e193d92306fa4ebb4ead86743d9db377cf3f33c092eccc32d7545",
+        "df948f6477b15f710b4f02a8fd198707aa236eae114f8d46cd93e0015b2f8098",
+        "26c992f8fba82d40884cfbf2a713e22e2e3a32f3f1354662db6dfe397fc882ca",
+        "dbb7d28e63b9de77149c173c94f7cabba6d1389c140b040ce092766fc6415f0a",
+        "2cf11356ca892e03129b4ce241cdddd8a0be0d8f2b481a1868ee1e2dbd77e84b",
+        "adc04abe72fc125cfda93f256005d754e4126dae28c7c26cdfffa2b10bf6bfaf",
+        "629739f9fcc9f4763e7af27e8162061ee5ff75d0c254b90bbe4b5edd9b15c03b",
+        "0369c6fe0ca2f9aa1a5d434f8546a48a7e3e1567d964d83801f1530ecf7a0ae4",
+        "50ab936ff9485e8916c2315c703e7afb56e4909277757127460b9bbf883455cd",
+        "1105695259325fef454b64e891880e3aa8973cc52a75fa5b1d6daab078f9040b",
+        "2c725360b141c073c368e1598bf8a6486e388076e51fcd3310fb7736c70a4464",
+        "72f40b0f6d48652ba3d4d61aadb4be09f7529a255375a089c0032d087252b6de",
+        "87d5bc7d54ec51885dba0cc62b5788331abbbd2e182bc1317e8053f44c8e5875",
+        "27ccf4284428a2b33a5fd1ad530043ed5dd0429bff30f4e0b02ee18635db99d1",
+        "b089f77a3f24dc264a5109757c3ae42301f1ff399d723c739426595457a87f0c",
+        "49da756fc32b29f774c35fa1d86e35d96347c1aaedc53b976a415c9a4446f242",
+        "6cf95331f96a1b6d83aab16f613d0fe0b406640e6e42cc5caf17182f0d794fda",
+        "8d3925e0bba5f8d328d02e7efbea41cbf99576025cbb2938235248cfd2c6ff89",
+        "6535f469634020f44f7b990aa350a2f619779147767b1357d723a4a833b1cbbf",
+        "38d891eb9276209da5c2939abc3ce8e7c1809fd18b5b0e0098b4fc2026eb2aea",
+        "6252892564c8cb47f5b8727197f8905623c12b9058ba51bd1c7de69aa8919a2e",
+        "8d6128027a30000c52ef54a9bb9dbb2720bce31e66e4607fdd58ab6c24af63a2",
+        "ed28e35c1239d83e06760353eef83b5d788ec7b29216a2e19da8bea39be0b44f",
+        "a89279c83610d2309237fcdaa6142b73b11f667e12a274b7c67e92aa84f14b13",
+        "260782b4ef6fb75154e8ac9c89b2004581897a114141ffe9d06fb47baa2af339",
+        "287094930a65dadf477cac7739d5b153be8e7752e69e81c7c1f464d25950bf36",
+        "a114d9bc892a552469bd0b2771fc5c2aef2d57d11ff38a142f3dd05ecb3900a7",
+        "33351f506e2d5fbc8d248751bfa8164e274789a1788224aafc476e359facd046",
+        "12b06f498524aa90196dc178f21990db4984ce8a1b08f647bde4466aeb159ac1",
+        "f2b3c10250835a9be2991f40ec28770f2002c568b4da5d8b18d036f6d49caa61",
+        "110ffc70c9ef3d430e83bfb123f94c2f0bdb2bced10654c89c099e88d6e484b2",
+        "56449c96fa08dfd733ade8613c04ca79602a3fc2ed623678ea34ee1cccd02e03",
+        "f3cc2dbb4bc36c88752b86131192b47a0c2cf4def4e6cabf4e97ed36e5d97505",
+        "da8a6490cc56ca2b9e7e1bce4a51822fffa5b023ad4628b096e59fd1e71c473d",
+        "04ef6de0c6be5d101633c50f4c150652b9f5fe78e02cc4e1360a778b80aa65e2",
+        "116062a54056fee085932727fae5ee202c1fd4c2b3378e6a2225a9aaf38fe3a4",
+        "40c74b4bab0124c8665a462665f82d516f6d71645cb89d20b10aef3ee30e0704",
+        "d709266146b6ce81c6f93c8a8e11819d955cc2de53d6f35ba7942dc78de5ab87",
+        "73bd942760acce5deac7d8a81217dfc6db27f8c40a0d42cad99c6f6121b847dd",
+        "7061eb09bafcb37f739f7ea8bf6b81f94d6f6ab80c5643b679b4a1841d055823",
+        "1b33f09b50aa232a3f94c7733002f974ba30136ce36aecd459d81ed4ee69acde",
+        "42cfb522f8150c90035244fad2902d23e4479cd7e57dbe2754dc1731ab4b2274",
+        "63b08edb6ca25b7fd5f472878b2fe9b259263ad8dd2f462b31f10a0bebbf7a11",
+        "fb1c26cec82e75236fb0421cbe13309577727ef8ebf4a92805ff777489ec590b",
+        "edce912a915a1d1917a8555998c78dfc9be90be43a1d570642f45b2037a7765e",
+        "3f60f642cb9b8fcd8839ef9ab3409412003e491dab5a0e583e24c1d6ae2d0228",
+        "6e0cf819050ca9baa8355e45d1fc73cffa691c2cada3224e4f4680445ad15238",
+        "a69ddf11b5dfea27a70d080778741fb8b7aa3cd152bdbaabd042b463352d2ba5",
+        "be7efaf5b8a2e1fecc94330809792a9e3980af08152de0d1d386fb1ca6f8d9a5",
+        "ac8f933435a7d47a6f398326a8f58ad717c436aad5cf5d1fba6a8a33ff82e490",
+        "8e46c640e782914a39c12aba551c51ba1e4c93cf2a2e903eb85b1712ec7ce805",
+        "f15022c50a07cc8087a3f8520cd440b262db0569ad62548a940c05a1706dee72",
+        "93312cfec99744146396502cc833af2116291667601b4bf8d92ac7598c6a7a76",
+        "7f1f87458bd06ad6b5dc1213c8a70999316884812baea743de983dc9d9a159af",
+        "c8a90df0bcb65a1d4bad2fccdf5c7ca84dbf0887bf52f63e6bb46e7dc29f8421",
+        "1a92f45e1dc96a343c276bebbc078ef298643bd71834c93a2eb82dc14d9f427e",
+        "30f545d4a31c51e15e5baaa7941395a07612db11451c4b976d54185e58445ae8",
+        "017de010c8e28efe89109998a63e94877770c57ae4e2aa5d9a5f65c3252d5c46",
+        "360dc9582469eea543b7665d12373393b09b326eee8e2d0ed26ad17ad300e642",
+        "9b549970bd47289407c40a09bf90929016c6a7ff7580ec7ee8f190e0e7e106b7",
+        "ddbeafbb96130b5c1b124ba10cc6ae41ba48ed964a422befde1ceecaace96e45"
+      ],
+      "frame_count": 69,
+      "reconstruction_sha256": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd",
+      "peak_secondary_area_fraction": 0.015015596988771973,
+      "peak_secondary_gas_cells": 105
+    }
+  },
+  "controls": {
+    "controls": [
+      {
+        "dt_us": 2.0,
+        "samples": 400000,
+        "measured": [
+          0.50453,
+          0.6978425,
+          0.25163176741061
+        ],
+        "analytic": [
+          0.5040878202025485,
+          0.6978819062267269,
+          0.2519035631211126
+        ],
+        "standard_errors": [
+          0.0007905429933374776,
+          0.0007260212655082441,
+          0.00062595985080241
+        ]
+      },
+      {
+        "dt_us": 0.5,
+        "samples": 400000,
+        "measured": [
+          0.503825,
+          0.6970525,
+          0.25188995445272
+        ],
+        "analytic": [
+          0.5040878202025485,
+          0.6978819062267269,
+          0.2519035631211126
+        ],
+        "standard_errors": [
+          0.0007905429933374776,
+          0.0007260212655082441,
+          0.00062579793688851
+        ]
+      }
+    ],
+    "binary_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398"
+  },
+  "field": {
+    "units": "micrometres",
+    "dimensions_cells": [
+      32,
+      10,
+      10
+    ],
+    "absorbed_volume_over_cell": 0.016732706089942553,
+    "source_run": "backward48-id7adj9h",
+    "sha256": "df06b178be7381be37ca1e8befb8d67b9ff1d06b225a6609db519300c1f5c5df",
+    "slug_volume_fraction": {
+      "mean": 0.6123271408760466,
+      "se": 0.00011487818899569742,
+      "mc95_halfwidth": 0.00024055492775699037
+    },
+    "slug_core_saturation": {
+      "mean": 0.00810325035030976,
+      "se": 0.0003598218557832587,
+      "mc95_halfwidth": 0.0007534669660101437
+    },
+    "slug_outer_saturation": {
+      "mean": 0.016967806854294644,
+      "se": 0.00043196028208883515,
+      "mc95_halfwidth": 0.0009045248306940207
+    }
+  },
+  "paired_pocket_increase_s_inv": {
+    "mean": 0.13113024933721193,
+    "se": 0.01792010630263298,
+    "mc95_halfwidth": 0.03820566663721352
+  },
+  "carrier_passages": {
+    "coarse": {
+      "n": 40,
+      "start_star": 1.875,
+      "end_star": 9.044486783863478,
+      "passage_s": 0.005735589427090783,
+      "travelled_widths": 4.0,
+      "start_x_lu": 117.25938107486436,
+      "history_sha256": "11fe5286f9c2f448385ade1567151bc3a4905d09a75a244ce83f5620215bb7dd",
+      "original_carrier_sha256": "966faf91dc34db6fcb4e8148e89bae2a0a1f482ecabbbca61261a65d15643b9b",
+      "observer_sha256": "e7701b576ca059176a3964ee30bb30b96cddd0f42ea24d0f267a416f1d6abfa5"
+    },
+    "fine": {
+      "n": 48,
+      "start_star": 1.875,
+      "end_star": 9.034427083865802,
+      "passage_s": 0.0057275416670926425,
+      "travelled_widths": 4.0,
+      "start_x_lu": 141.09100886633402,
+      "history_sha256": "e9ca905b34ec8a483ed635042e22659be51870f411a0da7c7a22e9d70226f7fb",
+      "original_carrier_sha256": "966faf91dc34db6fcb4e8148e89bae2a0a1f482ecabbbca61261a65d15643b9b",
+      "observer_sha256": "e7701b576ca059176a3964ee30bb30b96cddd0f42ea24d0f267a416f1d6abfa5"
+    }
+  },
+  "final_bubble_tips_um": [
+    -284.0584243967407,
+    336.28955433726105
+  ],
+  "source_sha256": {
+    "__init__.py": "bc90afd30f207a4012ae66ec1c4069d73e8b36f82ff04ff5df5a5d4e2ca311f2",
+    "benchmark.py": "180e74cc45baf8f5c53f0e792321a80fc5570937444b62e2f8de3b1180a170a0",
+    "carrier.py": "b8f256309bed55d999c8e0fde72effb5ca2b9b8b47860da52377f7d64dc6ef1b",
+    "coordinates.h": "efad3a038d6faa95d56c253d9100733a5eff4534efe10c3e8b8daf1e25fac16f",
+    "grid.py": "ac6d35124298aa0b8458019ffd7d8b23dca7ce30b37f23614a8e395a32adf9bd",
+    "oxygen.cpp": "33792b66201866bd3272ddeecf0f614b6a5f81e9e7900ad9978ab7d25dd49622",
+    "pockets.py": "e9a0e3bc830011a98604c0cc8d8ef138f64c5eb226ca2aecbae757cdeb6cf802",
+    "publish.py": "dd15e919323683987e5f823cc2fa1736c166cc3858cd8338190cff4261d13a6b",
+    "run.py": "fe10c7644e0e1fb12cb76a2d6bf74e93e47ae9c83f8a646c5a4de10974cb4acb"
+  }
+}
