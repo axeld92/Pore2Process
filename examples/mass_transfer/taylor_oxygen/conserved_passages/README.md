@@ -15,6 +15,8 @@ The generic cuboid intersection in OpenLB 1.9r0 uses a numerical ray search. Mos
 | Phase only | +0.0000000000024% |
 | Both | +0.0000000000041% |
 
+Replaying all ten passages reproduced all 157 archived fields sampled at the same steps, byte for byte. The gas gain was 3,199.10 lattice-cell volumes. Integrating the sampled wall leakage accounted for 99.987% of the measured increase. Repeating that integration with alternate samples gave 99.994%. [Full ten-passage gas budget](reference/leak_replay.json)
+
 With the original geometry all population discrepancies occurred on wall links. With the analytical phase boundary every audited outgoing population matched its receiver, including at corners and where a wall crosses the periodic seam. [16-cell and 32-cell controls](reference/wall_controls.json)
 
 ## Conditions and rate calculation
@@ -31,6 +33,10 @@ $$
 The independent backward calculation samples the oxygen already present in the liquid. It gives the slug-centre concentration and the concentration in the surrounding part of the slug. A separate zero-diffusivity run checks for transfer caused by numerical advection across the main bubble. [3D oxygen solver](oxygen.py) · [Transport verification](../repeated_passages/README.md)
 
 The native gas inventory and the volume enclosed by the connected half-phase contour are separate measurements. We measure the connected volume, area, wall clearance and detached area on the original three-dimensional fields. For the oxygen calculation, the conservative liquid grid follows the measured shape and keeps the connected bubble at its initial sharp volume. We record this radial correction independently of native gas conservation. Face velocities use native cells with $\phi>0.5$. When an interpolation stencil contains no liquid, its four closest actual liquid nodes provide an inverse-distance-squared average. Each frame records how often that extension was necessary and the distance to the nearest and fourth donors. [Native geometry measurements](diagnostics.py) · [Oxygen grid](fitted.py)
+
+## Time-step comparison
+
+At 24 cells across the channel, a threefold increase in the native flow time step changed the uptake in passages 10–12 from $1.79 \pm 0.05$ to $2.26 \pm 0.06$ s⁻¹ using the original liquid indicator. On the 32-cell grid the longer step gave $2.24 \pm 0.06$, $2.18 \pm 0.07$ and $2.22 \pm 0.06$ s⁻¹ over passages 5–8, 9–12 and 13–16. At this time step those three blocks met the ±10% settling criterion. At 32 cells the time-step change altered the six-passage mean bubble speed by 0.08% and the mean native liquid axial speed by 3.3%. Agreement of mean speeds alone was insufficient to establish convergence of the mass-transfer result. [Comparison protocol](protocol.toml)
 
 ## Gas pockets and oxygen uptake
 
@@ -58,14 +64,22 @@ source .venv/bin/activate
 python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native build
 python -m examples.mass_transfer.taylor_oxygen.passage.run build
 python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native audit --n 32 --steps 320 --every 8 --mode exact
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native build --match-force
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native flow --n 24 --scale 3 --match-force --passages 96 --threads 4
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native build --match-force --phase-setup wet-gas
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native flow --n 24 --scale 1 --match-force --phase-setup wet-gas --passages 96 --threads 4
 ```
 
 Each native run prints its results directory. Pass that directory to the study driver. The numbers select complete passage counts from the same continuous flow.
 
 ```sh
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" long 12 96
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" wetgas 12 96
+```
+
+The six-passage spatial check uses the same gas indicator with `--n 32 --passages 6` and study label `wetgasfine`. To repeat the liquid-indicator comparison, omit `--phase-setup wet-gas`. Use `--n 24 --scale 1` and study label `originalstep` for the original time step. At three times the flow step, first run `native build --match-force`, then pass `--n 24 --scale 3 --match-force` and use study label `long`. Each 96-passage forward solution starts from one oxygen-free liquid and keeps the trajectory history throughout the exposure.
+
+The independent scalar-discretization check uses the measured 96-passage native series. From the same repository root, run
+
+```sh
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.scalar_check     results/mass_transfer/taylor_oxygen/conserved_passages/series-wetgas96 --count 96
 ```
 
 At the original time step, use 24 cells across for the 12-passage check and 32 cells for the 24-passage check. Pass the flow directory to the study driver with `coarse 3 12` or `base 6 24`, respectively. For the equal-step cross-grid check, use `--n 32 --scale 3 --match-force --passages 16` and study label `matched`. These matched runs keep the stock TRT/Liang uniform-liquid acceleration response at its original value. [Uniform-acceleration derivation and control](../moving_film/nose_refinement/README.md)

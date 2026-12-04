@@ -45,9 +45,11 @@ def pocket_inventory(raw,elapsed):
     weights=raw[:,:,0]
     water=weights.sum(1)
     hit=raw[:,:,4]>=0.
-    if np.any(weights<0.) or np.any(water<=0.) or elapsed<=0.:
+    if not np.isfinite(water).all() or np.any(weights<0.) or np.any(water<=0.) or elapsed<=0.:
         raise ValueError('Invalid liquid quadrature or pocket exposure')
     saturation=(weights*hit).sum(1)/water
+    if np.any(saturation>=1.):
+        raise ValueError('No sampled oxygen deficit remains for a finite rate estimate')
     rate=-water*np.log1p(-saturation)/elapsed
     return dict(gas_hits=int(np.count_nonzero(hit)),liquid_saturation=transport.estimate(saturation),
                 kLa_total_s_inv=transport.estimate(rate),all_contours_liquid_fraction=transport.estimate(water))

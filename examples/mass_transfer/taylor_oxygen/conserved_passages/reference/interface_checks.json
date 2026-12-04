@@ -503,6 +503,8 @@
       "flow": "exact24x3-matched-wet-gas-xh3f46ee",
       "n": 24,
       "step_scale": 3,
+      "requested_passages": 24,
+      "termination": null,
       "last_native_step": 5805,
       "last_max_speed": 0.5681439585849072,
       "last_phase_range": [
@@ -517,6 +519,11 @@
       "flow": "exact24x1-matched-wet-gas-cust7z5f",
       "n": 24,
       "step_scale": 1,
+      "requested_passages": 12,
+      "termination": {
+        "completed": false,
+        "returncode": 130
+      },
       "last_native_step": 53440,
       "last_max_speed": 0.016023891080933297,
       "last_phase_range": [

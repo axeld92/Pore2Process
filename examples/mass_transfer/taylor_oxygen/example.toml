@@ -23,7 +23,7 @@ reference_files = [
     "repeated_passages/reference/summary.json", "repeated_passages/reference/passages.png",
     "repeated_passages/reference/oxygen_after_ten_passages.vti",
     "conserved_passages/reference/wall_controls.json", "conserved_passages/reference/wetting.json",
-    "conserved_passages/reference/interface_checks.json",
+    "conserved_passages/reference/interface_checks.json", "conserved_passages/reference/leak_replay.json",
 ]
 protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml", "moving_film/protocol.toml",
                   "moving_film/nose_refinement/protocol.toml", "whole_bubble/protocol.toml", "passage/protocol.toml",

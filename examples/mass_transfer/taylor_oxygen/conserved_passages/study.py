@@ -1,5 +1,6 @@
 """Run the oxygen comparisons at consecutive horizons of one native flow."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -39,18 +40,22 @@ def case(source, label, count):
     if count>=24:
         modes+=['nodiff']
     seed_base=SEEDS[label]+count
-    for i,mode in enumerate(modes):
-        if mode in summary['runs']:
-            continue
-        if mode=='forward':
-            settings=(28,20,4.) if count>=12 else (24,14,5.)
-        elif mode=='backward':
-            settings=(24,16,5.)
-        else:
-            settings=(18,10,5.)
-        run=oxygen.solve(grid,mode,count,*settings,seed_base+i*1019,4)
-        summary['runs'][mode]=run.name
-        write_json(output,summary)
+    pending=[(i,mode) for i,mode in enumerate(modes) if mode not in summary['runs']]
+    if pending:
+        # Each native process reads the same immutable flow and writes its own trajectories.
+        # Short horizons share the machine with the carrier. At the long endpoint the
+        # independent inventory and zero-diffusivity calculations can run concurrently.
+        workers=len(pending) if count>=96 else 1
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures={}
+            for i,mode in pending:
+                settings={'forward':(28,20,4.) if count>=12 else (24,14,5.),
+                          'backward':(24,16,5.),'nodiff':(18,10,5.)}[mode]
+                future=pool.submit(oxygen.solve,grid,mode,count,*settings,seed_base+i*1019,4)
+                futures[future]=mode
+            for future in as_completed(futures):
+                summary['runs'][futures[future]]=future.result().name
+                write_json(output,summary)
     print(output,flush=True)
 
 

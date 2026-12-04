@@ -47,7 +47,11 @@ def old_replay(protocol):
     matched=sum(prior[r['step']]==r['native_sha256'] for r in shared)
     if not shared or matched!=len(shared):
         raise ValueError('Native replay differs from the archived fields')
+    measured=budget['observed_gas_gain_cells']
+    sampled=sum(budget['integrated_sampled_gains_cells'][k] for k in diagnostics.LINKS[2:])
     budget.update(shared_native_fields=len(shared),byte_identical=matched,
+                  sampled_wall_fraction_of_observed_gain=sampled/measured,
+                  alternate_sample_fraction_of_observed_gain=budget['total_integrated_using_alternate_samples_cells']/measured,
                   archived_history_sha256=sha(old_dir/'hydro.csv'))
     return budget
 
@@ -57,6 +61,9 @@ def observations(tag):
     grid=OUT/study['grid']
     measured=read_json(grid/'geometry.json')
     geom=previous.measure_grid(grid,read_json(grid/'series.json'))
+    pockets=measured['secondary_contours']
+    geom['native_frames_with_external_gas']=sum(r['secondary_gas_cells']>0 for r in pockets)
+    geom['max_external_gas_cells_including_bracketing_fields']=max(r['secondary_gas_cells'] for r in pockets)
     donors=measured['liquid_donor_checks']
     geom['empty_stencil_fraction']=sum(x['extended'] for x in donors)/sum(x['samples'] for x in donors)
     geom['max_nearest_wet_donor_lattice_cells']=max(x['max_nearest_cells'] for x in donors)
@@ -149,7 +156,10 @@ def phase_marker_controls(protocol):
         command=read_json(folder/'command.json')
         rows=np.genfromtxt(folder/'hydro.csv',delimiter=',',names=True,ndmin=1)
         last=rows[-1]
+        status=folder/'termination.json'
         checks[name]=dict(flow=source,n=command['n'],step_scale=command['time_step_scale'],
+                requested_passages=command['requested_passages'],
+                termination=read_json(status) if status.exists() else None,
                 last_native_step=int(last['step']),last_max_speed=float(last['max_speed']),
                 last_phase_range=[float(last['min_phi']),float(last['max_phi'])],
                 native_limit_exceeded='limit exceeded' in (folder/'native.log').read_text(),
@@ -197,6 +207,7 @@ def main():
     p.add_argument('--controls',action='store_true')
     p.add_argument('--wetting',action='store_true')
     p.add_argument('--interfaces',action='store_true')
+    p.add_argument('--replay',action='store_true')
     a=p.parse_args()
     protocol=tomllib.loads((HERE/'protocol.toml').read_text())
     REFERENCE.mkdir(exist_ok=True)
@@ -207,6 +218,9 @@ def main():
         modes={'probe':'probe','stock-angle':'stock_angle','liquid':'liquid_angle','gas':'gas_angle'}
         probes={k:dict(folder=protocol['wetting'][v],completed=k!='stock-angle') for k,v in modes.items()}
         write_json(REFERENCE/'wetting.json',wetting.measurements(probes,protocol['contact_flows']))
+        return
+    if a.replay:
+        write_json(REFERENCE/'leak_replay.json',old_replay(protocol))
         return
     if a.interfaces:
         write_json(REFERENCE/'interface_checks.json',interface_controls(protocol))

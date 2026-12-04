@@ -142,3 +142,29 @@ def test_all_contours_without_diffusion_records_zero_gas_hits():
     assert partial['gas_hits']==2
     assert partial['liquid_saturation']['mean']==pytest.approx(.0625)
     assert partial['kLa_total_s_inv']['mean']==pytest.approx(-.4*np.log(.875)/.12)
+
+
+def test_full_native_replay_closes_the_archived_gas_gain_at_the_walls():
+    result=read_json(series.native.HERE/'reference/leak_replay.json')
+    assert result['byte_identical']==result['shared_native_fields'] and result['byte_identical']>=150
+    assert result['relative_gas_gain']==pytest.approx(.11263508154,rel=1e-9)
+    flux=result['integrated_sampled_gains_cells']
+    assert flux['bulk']==flux['periodic']==0.
+    assert sum(flux.values())/result['observed_gas_gain_cells']==pytest.approx(
+        result['sampled_wall_fraction_of_observed_gain'])
+    assert abs(result['sampled_wall_fraction_of_observed_gain']-1.)<.001
+    assert abs(result['alternate_sample_fraction_of_observed_gain']-1.)<.001
+
+
+def test_whole_exterior_gas_interface_has_no_false_transfer_in_three_passage_control():
+    controls=read_json(series.native.HERE/'reference/interface_checks.json')
+    clean=controls['pockets']['grid-wetgas3-pocket-check']
+    prior=controls['pockets']['grid-coarse3-pocket-check']
+    assert clean['apparent_uptake_without_diffusion_s_inv']['mean']==0.
+    difference=clean['difference_s_inv']
+    assert abs(difference['mean'])<=difference['halfwidth']
+    assert prior['apparent_uptake_without_diffusion_s_inv']['mean']>2.
+    assert abs(prior['difference_s_inv']['mean']-prior['apparent_uptake_without_diffusion_s_inv']['mean'])<.1
+    assert controls['secondary_phases']['wetgas-base3-topology']['max_detached_gas_cells']==0
+    assert controls['secondary_phases']['coarse3-topology']['max_detached_gas_cells']>0
+    assert max(controls['initial_state']['public_initial_field_max_difference'])<2e-15
