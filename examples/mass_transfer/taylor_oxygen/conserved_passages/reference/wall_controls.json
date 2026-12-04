@@ -1,0 +1,950 @@
+{
+  "16": {
+    "original": {
+      "n": 16,
+      "mode": "original",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 256,
+      "sampled_steps": 256,
+      "max_collision_change_cells": 3.183231456205249e-12,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 1.284224913911114e-10,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.007530797790942736,
+        "corner": 2.5510324772783263e-05,
+        "periodic_wall": 9.223869258906396e-06
+      },
+      "hydro_sha256": "1f120f0b1019fc3bd34f95cc7044f9a30dba655b5e00f47febba2e1db38e98fe",
+      "ledger_sha256": "6fc6fbb9ac20829b18f33ac4e16be7db30dfe3b2802b1ee6f93d2b084fa50189",
+      "phase_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 19328.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 128.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 19328.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 128.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 256.0,
+      "initial_gas_cells": 3705.280937770739,
+      "final_gas_cells": 3707.1235583044286,
+      "observed_gas_gain_cells": 1.8426205336895691,
+      "relative_gas_gain": 0.0004972957691025126,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 1.8365030776185716,
+        "corner": 0.005810753280903888,
+        "periodic_wall": 0.00030670281859313046
+      },
+      "total_integrated_using_alternate_samples_cells": 1.8361355214719826
+    },
+    "phase_only": {
+      "n": 16,
+      "mode": "phase_only",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 256,
+      "sampled_steps": 256,
+      "max_collision_change_cells": 2.7284841053187847e-12,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 1.4233592082746327e-10,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "hydro_sha256": "91db3cddc6ea87507c057977ea87388292b8c4778f4eb788c1bb2b084f62c01a",
+      "ledger_sha256": "facb8f30f0365871caeded1f761ccab4830bfa4e69cadc0b43e2d398ad63cfdc",
+      "phase_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 19328.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 128.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 256.0,
+      "initial_gas_cells": 3705.280937770739,
+      "final_gas_cells": 3705.2809377706913,
+      "observed_gas_gain_cells": -4.774847184307873e-11,
+      "relative_gas_gain": -1.2878587085651816e-14,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "total_integrated_using_alternate_samples_cells": 0.0
+    },
+    "momentum_only": {
+      "n": 16,
+      "mode": "momentum_only",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 256,
+      "sampled_steps": 256,
+      "max_collision_change_cells": 3.637978807091713e-12,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 1.363628333514444e-10,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0075308862730831625,
+        "corner": 2.5514238869767123e-05,
+        "periodic_wall": 9.221034184171167e-06
+      },
+      "hydro_sha256": "f78434cf26ada76e73c46711b717c5573241038261aa411b9d2a2dac9bffa622",
+      "ledger_sha256": "96aa49f15efaa62dd366aa6c925c07896fd90d66db3275e128548d60bcf17b40",
+      "phase_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 19328.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 128.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 256.0,
+      "initial_gas_cells": 3705.280937770739,
+      "final_gas_cells": 3707.123563823975,
+      "observed_gas_gain_cells": 1.8426260532360175,
+      "relative_gas_gain": 0.0004972972587455882,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 1.8365085677451747,
+        "corner": 0.005810758421686534,
+        "periodic_wall": 0.00030672705612846556
+      },
+      "total_integrated_using_alternate_samples_cells": 1.8360989916485835
+    },
+    "exact": {
+      "n": 16,
+      "mode": "exact",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 256,
+      "sampled_steps": 256,
+      "max_collision_change_cells": 2.2737367544323206e-12,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 1.1004885891452432e-10,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "hydro_sha256": "f3bc781f97206027392c76cb2dfcf4a4904b05b047d2501d8bcb4efd4174ea20",
+      "ledger_sha256": "3f03af8fc8b6a21e9f0a4c404a97225794ab0770385278b685d18943e85eba9d",
+      "phase_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 272256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 2432.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 19840.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 128.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 256.0,
+      "initial_gas_cells": 3705.280937770739,
+      "final_gas_cells": 3705.2809377707135,
+      "observed_gas_gain_cells": -2.546585164964199e-11,
+      "relative_gas_gain": -6.8833827526759706e-15,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "total_integrated_using_alternate_samples_cells": 0.0
+    }
+  },
+  "32": {
+    "original": {
+      "n": 32,
+      "mode": "original",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 320,
+      "sampled_steps": 43,
+      "max_collision_change_cells": 1.4551915228366852e-11,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 2.445807127139654e-09,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.007517994636674356,
+        "corner": 1.7293158368115833e-06,
+        "periodic_wall": 3.018401270842531e-06
+      },
+      "hydro_sha256": "a5dbddf3f6a0e4ba3593155c277728f4d978c04474880df85553e6490bc81e6a",
+      "ledger_sha256": "422077b7f3dc075ba47e5106a32d42b4e4f6c61edefa4efe96407029ae51c3ec",
+      "phase_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 79616.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 512.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 79616.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 512.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 320.0,
+      "initial_gas_cells": 28347.950320671363,
+      "final_gas_cells": 28350.247890088012,
+      "observed_gas_gain_cells": 2.297569416648912,
+      "relative_gas_gain": 8.104887269300143e-05,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 2.2978735608038194,
+        "corner": 0.00034052413266127924,
+        "periodic_wall": 0.00010653784419480698
+      },
+      "total_integrated_using_alternate_samples_cells": 2.296206162374788
+    },
+    "phase_only": {
+      "n": 32,
+      "mode": "phase_only",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 320,
+      "sampled_steps": 43,
+      "max_collision_change_cells": 1.4551915228366852e-11,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 2.3501343093812466e-09,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "hydro_sha256": "9a8b3ca00f5fd82c03f5f5a7a9a39a52916c11300b334a5e73805cf8c23442ce",
+      "ledger_sha256": "8669b406d29455cffd6aa359baafbd84a192c9e060eb28bbf01c258345d7e86c",
+      "phase_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 79616.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 512.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 320.0,
+      "initial_gas_cells": 28347.950320671363,
+      "final_gas_cells": 28347.950320672044,
+      "observed_gas_gain_cells": 6.803020369261503e-10,
+      "relative_gas_gain": 2.398081733190338e-14,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "total_integrated_using_alternate_samples_cells": 0.0
+    },
+    "momentum_only": {
+      "n": 32,
+      "mode": "momentum_only",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 320,
+      "sampled_steps": 43,
+      "max_collision_change_cells": 1.8189894035458565e-11,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 2.0148691621396653e-09,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.00751800853568566,
+        "corner": 1.7291464144389006e-06,
+        "periodic_wall": 3.0175821787131323e-06
+      },
+      "hydro_sha256": "c00e830c03d2a288296174a747d6a18723c6bc653cce13bc212c41f0fed3654c",
+      "ledger_sha256": "a10a474b20a0e9cc396693d39a3a2c77c83afbe6ce05036b1002eca1a7173e1a",
+      "phase_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 79616.0,
+          "q_min": 0.5,
+          "q_max": 0.5001220703125
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 512.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 256.0,
+          "q_min": 0.5001220703124999,
+          "q_max": 0.5001220703124999
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 320.0,
+      "initial_gas_cells": 28347.950320671363,
+      "final_gas_cells": 28350.247888769107,
+      "observed_gas_gain_cells": 2.2975680977433512,
+      "relative_gas_gain": 8.104882616755127e-05,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 2.2978812852692996,
+        "corner": 0.00034050647523683775,
+        "periodic_wall": 0.0001065335705352443
+      },
+      "total_integrated_using_alternate_samples_cells": 2.2962138212207135
+    },
+    "exact": {
+      "n": 32,
+      "mode": "exact",
+      "step_scale": 1,
+      "first_step": 1,
+      "last_step": 320,
+      "sampled_steps": 43,
+      "max_collision_change_cells": 1.8189894035458565e-11,
+      "max_coupling_change_cells": 0.0,
+      "max_step_budget_residual_cells": 1.7971615307033062e-09,
+      "max_absolute_link_error_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "hydro_sha256": "a90de653cc162318f65f692d3a8801da59bce877f1e887d985d4c639613daf6a",
+      "ledger_sha256": "ab6604a2a8bdccf8ecd6b1414301bb05fb0ff30a26f7da16a578b6c879bc91a1",
+      "phase_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "momentum_links": {
+        "bulk": {
+          "count": 2267904.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "periodic": {
+          "count": 9984.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": -1.0,
+          "q_max": -1.0
+        },
+        "face": {
+          "count": 80640.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "corner": {
+          "count": 512.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        },
+        "periodic_wall": {
+          "count": 256.0,
+          "missing": 0.0,
+          "extra": 0.0,
+          "off_half": 0.0,
+          "q_min": 0.5,
+          "q_max": 0.5
+        }
+      },
+      "start_native_step": 0.0,
+      "end_native_step": 320.0,
+      "initial_gas_cells": 28347.950320671363,
+      "final_gas_cells": 28347.950320672513,
+      "observed_gas_gain_cells": 1.1496013030409813e-09,
+      "relative_gas_gain": 4.063416270128073e-14,
+      "integrated_sampled_gains_cells": {
+        "bulk": 0.0,
+        "periodic": 0.0,
+        "face": 0.0,
+        "corner": 0.0,
+        "periodic_wall": 0.0
+      },
+      "total_integrated_using_alternate_samples_cells": 0.0
+    }
+  }
+}

@@ -1,0 +1,98 @@
+import numpy as np
+import pytest
+
+from pore2process_demo.io import read_json, write_json
+from examples.mass_transfer.taylor_oxygen.conserved_passages import diagnostics, series
+
+
+def test_live_crossing_waits_for_complete_fields_and_keeps_physical_velocity(tmp_path,monkeypatch):
+    n,scale=4,2
+    source=tmp_path/'native'
+    source.mkdir()
+    ticks=np.arange(145)
+    t=ticks*.36*scale/n**2
+    centre=n*((t+2.)%4.-2.)
+    gas=np.full(len(t),n**3)
+    history=np.c_[ticks,gas,centre,np.zeros(len(t)),np.full(len(t),.02),np.full(len(t),.75),np.full(len(t),.75)]
+    np.savetxt(source/'hydro.csv',history,delimiter=',',header='step,gas_volume,centre_x,mean_u,max_speed,min_phi,max_phi',comments='')
+    write_json(source/'command.json',dict(n=n,time_step_scale=scale))
+    steps=[40,45,100,132,140]
+    np.savetxt(source/'observe.txt',steps,fmt='%d')
+    field=np.empty((4*n,n,n,4),dtype='<f8')
+    field[:]=[.75,.02,-.01,0.]
+    def snapshot(step):
+        field.tofile(source/f'volume_{step}.bin')
+        field[:,:,n//2-2:n//2+2].tofile(source/f'slice_{step}.bin')
+    for step in steps[:-1]:
+        snapshot(step)
+    (source/'volume_140.bin').write_bytes(b'partial')
+    assert series.ready_history(source,n,scale,1) is None
+    monkeypatch.setattr(series,'sleep',lambda seconds:snapshot(140))
+    target=tmp_path/'series'
+    result=series.catalogue(source,target,1,wait=True)
+    np.testing.assert_allclose(result['crossings_star'],[1.875,5.875])
+    assert result['max_relative_native_phase_volume_drift']==0
+    assert result['mean_bubble_speed_m_s']==pytest.approx([.5])
+    frame=result['frames'][-1]
+    stored=np.fromfile(target/frame['file'],'<f8').reshape(field.shape)
+    np.testing.assert_array_equal(stored[...,0],field[...,0])
+    np.testing.assert_array_equal(stored[...,1:],field[...,1:]/scale)
+    np.testing.assert_array_equal(np.fromfile(source/'volume_140.bin','<f8').reshape(field.shape),field)
+    assert frame['native_sha256']!=frame['sha256']
+    assert read_json(target/'passage.json')==result
+
+
+def test_native_sharp_volume_and_film_across_the_periodic_seam():
+    n=24
+    x,y,z=np.ogrid[:4*n,:n,:n]
+    radius=.31
+    for centre in (0.,2*n):
+        dx=((x-centre+2*n)%(4*n)-2*n)/n
+        r=np.sqrt(dx**2+((y+.5)/n-.5)**2+((z+.5)/n-.5)**2)
+        phi=.5*(1+np.tanh((r-radius)*n/2))
+        result=diagnostics.surface_metrics(phi,centre,n)
+        assert result['primary_volume_H3']==pytest.approx(4*np.pi*radius**3/3,rel=.025)
+        assert result['primary_area_H2']==pytest.approx(4*np.pi*radius**2,rel=.025)
+        assert result['minimum_film_H']==pytest.approx(.5-radius,abs=.003)
+        assert abs(result['primary_centroid_offset_H'])<1e-6
+        assert result['secondary_area_fraction']==0
+
+
+def test_empty_wet_stencil_uses_native_liquid_even_across_periodic_seam():
+    from types import SimpleNamespace
+    from examples.mass_transfer.taylor_oxygen.conserved_passages.fitted import LiquidVelocity
+    n=12
+    shape=(4*n,n,n)
+    wet=np.zeros(shape,bool)
+    wet[-1,4:8,4:8]=True
+    field=np.full((*shape,3),999.)
+    field[wet]=[.3,-.02,.04]
+    frame=SimpleNamespace(n=n,start=np.array([-2.,.5/n-.5,.5/n-.5]),vel=field)
+    sample=LiquidVelocity(frame,wet)
+    p=frame.start+np.array([[.25,5.2,5.4],[4*n-.32,5.8,5.3]])/n
+    np.testing.assert_allclose(sample(p,0.),[[.3,-.02,.04]]*2)
+    assert sample.extended==1
+    assert 1.<sample.max_nearest<sample.max_fourth<2
+
+
+def test_native_wall_controls_isolate_the_leak_in_the_phase_wall():
+    record=read_json(series.native.HERE/'reference/wall_controls.json')
+    for n,cases in record.items():
+        for mode,case in cases.items():
+            original_phase=mode in ('original','momentum_only')
+            links=case['phase_links']
+            assert not any(r['missing'] or r['extra'] for r in links.values())
+            assert sum(links[k]['count'] for k in ('face','corner','periodic_wall'))==80*int(n)**2-16*int(n)
+            assert case['max_coupling_change_cells']==0.
+            assert case['max_collision_change_cells']<3e-10
+            assert case['max_step_budget_residual_cells']<4e-9
+            mismatch=case['max_absolute_link_error_cells']
+            assert mismatch['bulk']==mismatch['periodic']==0
+            if original_phase:
+                assert links['face']['q_max']==.5001220703125
+                assert links['face']['off_half']>0
+                assert mismatch['face']>0 and case['relative_gas_gain']>1e-5
+            else:
+                assert all(links[key]['q_min']==links[key]['q_max']==.5 for key in diagnostics.LINKS[2:])
+                assert max(mismatch.values())==0 and abs(case['relative_gas_gain'])<1e-12
+        assert cases['original']['relative_gas_gain']==pytest.approx(cases['momentum_only']['relative_gas_gain'],rel=1e-5)

@@ -1,0 +1,38 @@
+channel_width_m = 0.0004
+period_m = 0.0016
+oxygen_D_m2_s = 2e-9
+physical_reference_speed_m_s = 0.5
+reynolds = 8
+capillary_number = 0.08
+gas_density_over_liquid_density = 0.2
+contact_angle_degrees = 60
+phase_width_cells = 4
+start_flow_age_H_over_U = 1.875
+native_wall = "Pass the analytical ray intersection with the four duct planes to the stock OpenLB Bouzidi and wetting boundary setters. Verify q=0.5 on every outgoing wall link and no reflected internal or periodic axial links."
+native_gas = "Sum of 1-phi on all native fluid cells. Compare undisturbed binary snapshots with the independent running inventory, and the connected half-phase surface with this diffuse inventory."
+phase_budget = "Separate change across phase collision, streaming with wall reflection, and coupling. Compare every post-collision population to its actual receiver on instrumented steps, signed as gas gain."
+oxygen = "Full 3D advection-diffusion from oxygen-free liquid once, a saturated connected bubble and impermeable walls. Preserve each trajectory and its first-hit state through every passage. No interfacial mass-transfer coefficient input."
+flow_history = "Both native lattices evolve every step. The 24-cell long calculation and 32-cell comparison use the original diffusive time scaling. A second 32-cell calculation uses three times that step at the same reference Re, Ca, phase mobility and drive. It also preserves the measured stock TRT/Liang force response by holding the difference between the odd and even relaxation frequencies fixed. Compare speed, geometry and uptake with the original step."
+plateau = "Primary endpoint at 96 passages. Follow the established test on the three last nonoverlapping blocks of floor(N/4) passages (minimum two). Both paired simultaneous 95% intervals for latest relative to either earlier mean must lie entirely inside +/-10%. Report each flow grid independently. Sampling intervals exclude grid/time-step uncertainty."
+control_horizons = [24, 96]
+native_relative_gas_conservation_tolerance = 1e-7
+reference_paper = "Lu, Yang and Xiao (2019), A Mass Conservative Lattice Boltzmann Model for Two-Phase Flows with Moving Contact Lines at High Density Ratio, https://www.global-sci.com/cicp/article/view/6749. Methodological context for a mass-conserving wall."
+
+[flows]
+original = "original32x1-5gm0uo0w"
+base = "exact32x1-zo5v4lfs"
+coarse = "exact24x1-t9mq_43v"
+matched = "exact32x3-matched-ftv3bi4y"
+unmatched_trial = "exact32x3-w4kbtzhl"
+
+[wall_controls_32]
+original = "original32x1-3_zqnl45"
+phase_only = "phase_only32x1-bdiursr0"
+momentum_only = "momentum_only32x1-1ae8qejm"
+exact = "exact32x1-ql5m9nf9"
+
+[wall_controls_16]
+original = "original16x1-nfoal3n3"
+phase_only = "phase_only16x1-1z1ua61t"
+momentum_only = "momentum_only16x1-f8fcabh4"
+exact = "exact16x1-6caexaio"
