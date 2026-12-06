@@ -12,6 +12,8 @@ def run(series,count):
     if record['passages']!=count: raise ValueError('Select the complete native exposure for this control')
     name=series.name.removeprefix('series-')
     grid=series.parent/('grid-'+name+'-scalar-check')
+    if grid.is_dir() and record['flow'].get('phase_setup')=='wet-gas' and not read_json(grid/'geometry.json').get('exterior_liquid_only'):
+        grid=grid.with_name(grid.name+'-exterior')
     m=22 if record['n']==32 else 18
     if not grid.exists():
         with TemporaryDirectory(dir=series.parent,prefix='scalar-check-') as tmp:

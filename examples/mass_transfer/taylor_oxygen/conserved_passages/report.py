@@ -31,6 +31,7 @@ def flow(series,geometry=None):
     info.update(series_sha256=sha(series/'passage.json'),time_step_scale=command['time_step_scale'],
          matched_forcing_response=command.get('matched_forcing_response',False),native=command['native'],
          phase_setup=command.get('phase_setup','inherited'),phase_mobility_ratio=command.get('phase_mobility_ratio',1.),
+         interface_width_cells=command.get('interface_width_cells',4.),
          snapshots=len(r['frames']),geometry=geometry)
     return info
 
@@ -83,6 +84,10 @@ def observations(tag):
     pockets=measured['secondary_contours']
     geom['native_frames_with_external_gas']=sum(r['secondary_gas_cells']>0 for r in pockets)
     geom['max_external_gas_cells_including_bracketing_fields']=max(r['secondary_gas_cells'] for r in pockets)
+    if measured.get('exterior_liquid_only'):
+        for key in ('exterior_liquid_only','audited_node_rays_per_frame','audited_edge_rays_per_frame'):
+            geom[key]=measured[key]
+        geom['max_enclosed_liquid_cells_including_bracketing_fields']=max(r['enclosed_liquid_cells'] for r in pockets)
     donors=measured['liquid_donor_checks']
     geom['empty_stencil_fraction']=sum(x['extended'] for x in donors)/sum(x['samples'] for x in donors)
     geom['max_nearest_wet_donor_lattice_cells']=max(x['max_nearest_cells'] for x in donors)
@@ -214,11 +219,21 @@ def mobility_checks():
 
 
 
+def exterior_checks(protocol):
+    settings=protocol['mesh_oxygen_check']
+    tags=[settings[k] for k in ('four_cell_width_study','fixed_physical_width_study')]
+    domains={tag:read_json(OUT/(tag+'-exterior.json')) for tag in tags if (OUT/(tag+'-exterior.json')).is_file()}
+    files={'primary_flow_domain':'wetgas96-exterior.json','matched_fresh_passage':'wetgas-paired-passage2.json',
+           'original_width_replay':'width4-replay.json','exterior_replay_through_24':'wetgas24-exterior-check.json'}
+    return dict(fine_flow_domains=domains,**{name:read_json(OUT/file) for name,file in files.items() if (OUT/file).is_file()})
+
+
 def interface_controls(protocol):
     return dict(mobility=mobility_checks(),phase_indicator_controls=phase_marker_controls(protocol),
                 initial_state=read_json(OUT/'wetgas-initial.json'),
                 secondary_phases={p.stem:read_json(p) for p in sorted(OUT.glob('*-topology.json'))},
-                pockets={p.stem:read_json(p) for p in sorted(OUT.glob('grid-*-pocket-check.json'))})
+                pockets={p.stem:read_json(p) for p in sorted(OUT.glob('grid-*-pocket-check.json'))},
+                exterior_surface_checks=exterior_checks(protocol))
 
 
 def main():
@@ -245,6 +260,16 @@ def main():
         write_json(REFERENCE/'interface_checks.json',interface_controls(protocol))
         return
     studies={tag:observations(tag) for tag in protocol['oxygen_studies']['tags']}
+    mesh_settings=protocol['mesh_oxygen_check']
+    fine_tags=[mesh_settings[k] for k in ('four_cell_width_study','fixed_physical_width_study')]
+    mesh_checks=exterior_checks(protocol)
+    fine_domains=mesh_checks['fine_flow_domains']
+    if set(fine_tags)!=set(fine_domains) or not {
+            'primary_flow_domain','matched_fresh_passage','original_width_replay','exterior_replay_through_24'}<=mesh_checks.keys():
+        raise ValueError('The full report requires the completed primary and finer-grid exterior checks')
+    for tag,domain in fine_domains.items():
+        if not domain['frames_with_folds_or_ambiguous_geometry']:
+            studies[tag]=observations(tag)
     long=protocol['oxygen_studies']['long_record']
     refined=protocol['oxygen_studies']['scalar_refinement_record']
     baseline=protocol['oxygen_studies']['original_liquid_marker']
@@ -252,6 +277,9 @@ def main():
     check=read_json(OUT/(refined+'-scalar-check.json'))
     control=read_json(OUT/check['run']/'summary.json')
     control['run_directory']=check['run']
+    control_geometry=read_json(OUT/check['grid']/'geometry.json')
+    if not (studies[long]['grid'].get('exterior_liquid_only') and control_geometry.get('exterior_liquid_only')):
+        raise ValueError('The 96-passage primary and scalar comparison must both trace the verified exterior surface')
     field=previous.field(OUT/studies[long]['runs']['backward']['run_directory'],
                          REFERENCE/'oxygen_after_96_passages.vti')
     budgets={}
@@ -267,7 +295,6 @@ def main():
             '24_long_step_vs_32_original':rate_comparison(studies[accelerated],studies['base24'],[(0,6),(6,12),(12,18),(18,24)]),
             'late_original_vs_long_step':rate_comparison(studies[baseline],studies[accelerated],[(24,48),(48,72),(72,96)]),
             'late_liquid_vs_gas_marker':rate_comparison(studies[baseline],studies[long],[(24,48),(48,72),(72,96)]),
-            'gas_marker_24_vs_32':rate_comparison(studies[long],studies['wetgasfine6'],[(0,2),(2,4),(4,6)]),
             'scalar_refinement':rate_comparison(studies[refined],
                     dict(flow=studies[refined]['flow'],runs=dict(forward=control)),[(24,48),(48,72),(72,96)])},
         reconstruction_check=reconstruction_check(),
@@ -278,6 +305,11 @@ def main():
         unmatched_step_trial=flow(OUT/'series-unmatched3'),source_sha256={p.name:sha(p) for p in HERE.iterdir()
         if p.suffix in ('.py','.h')},wall_controls_sha256=sha(REFERENCE/'wall_controls.json'),
         protocol_sha256=sha(HERE/'protocol.toml'))
+    report['mesh_checks']=mesh_checks
+    for tag in fine_tags:
+        if tag in studies:
+            report['common_uptake_windows']['gas_marker_24_vs_'+tag]=rate_comparison(
+                studies[long],studies[tag],[(0,2),(2,4),(4,6)])
     write_json(REFERENCE/'summary.json',report)
 
 

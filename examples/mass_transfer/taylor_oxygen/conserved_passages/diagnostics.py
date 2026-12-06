@@ -97,10 +97,22 @@ def geometry(series):
                 end_connected_sharp_volume_relative_change=crossing['primary_volume_H3'][-1]/crossing['primary_volume_H3'][0]-1)
 
 
+def largest_phase_mask(image, shape, gas):
+    """Return the face-connected native nodes of the largest gas or liquid region."""
+    import pyvista as pv
+    from vtkmodules.vtkImagingMorphological import vtkImageConnectivityFilter
+
+    mask=vtkImageConnectivityFilter()
+    mask.SetInputData(image)
+    mask.SetScalarRange(*((-1e30,.5) if gas else (np.nextafter(.5,1.),1e30)))
+    mask.SetExtractionModeToLargestRegion()
+    mask.Update()
+    return pv.wrap(mask.GetOutput()).active_scalars.reshape(shape,order='F')>0
+
+
 def secondary_phases(source):
     """Measure detached gas outside the main bubble and isolated liquid within the periodic cell."""
     import pyvista as pv
-    from vtkmodules.vtkImagingMorphological import vtkImageConnectivityFilter
     record=read_json(source/'passage.json')
     n=record['n']
     frames=[]
@@ -113,12 +125,7 @@ def secondary_phases(source):
         counts=[]
         for gas in (True,False):
             phase=phi<=.5 if gas else phi>.5
-            mask=vtkImageConnectivityFilter()
-            mask.SetInputData(image)
-            mask.SetScalarRange(*((-1e30,.5) if gas else (np.nextafter(.5,1.),1e30)))
-            mask.SetExtractionModeToLargestRegion()
-            mask.Update()
-            largest=pv.wrap(mask.GetOutput()).active_scalars.reshape(phi.shape,order='F')>0
+            largest=largest_phase_mask(image,phi.shape,gas)
             counts.append(int(np.count_nonzero(phase & ~largest)))
         frames.append((row['t_star'],*counts))
     counts=np.asarray(frames)

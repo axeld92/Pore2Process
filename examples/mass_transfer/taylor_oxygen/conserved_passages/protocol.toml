@@ -28,6 +28,7 @@ long = "exact24x3-matched-ooytaie1"
 original_step_long = "exact24x1-sw_6m_ji"
 wetgas_long = "exact24x1-matched-wet-gas-ov81pw5r"
 wetgas_fine = "exact32x1-matched-wet-gas-8nqu55dz"
+wetgas_fine_fixed_physical_width = "exact32x1-matched-wet-gas-width5.333-nuboy6yl"
 unmatched_trial = "exact32x3-w4kbtzhl"
 
 [wall_controls_32]
@@ -67,7 +68,7 @@ gas24 = "exact24x1-matched-gas-sm182b0b"
 gas32 = "exact32x3-matched-gas-g69nye74"
 
 [oxygen_studies]
-tags = ["coarse3", "matched6", "base6", "coarse12", "matched16", "base24", "long12", "long96", "originalstep96", "wetgas3", "wetgas12", "wetgas24", "wetgas96", "wetgasfine6"]
+tags = ["coarse3", "matched6", "base6", "coarse12", "matched16", "base24", "long12", "long96", "originalstep96", "wetgas3", "wetgas12", "wetgas24", "wetgas96"]
 long_record = "wetgas96"
 original_liquid_marker = "originalstep96"
 step_sensitivity = "long96"
@@ -79,3 +80,14 @@ comparison = "The 96-passage runs preserve the original applied fully liquid wal
 wet_gas_long_step = "exact24x3-matched-wet-gas-xh3f46ee"
 wet_gas_original_step = "exact24x1-matched-wet-gas-cust7z5f"
 comparison = "Retain the original fixed liquid wall, fluid properties and density field. Compare transporting the gas indicator versus the original liquid indicator. Classify detached gas and isolated liquid separately, and check the original speed limit."
+
+[mesh_oxygen_check]
+four_cell_width_study = "wetgasfine6"
+fixed_physical_width_study = "wetgaswidth6"
+original_grid_cells = 24
+finer_grid_cells = 32
+original_width_cells = 4
+finer_width_cells_at_fixed_physical_width = 5.333333333333333
+fresh_exposure_native_passage = 2
+reference = "At four cells of diffuse thickness the 32-cell flow has exterior folds during six passages. The second measured passage lies wholly between folds on both meshes. Start fresh oxygen in that separate paired comparison and use the same 28 by 36 scalar discretization, time step and seed. The 24-cell primary calculation retains all oxygen from its original start."
+width_control = "Repeat six passages at 32 cells with physical diffuse thickness W/H=4/24, holding Re, Ca, diffusivity, physical phase mobility, driving and wall condition fixed. Compare against the four-cell-width control and measure all folds before accepting a full-passage oxygen calculation."

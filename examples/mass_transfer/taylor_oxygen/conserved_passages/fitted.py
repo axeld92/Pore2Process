@@ -9,6 +9,33 @@ from ..passage import grid
 from ..passage.pockets import isolate
 from ..repeated_passages.prepare import principal_motion
 from ..whole_bubble.surface import Frame, Timeline, unit
+from .diagnostics import largest_phase_mask
+
+
+def exterior_liquid(frame):
+    """Trace only the surface bordering the connected slug, preserving its native interpolation."""
+    import pyvista as pv
+
+    phi=frame.phi
+    image=pv.ImageData(dimensions=phi.shape)
+    image.point_data['phase']=phi.ravel(order='F')
+    exterior=largest_phase_mask(image,phi.shape,gas=False)
+    if not (exterior[0].all() and exterior[-1].all()):
+        raise ValueError('The periodic cross-sections bounding the centred bubble must lie in the liquid slug')
+    enclosed=(phi>.5)&~exterior
+    nodes=np.argwhere(enclosed)
+    if len(nodes):
+        # Two nodes in a common trilinear interpolation cell differ by at most one on each axis.
+        offsets=np.array(list(product((-1,0,1),repeat=3)))
+        adjacent=nodes[:,None]+offsets
+        adjacent[...,0]%=phi.shape[0]
+        adjacent[...,1:]=np.clip(adjacent[...,1:],0,np.array(phi.shape[1:])-1)
+        if exterior[tuple(adjacent.transpose(2,0,1))].any():
+            raise ValueError('An enclosed liquid node shares an interpolation cell with the exterior liquid')
+        # Reflect only the enclosed liquid values across the half-phase threshold for ray tracing.
+        # The measured gradient, velocity and cross-section are retained, as are all exterior stencils.
+        frame.phi=np.where(enclosed,1.-phi,phi)
+    return exterior,len(nodes)
 
 
 class LiquidVelocity:
@@ -86,14 +113,14 @@ class LiquidVelocity:
         return velocity
 
 
-def physical_faces(frame,velocity,ub,box,g,gt,edges):
+def physical_faces(frame,velocity,ub,box,g,gt,edges,audit_rays=False):
     mid=box.edge_mid
     g,gt=(a[box.edges].mean(1) for a in (g,gt))
     lam=np.cbrt(g)
     timeline=Timeline(np.array([0.,1.]),[frame,frame])
     # Measure each edge's native intersection on its own ray. Faceting and the
     # sharp-volume normalization can shift the fitted interface inside or outside it.
-    surface=timeline.radial(0.,unit(mid))
+    surface=timeline.radial(0.,unit(mid),audit=audit_rays)
     _,normal,_=timeline.at(0.,surface,'normal')
     mismatch=((mid*(gt/(3*lam**2))[:,None]-velocity(surface,ub))*normal).sum(1)
     radii=np.cbrt(g[:,None]+(1-g[:,None])*edges)
@@ -115,6 +142,7 @@ def physical_faces(frame,velocity,ub,box,g,gt,edges):
 
 def moving(source,output,m,nr,stride=1):
     history=read_json(source/'passage.json')
+    exterior_only=history.get('flow',{}).get('phase_setup')=='wet-gas'
     rows=history['frames'][::stride]
     if rows[-1]!=history['frames'][-1]: rows=rows+[history['frames'][-1]]
     n=history['n']
@@ -130,8 +158,10 @@ def moving(source,output,m,nr,stride=1):
         if sha(path)!=row['sha256']: raise ValueError('A native velocity snapshot changed')
         frame=Frame(path,n,centres[i],speed[i])
         stats=isolate(frame)
+        if exterior_only:
+            _,stats['enclosed_liquid_cells']=exterior_liquid(frame)
         pockets.append(dict(t_star=times[i],**stats))
-        radii.append(grid.directions(frame,box,i==0))
+        radii.append(grid.directions(frame,box,exterior_only or i==0))
         limits.append(Timeline(np.array([0.,1.]),[frame,frame]).body_cut(0.,.90))
     gas=np.array([box.base@g[box.corners].mean(1) for g in radii])
     start,end=history['start_star'],history['end_star']
@@ -147,9 +177,15 @@ def moving(source,output,m,nr,stride=1):
     previous=None
     for i,row in enumerate(rows):
         frame=Frame(source/row['file'],n,centres[i],speed[i])
-        velocity=LiquidVelocity(frame,frame.phi>.5)
+        native_liquid=frame.phi>.5
         if pockets[i]['secondary_gas_cells']: isolate(frame)
-        current=physical_faces(frame,velocity,speed[i],box,radii[i],derivative[i],edges)
+        if exterior_only:
+            exterior,count=exterior_liquid(frame)
+            if count!=pockets[i]['enclosed_liquid_cells']:
+                raise ValueError('The surface and its velocity donors have different enclosed liquid')
+            native_liquid &= exterior
+        velocity=LiquidVelocity(frame,native_liquid)
+        current=physical_faces(frame,velocity,speed[i],box,radii[i],derivative[i],edges,audit_rays=exterior_only)
         donors.append(dict(samples=velocity.samples,extended=velocity.extended,max_nearest_cells=velocity.max_nearest,
                            max_fourth_cells=velocity.max_fourth))
         if i:
@@ -158,7 +194,9 @@ def moving(source,output,m,nr,stride=1):
         previous=current
     (output/'grid.txt').write_text(f'{m} {nr} {len(times)} {start:.17g} {end:.17g}\n'+
              ' '.join(map(str,edges))+'\n'+' '.join(map(str,times))+'\n')
-    write_json(output/'geometry.json',dict(n=n,m=m,nr=nr,stride=stride,start_star=start,end_star=end,
+    exterior_checks=dict(exterior_liquid_only=True,audited_node_rays_per_frame=len(box.nodes),
+                         audited_edge_rays_per_frame=len(box.edge_mid)) if exterior_only else {}
+    write_json(output/'geometry.json',dict(n=n,m=m,nr=nr,stride=stride,start_star=start,end_star=end,**exterior_checks,
         liquid_fraction=1-reference/4,frame_count=len(rows),secondary_contours=pockets,
         gas_volume_H3_range=[gas.min(),gas.max()],maximum_radial_rescale_fraction=np.max(abs(np.cbrt(reference/gas)-1)),
         maximum_relative_area_difference=np.max(abs(areas/[r['main_area_H2'] for r in pockets]-1)),

@@ -23,16 +23,20 @@ def replace_once(source, old, new):
     return source.replace(old, new)
 
 
-def build_directory(matched,mobility,marker='inherited'):
+def build_directory(matched,mobility,marker='inherited',width_cells=None):
     if not np.isfinite(mobility) or mobility<=0.: raise ValueError('Phase mobility must be positive')
     root=BUILD/'matched' if matched else BUILD
     root=root if mobility==1. else root/'variable_mobility'
+    if width_cells is not None:
+        if not np.isfinite(width_cells) or width_cells<=0.:
+            raise ValueError('Interface width must be positive and finite')
+        root=root/'variable_width'
     if marker=='wet-gas': return root/'wet_gas'
     return root if marker=='inherited' else root/'wetting_probe'
 
 
-def build(matched=False,mobility=1.,marker='inherited'):
-    directory=build_directory(matched,mobility,marker)
+def build(matched=False,mobility=1.,marker='inherited',width_cells=None):
+    directory=build_directory(matched,mobility,marker,width_cells)
     previous = observer.BUILD/'build.json'
     if not previous.exists():
         observer.build()
@@ -92,10 +96,15 @@ def build(matched=False,mobility=1.,marker='inherited'):
     if mobility!=1.:
         main=replace_once(main,'argc != 8','argc != 9')
         main=replace_once(main,'    carrier::run(grid);','    carrier::Config::phaseMobility=std::stod(argv[8]);\n    carrier::run(grid);')
+    arguments=8+int(mobility!=1.)
+    if width_cells is not None:
+        main=replace_once(main,f'argc != {arguments}',f'argc != {arguments+1}')
+        main=replace_once(main,'    carrier::run(grid);',f'    grid.width=std::stod(argv[{arguments}]);\n    carrier::run(grid);')
+        arguments+=1
     extra={}
     if marker!='inherited':
         from . import wetting
-        header,main=wetting.attach(header,main,directory,8+int(mobility!=1.))
+        header,main=wetting.attach(header,main,directory,arguments)
         extra=dict(marker=sha(HERE/'phase_marker.h'),wetting=sha(HERE/'wetting.py'),
                    effective_ledger=sha(directory/'phase_budget.h'),measured_meridian=sha(directory/'moving_observer.h'))
     (directory/'observed_carrier.h').write_text(header)
@@ -113,11 +122,11 @@ def build(matched=False,mobility=1.,marker='inherited'):
     subprocess.run(link, check=True)
     write_json(directory/'build.json', dict(binary=sha(program),original_header=sha(source),
                generated_header=sha(directory/'observed_carrier.h'),diagnostic=sha(HERE/'phase_budget.h'),
-               builder=sha(Path(__file__)),vendor=vendor,**extra))
+               builder=sha(Path(__file__)),main_sha256=sha(directory/'main.cpp'),vendor=vendor,**extra))
 
 
-def launch(n,steps,every,mode,threads,audit,snapshots=(),scale=1,passages=0,matched=False,mobility=1.,marker='inherited'):
-    directory=build_directory(matched,mobility,marker)
+def launch(n,steps,every,mode,threads,audit,snapshots=(),scale=1,passages=0,matched=False,mobility=1.,marker='inherited',width_cells=None):
+    directory=build_directory(matched,mobility,marker,width_cells)
     program=directory/PROGRAM.name
     stamp=read_json(directory/'build.json')
     if stamp['binary']!=sha(program) or stamp['diagnostic']!=sha(HERE/'phase_budget.h'):
@@ -129,15 +138,18 @@ def launch(n,steps,every,mode,threads,audit,snapshots=(),scale=1,passages=0,matc
         raise ValueError('Unknown wall condition or unsupported time step')
     suffix=('-matched' if matched else '')+(f'-mob{mobility:g}' if mobility!=1. else '')
     if marker!='inherited': suffix+='-'+marker
+    if width_cells is not None: suffix+=f'-width{width_cells:.4g}'
     folder=Path(mkdtemp(prefix=f'{mode}{n}x{scale}{suffix}-',dir=OUT))
     snapshots=np.unique(np.asarray(snapshots,dtype=int))
     (folder/'observe.txt').write_text(''.join(f'{i}\n' for i in snapshots))
     args=[str(n),str(steps),str(every),mode,str(audit),str(scale),str(passages)]
     if mobility!=1.: args.append(str(mobility))
+    if width_cells is not None: args.append(str(width_cells))
     if marker!='inherited': args.append(marker)
     write_json(folder/'command.json',dict(n=n,mode=mode,steps=steps,threads=threads,audit_every=audit,
                time_step_scale=scale,requested_passages=passages,lattice_nu=.045*scale,
                lattice_reference_speed=.36*scale/n,phase_tau=.5+.3*scale*mobility,phase_mobility_ratio=mobility,
+               interface_width_cells=4. if width_cells is None else width_cells,
                snapshots=snapshots.tolist(),arguments=args,native=stamp,matched_forcing_response=matched,phase_setup=marker))
     print(folder,flush=True)
     try:
@@ -151,7 +163,7 @@ def launch(n,steps,every,mode,threads,audit,snapshots=(),scale=1,passages=0,matc
     return folder
 
 
-def flow(n,passages,threads,mode='exact',scale=1,matched=False,mobility=1.,marker='inherited'):
+def flow(n,passages,threads,mode='exact',scale=1,matched=False,mobility=1.,marker='inherited',width_cells=None):
     if passages<2: raise ValueError('Use at least two passages')
     time_step=.36*scale/n**2
     # Resolve the startup as in the earlier case. Continue sampling the evolving
@@ -161,7 +173,7 @@ def flow(n,passages,threads,mode='exact',scale=1,matched=False,mobility=1.,marke
                           np.arange(9.875,32.,.5),np.arange(32.375,end+1,1.)])
     ticks=np.rint(times/time_step).astype(int)
     return launch(n,int(ticks[-1]),round(.05/time_step),mode,threads,round(1.0/time_step),ticks,
-                  scale=scale,passages=passages,matched=matched,mobility=mobility,marker=marker)
+                  scale=scale,passages=passages,matched=matched,mobility=mobility,marker=marker,width_cells=width_cells)
 
 
 if __name__=='__main__':
@@ -175,14 +187,15 @@ if __name__=='__main__':
     p.add_argument('--mode',choices=['original','phase_only','momentum_only','exact'],default='exact')
     p.add_argument('--scale',type=int,default=1)
     p.add_argument('--mobility',type=float,default=1.,help='Ratio to the original numerical Allen–Cahn mobility')
+    p.add_argument('--interface-width-cells',type=float,help='Diffuse interface width in lattice cells for the variable-width build')
     p.add_argument('--phase-setup',choices=['inherited','probe','stock-angle','liquid','gas','wet-gas'],default='inherited',
                    help='Probe the inherited wall or explicitly apply the 60-degree liquid-side angle and select the transported phase')
     p.add_argument('--match-force',action='store_true',help='Retain the original stock TRT/Liang force response at a changed time step')
     p.add_argument('--passages',type=int,default=24)
     a=p.parse_args()
     if a.action=='build':
-        build(a.match_force,a.mobility,a.phase_setup)
+        build(a.match_force,a.mobility,a.phase_setup,a.interface_width_cells)
     elif a.action=='audit':
-        launch(a.n,a.steps,a.every,a.mode,a.threads,a.every,a.snapshots,scale=a.scale,matched=a.match_force,mobility=a.mobility,marker=a.phase_setup)
+        launch(a.n,a.steps,a.every,a.mode,a.threads,a.every,a.snapshots,scale=a.scale,matched=a.match_force,mobility=a.mobility,marker=a.phase_setup,width_cells=a.interface_width_cells)
     else:
-        flow(a.n,a.passages,a.threads,a.mode,a.scale,a.match_force,a.mobility,a.phase_setup)
+        flow(a.n,a.passages,a.threads,a.mode,a.scale,a.match_force,a.mobility,a.phase_setup,a.interface_width_cells)

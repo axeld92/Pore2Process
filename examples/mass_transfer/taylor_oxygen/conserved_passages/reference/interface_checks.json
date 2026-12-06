@@ -675,6 +675,26 @@
       "max_isolated_liquid_cells": 472,
       "frames_with_detached_gas": 0,
       "frames_with_isolated_liquid": 65
+    },
+    "wetgas12-topology": {
+      "flow": "exact24x1-matched-wet-gas-ov81pw5r",
+      "n": 24,
+      "frames": 172,
+      "passages": 12,
+      "max_detached_gas_cells": 0,
+      "max_isolated_liquid_cells": 8,
+      "frames_with_detached_gas": 0,
+      "frames_with_isolated_liquid": 122
+    },
+    "wetgasfine-topology": {
+      "flow": "exact32x1-matched-wet-gas-8nqu55dz",
+      "n": 32,
+      "frames": 126,
+      "passages": 6,
+      "max_detached_gas_cells": 60,
+      "max_isolated_liquid_cells": 448,
+      "frames_with_detached_gas": 1,
+      "frames_with_isolated_liquid": 122
     }
   },
   "pockets": {
@@ -764,6 +784,243 @@
         "se": 0.00043922595846675953,
         "halfwidth": 0.0009667298165123646
       }
+    }
+  },
+  "exterior_surface_checks": {
+    "fine_flow_domains": {
+      "wetgasfine6": {
+        "native_flow": "exact32x1-matched-wet-gas-8nqu55dz",
+        "n": 32,
+        "m": 28,
+        "passages": 6,
+        "native_series_sha256": "20eb7175d613f28a6279ece6ebeacfd4bca3ea45455cb7ca20e0b0b491127dce",
+        "frames": 130,
+        "max_detached_gas_cells": 60,
+        "max_enclosed_liquid_cells": 448,
+        "initial": {
+          "raw_node_crossings": {
+            "rays": 14114,
+            "multiple": 797,
+            "missing": 0,
+            "maximum": 3
+          },
+          "exterior_node_crossings": {
+            "rays": 14114,
+            "multiple": 0,
+            "missing": 0,
+            "maximum": 1
+          }
+        },
+        "maximum_back_facing_fraction_of_area": 0.02680900813419045,
+        "frames_with_folds_or_ambiguous_geometry": [
+          {
+            "step": 14578,
+            "time_H_over_U": 5.125078125,
+            "back_facing_fraction_of_area": 0.009741105657377045,
+            "node_crossings": {
+              "rays": 14114,
+              "multiple": 101,
+              "missing": 0,
+              "maximum": 3
+            },
+            "edge_crossings": {
+              "rays": 28224,
+              "multiple": 216,
+              "missing": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "step": 57956,
+            "time_H_over_U": 20.37515625,
+            "back_facing_fraction_of_area": 0.011160639531192024,
+            "node_crossings": {
+              "rays": 14114,
+              "multiple": 118,
+              "missing": 0,
+              "maximum": 3
+            },
+            "edge_crossings": {
+              "rays": 28224,
+              "multiple": 232,
+              "missing": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "step": 77867,
+            "time_H_over_U": 27.3751171875,
+            "back_facing_fraction_of_area": 0.02566722094535863,
+            "node_crossings": {
+              "rays": 14114,
+              "multiple": 479,
+              "missing": 0,
+              "maximum": 3
+            },
+            "edge_crossings": {
+              "rays": 28224,
+              "multiple": 961,
+              "missing": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "step": 87822,
+            "time_H_over_U": 30.874921875,
+            "back_facing_fraction_of_area": 0.017665388266805495,
+            "node_crossings": {
+              "rays": 14114,
+              "multiple": 259,
+              "missing": 0,
+              "maximum": 3
+            },
+            "edge_crossings": {
+              "rays": 28224,
+              "multiple": 518,
+              "missing": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "step": 97778,
+            "time_H_over_U": 34.375078125,
+            "back_facing_fraction_of_area": 0.001793648925187021,
+            "node_crossings": {
+              "rays": 14114,
+              "multiple": 4,
+              "missing": 0,
+              "maximum": 3
+            },
+            "edge_crossings": {
+              "rays": 28224,
+              "multiple": 10,
+              "missing": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "step": 106311,
+            "time_H_over_U": 37.3749609375,
+            "back_facing_fraction_of_area": 0.02680900813419045,
+            "node_crossings": {
+              "rays": 14114,
+              "multiple": 620,
+              "missing": 0,
+              "maximum": 3
+            },
+            "edge_crossings": {
+              "rays": 28224,
+              "multiple": 1232,
+              "missing": 0,
+              "maximum": 3
+            }
+          }
+        ]
+      }
+    },
+    "matched_fresh_passage": {
+      "native_passage": 2,
+      "oxygen_initial_condition": "Fresh oxygen-free liquid at the preceding measured crossing",
+      "angular_resolution": 28,
+      "radial_cells": 36,
+      "dt_us": 4.0,
+      "paired_seed": 627130,
+      "first": {
+        "n": 24,
+        "native_flow": "exact24x1-matched-wet-gas-ov81pw5r",
+        "crossings_H_over_U": [
+          9.269581002418878,
+          16.712276891765672
+        ],
+        "exposure_ms": 5.954156711477435,
+        "liquid_fraction": 0.786590127401551,
+        "kLa_cell_s_inv": {
+          "mean": 3.069501190726462,
+          "se": 0.03569024648640311,
+          "halfwidth": 0.07470054440380326
+        },
+        "final_saturation": {
+          "mean": 0.022966306585865022,
+          "se": 0.00026384212906305123,
+          "halfwidth": 0.0005522279226952673
+        },
+        "zero_diffusion_hits": 0,
+        "zero_diffusion_paths": 194400,
+        "oxygen_paths": 940800,
+        "grid": "grid-window-wetgas24-passage2",
+        "gas_cells_outside_main_in_exposure": 0,
+        "native_series_sha256": "dcf87274b50185e719851a3c3124610a9a1318c82db0305755d14470acdcc28f",
+        "geometry_sha256": "431b6a6e63aa9e6f774006e8f0de87953b71f1253315f43962f484c0401c460c",
+        "runs": {
+          "forward": "forward24-p1-xnr6_9ip",
+          "nodiff": "nodiff24-p1-gffkvwpi"
+        },
+        "solver_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398"
+      },
+      "second": {
+        "n": 32,
+        "native_flow": "exact32x1-matched-wet-gas-8nqu55dz",
+        "crossings_H_over_U": [
+          9.247028443028674,
+          16.655421988488804
+        ],
+        "exposure_ms": 5.926714836368104,
+        "liquid_fraction": 0.7872068441386484,
+        "kLa_cell_s_inv": {
+          "mean": 3.0295724106722415,
+          "se": 0.029508383052143178,
+          "halfwidth": 0.061761755534830085
+        },
+        "final_saturation": {
+          "mean": 0.022550396235631914,
+          "se": 0.0002172858932306592,
+          "halfwidth": 0.00045478460121536483
+        },
+        "zero_diffusion_hits": 0,
+        "zero_diffusion_paths": 194400,
+        "oxygen_paths": 940800,
+        "grid": "grid-window-wetgasfine6-passage2",
+        "gas_cells_outside_main_in_exposure": 0,
+        "native_series_sha256": "20eb7175d613f28a6279ece6ebeacfd4bca3ea45455cb7ca20e0b0b491127dce",
+        "geometry_sha256": "e39409437edd5b12d8f738ea1f9844be38925e06a94bc7e3561e41bdadc277bb",
+        "runs": {
+          "forward": "forward32-p1-5kzdmv56",
+          "nodiff": "nodiff32-p1-2afcbj01"
+        },
+        "solver_sha256": "62f887ab827e7ed2a42b8b2c5bdfbf906d76c07ce5ccc03e8e0ab422b345f398"
+      },
+      "paired_rate_difference_s_inv": {
+        "mean": -0.039928780054220625,
+        "se": 0.03400787998597698,
+        "halfwidth": 0.07117931085008065
+      }
+    },
+    "original_width_replay": {
+      "original": "exact32x1-matched-wet-gas-8nqu55dz",
+      "run": "exact32x1-matched-wet-gas-width4-dd5_5v7s",
+      "requested_width_cells": 4.0,
+      "native_sha256_at_steps": {
+        "5244": "fbe3c8a769ff722064c672db7cfbbd1f7861d72a82a7324054fe79b78f548e5a",
+        "5333": "892e7ac7241e0fc9cd8d0528ee9774a9f5c4ca35ac58f52755133a20591b2949"
+      }
+    },
+    "exterior_replay_through_24": {
+      "passages": 24,
+      "n": 24,
+      "frames": 265,
+      "original_grid": "grid-wetgas24",
+      "exterior_grid": "grid-wetgas24-exterior",
+      "original_geometry_sha256": "cd9041851bd298fc16a09769a9840374c0e9e264ac6c9e9ca5c161dc13572be2",
+      "exterior_geometry_sha256": "7a858f5a36995dcfd16e1454a7c1736ae572e20480973fe61f27759c1bcdbbbc",
+      "gas_coefficients_identical": true,
+      "flow_intervals": 264,
+      "byte_identical_flow_intervals": 264,
+      "changed_fields": [],
+      "maximum_absolute_change_in_wall_scaled_radius": 0.0,
+      "maximum_relative_l2_flow_difference": 0.0,
+      "max_enclosed_liquid_cells": 8,
+      "node_rays_per_frame": 8714,
+      "edge_rays_per_frame": 17424
     }
   }
 }

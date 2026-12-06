@@ -36,7 +36,7 @@ def draw(report,filename):
         y=[g['kLa_cell_s_inv']['mean'] for g in groups]
         e=[g['kLa_cell_s_inv']['halfwidth'] for g in groups]
         rates.errorbar(x,y,e,color=color,fmt=shape+'-',lw=1.3,ms=3.5,capsize=2,label=label)
-    surface.set(title='Interface area outside the main contour',xlabel='Complete passages',ylabel='Share of native interface area (%)')
+    surface.set(title='Area of smaller phase interfaces',xlabel='Complete passages',ylabel='Share of total interface area (%)')
     rates.set(title='Uptake through the connected bubble',xlabel='Passage at centre of averaging window',
               ylabel=r'$k_La$ per total volume (s⁻¹)')
     late=long['runs']['forward']['result']['late']

@@ -75,6 +75,27 @@ def test_empty_wet_stencil_uses_native_liquid_even_across_periodic_seam():
     assert 1.<sample.max_nearest<sample.max_fourth<2
 
 
+def test_exterior_liquid_preserves_the_native_surface_and_its_velocity_donors():
+    from types import SimpleNamespace
+    from examples.mass_transfer.taylor_oxygen.conserved_passages.fitted import exterior_liquid
+
+    phase=np.full((32,16,16),.86)
+    phase[6:26,3:13,3:13]=.16
+    phase[16,8,8]=.91
+    frame=SimpleNamespace(phi=phase)
+    outside,enclosed=exterior_liquid(frame)
+    assert enclosed==1 and not outside[16,8,8]
+    assert frame.phi[16,8,8]==pytest.approx(.09)
+    assert np.count_nonzero(frame.phi!=phase)==1
+    assert np.all(frame.phi[outside]==phase[outside])
+    assert phase[16,8,8]==.91
+
+    # An exterior finger touches the internal region diagonally in an interpolation cell.
+    phase[17:,9,8]=.86
+    with pytest.raises(ValueError,match='shares an interpolation cell'):
+        exterior_liquid(SimpleNamespace(phi=phase))
+
+
 def test_native_wall_controls_isolate_the_leak_in_the_phase_wall():
     record=read_json(series.native.HERE/'reference/wall_controls.json')
     for n,cases in record.items():
@@ -171,3 +192,28 @@ def test_whole_exterior_gas_interface_has_no_false_transfer_in_three_passage_con
     assert controls['secondary_phases']['wetgas-base3-topology']['max_detached_gas_cells']==0
     assert controls['secondary_phases']['coarse3-topology']['max_detached_gas_cells']>0
     assert max(controls['initial_state']['public_initial_field_max_difference'])<2e-15
+
+
+def test_exterior_replay_and_matched_passage_distinguish_a_folding_fine_grid():
+    results=read_json(series.native.HERE/'reference/interface_checks.json')['exterior_surface_checks']
+    replay=results['exterior_replay_through_24']
+    assert replay['passages']==24 and replay['gas_coefficients_identical']
+    assert replay['byte_identical_flow_intervals']==replay['flow_intervals']==replay['frames']-1
+    assert replay['changed_fields']==[]
+    domain=results['fine_flow_domains']['wetgasfine6']
+    assert domain['initial']['raw_node_crossings']['multiple']>0
+    assert domain['initial']['exterior_node_crossings']['multiple']==0
+    folds=domain['frames_with_folds_or_ambiguous_geometry']
+    assert folds and all(f['node_crossings']['multiple'] and f['edge_crossings']['multiple'] for f in folds)
+    window=results['matched_fresh_passage']
+    assert window['native_passage']==2
+    first,second=window['first'],window['second']
+    assert [first['n'],second['n']]==[24,32]
+    low,high=second['crossings_H_over_U']
+    assert not any(low<=f['time_H_over_U']<=high for f in folds)
+    for run in (first,second):
+        assert run['gas_cells_outside_main_in_exposure']==run['zero_diffusion_hits']==0
+        assert run['zero_diffusion_paths']>100_000
+    measured=second['kLa_cell_s_inv']['mean']-first['kLa_cell_s_inv']['mean']
+    diff=window['paired_rate_difference_s_inv']
+    assert measured==pytest.approx(diff['mean']) and abs(measured)<diff['halfwidth']

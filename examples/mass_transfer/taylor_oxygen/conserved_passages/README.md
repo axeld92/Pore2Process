@@ -34,6 +34,12 @@ The independent backward calculation samples the oxygen already present in the l
 
 The native gas inventory and the volume enclosed by the connected half-phase contour are separate measurements. We measure the connected volume, area, wall clearance and detached area on the original three-dimensional fields. For the oxygen calculation, the conservative liquid grid follows the measured shape and keeps the connected bubble at its initial sharp volume. We record this radial correction independently of native gas conservation. Face velocities use native cells with $\phi>0.5$. When an interpolation stencil contains no liquid, its four closest actual liquid nodes provide an inverse-distance-squared average. Each frame records how often that extension was necessary and the distance to the nearest and fourth donors. [Native geometry measurements](diagnostics.py) · [Oxygen grid](fitted.py)
 
+## First 24 passages with the corrected bubble
+
+After 142.9 ms, the same liquid reached **28.74 ± 0.19% of oxygen saturation**. On the 24-cell flow grid, the total-volume $k_La$ was **1.819 ± 0.027**, **1.724 ± 0.030** and **1.667 ± 0.035 s⁻¹** over passages 7–12, 13–18 and 19–24. The intervals describe sampling uncertainty. The decline between the first and last of these blocks was 8.36%, with a simultaneous 95% interval from 5.75% to 10.98%. This interval crosses the 10% settling threshold. [Calculation and criterion](protocol.toml)
+
+The maximum change in native gas inventory through passage 24 was $7.08\times10^{-9}$%. The volume enclosed by the measured half-phase surface increased by 0.73%. Following the bubble on the oxygen grid required a radial adjustment of at most 0.245%. All 265 native fields used for this exposure, including the fields bracketing its endpoints, had a single exterior gas region. [Flow and interface measurements](diagnostics.py) · [Liquid velocity and surface reconstruction](fitted.py)
+
 ## Time-step comparison
 
 At 24 cells across the channel, a threefold increase in the native flow time step changed the uptake in passages 10–12 from $1.79 \pm 0.05$ to $2.26 \pm 0.06$ s⁻¹ using the original liquid indicator. On the 32-cell grid the longer step gave $2.24 \pm 0.06$, $2.18 \pm 0.07$ and $2.22 \pm 0.06$ s⁻¹ over passages 5–8, 9–12 and 13–16. At this time step those three blocks met the ±10% settling criterion. At 32 cells the time-step change altered the six-passage mean bubble speed by 0.08% and the mean native liquid axial speed by 3.3%. Agreement of mean speeds alone was insufficient to establish convergence of the mass-transfer result. [Comparison protocol](protocol.toml)
@@ -45,6 +51,14 @@ With the original liquid phase indicator, small disconnected gas pockets appeare
 We repeated the calculation with OpenLB transporting the gas fraction. The two formulations have the same initial density, velocity, surface force and fully liquid wall value. In an incompressible liquid, the conservative equations for a fraction and its complement are equivalent. In a discrete velocity field, they differ by the local velocity divergence. We therefore checked both the gas in the slug and the liquid inside the main bubble. [Phase implementation](wetting.py) · [Measured topology and initial fields](reference/interface_checks.json)
 
 At the original time step, all 97 sampled exposure frames in the three-passage check had one connected exterior gas region. At most eight native liquid cells were isolated inside the bubble. The connected sharp gas volume varied from 0.8481 to 0.8544 $H^3$. Including every exterior gas contour gave $2.6082 \pm 0.0801$ s⁻¹, compared with $2.6087 \pm 0.0800$ s⁻¹ at the main bubble. The zero-diffusivity control produced zero hits in 288,000 liquid quadrature trajectories. These sampling intervals are 95% intervals over independent replicas. At three times the flow time step, the same gas indicator developed up to 472 isolated liquid cells over the first passage and exceeded the native speed limit during the second. [Three-passage comparison and failed larger-step control](reference/interface_checks.json)
+
+## Oxygen on the finer flow grid
+
+The oxygen mesh follows the surface touching the connected liquid slug. An isolated liquid pocket inside the bubble can create extra crossings on a line drawn from the bubble centre. We identify such pockets by native cell connectivity. Before tracing the exterior, we verify that each enclosed liquid node lies outside every interpolation cell containing exterior liquid. This preserves the measured exterior phase values and gradients. Velocity interpolation uses the connected native liquid donors. Rebuilding the 24-cell case this way reproduced the bubble geometry and every one of the 264 liquid flow intervals through passage 24 byte for byte. [Exterior reconstruction](fitted.py) · [Field comparison](mesh_check.py)
+
+With four native cells across the diffuse interface, the 32-cell case also developed folds in the **outer** nose. Six of the 130 sampled fields had multiple exterior intersections along some of the oxygen mesh lines. At the most folded snapshot, 2.68% of the exterior surface area faced back towards the bubble centre. The six-passage sequence requires a mesh that can follow several crossings on one line. [Surface check and conditions](protocol.toml)
+
+The entire second passage lay between folds. In a separate comparison, both grids started that passage with oxygen-free liquid and used the same oxygen discretization. Over 5.95 and 5.93 ms the 24- and 32-cell flow grids gave **3.070 ± 0.075** and **3.030 ± 0.062 s⁻¹**, respectively. The paired difference was **−0.040 ± 0.071 s⁻¹**. With molecular diffusion set to zero, all 194,400 trajectories on each grid stayed on the liquid side. This fresh-exposure comparison checks early uptake across grids. The main 96-passage calculation starts oxygen exposure only once. [Measured folds, flow-field comparisons and paired uptake](reference/interface_checks.json) · [Paired passage calculation](mesh_check.py)
 
 ## Wall wetting and the range of the oxygen model
 
@@ -76,7 +90,22 @@ python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_D
 python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" wetgas 96
 ```
 
-The six-passage spatial check uses the same gas indicator with `--n 32 --passages 6` and study label `wetgasfine`. To repeat the liquid-indicator comparison, omit `--phase-setup wet-gas`. Use `--n 24 --scale 1` and study label `originalstep` for the original time step. At three times the flow step, first run `native build --match-force`, then pass `--n 24 --scale 3 --match-force` and use study label `long`. Each 96-passage forward solution starts from one oxygen-free liquid and keeps the trajectory history throughout the exposure.
+For the original four-cell diffuse interface, repeat the gas-indicator flow with `--n 32 --passages 6` and set `FINE_FLOW` to that native output directory. The commands below check its outer surface and solve the matched second passage on both grids.
+
+```sh
+PASSAGE_RESULTS=results/mass_transfer/taylor_oxygen/conserved_passages
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.series catalogue \
+    "$FINE_FLOW" "$PASSAGE_RESULTS/series-wetgasfine6" --passages 6
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.mesh_check audit \
+    "$PASSAGE_RESULTS/series-wetgasfine6" "$PASSAGE_RESULTS/wetgasfine6-exterior.json" --m 28
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.mesh_check passage \
+    "$PASSAGE_RESULTS/series-wetgas24" "$PASSAGE_RESULTS/series-wetgasfine6" \
+    "$PASSAGE_RESULTS/wetgas-paired-passage2.json" --index 1
+```
+
+For the comparison at the same physical diffuse thickness, use `--interface-width-cells 5.333333333333333` in both `native build` and the 32-cell `native flow`, alongside `--match-force --phase-setup wet-gas`. The finer case then has the same $W/H=1/6$ as the 24-cell primary. Catalogue the flow as `series-wetgaswidth6` and check its surface with `mesh_check audit`. The study label for six connected-exterior passages on this grid is `wetgaswidth`.
+
+For the original liquid-indicator comparison, use the inherited phase setup. Use `--n 24 --scale 1` and study label `originalstep` for the original time step. At three times the flow step, first run `native build --match-force`, then pass `--n 24 --scale 3 --match-force` and use study label `long`. Each 96-passage forward solution starts from one oxygen-free liquid and keeps the trajectory history throughout the exposure.
 
 The independent scalar-discretization check uses the measured 96-passage native series. From the same repository root, run
 

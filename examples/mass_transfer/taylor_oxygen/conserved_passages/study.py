@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 from pore2process_demo.io import read_json, write_json
 from . import diagnostics, oxygen, series
 
-SEEDS={'base':410000,'coarse':430000,'matched':460000,'long':490000,'wetgas':520000,'originalstep':550000,'wetgasfine':580000}
+SEEDS={'base':410000,'coarse':430000,'matched':460000,'long':490000,'wetgas':520000,'originalstep':550000,
+       'wetgasfine':580000,'wetgaswidth':610000}
 
 def case(source, label, count, only_modes=None):
     source=source.resolve()
