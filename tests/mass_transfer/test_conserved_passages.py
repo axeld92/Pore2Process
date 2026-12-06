@@ -147,6 +147,9 @@ def test_all_contours_without_diffusion_records_zero_gas_hits():
 def test_full_native_replay_closes_the_archived_gas_gain_at_the_walls():
     result=read_json(series.native.HERE/'reference/leak_replay.json')
     assert result['byte_identical']==result['shared_native_fields'] and result['byte_identical']>=150
+    assert len(result['archived_field_sha256_by_step'])==result['shared_native_fields']
+    corrected=result['corrected_at_same_grid_and_step']
+    assert corrected['passages']==10 and corrected['max_relative_change']<2e-11
     assert result['relative_gas_gain']==pytest.approx(.11263508154,rel=1e-9)
     flux=result['integrated_sampled_gains_cells']
     assert flux['bulk']==flux['periodic']==0.

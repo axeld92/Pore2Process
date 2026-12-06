@@ -67,11 +67,12 @@ gas24 = "exact24x1-matched-gas-sm182b0b"
 gas32 = "exact32x3-matched-gas-g69nye74"
 
 [oxygen_studies]
-tags = ["coarse3", "matched6", "base6", "coarse12", "matched16", "base24", "long12", "long96", "originalstep96", "wetgas3", "wetgas12", "wetgas96", "wetgasfine6"]
+tags = ["coarse3", "matched6", "base6", "coarse12", "matched16", "base24", "long12", "long96", "originalstep96", "wetgas3", "wetgas12", "wetgas24", "wetgas96", "wetgasfine6"]
 long_record = "wetgas96"
 original_liquid_marker = "originalstep96"
 step_sensitivity = "long96"
 scalar_refinement_record = "wetgas96"
+interim_24 = "Forward absorption from the same initial state through 24 measured crossings. The independent inventory and zero-diffusivity tests are retained at the 96-passage endpoint."
 comparison = "The 96-passage runs preserve the original applied fully liquid wall. The primary calculation uses the original time step. The first three passages with the gas indicator retained a closed outer contour and no detached external gas in any exposure frame, with at most eight isolated liquid cells. This independent topology check motivates a full 96-passage comparison of the two indicators at the same original time step. The distinct rates at six passages on the two 32-cell time steps motivate keeping both 24-cell time steps through the late 24-passage blocks. A separate 60-degree native run establishes whether the fitted liquid-film grid covers the intended geometry."
 
 [phase_indicator_controls]

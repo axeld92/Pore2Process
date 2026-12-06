@@ -8,6 +8,7 @@ import numpy as np
 from pore2process_demo.io import read_json, sha, write_json
 from ..repeated_passages import publish as previous
 from . import diagnostics, native, wetting
+from . import series as native_series
 
 
 HERE,OUT=native.HERE,native.OUT
@@ -35,14 +36,22 @@ def flow(series,geometry=None):
 
 
 def old_replay(protocol):
-    old_dir=previous.OUT/read_json(previous.HERE/'reference/summary.json')['native_flows']['moving_32']['source_directory']
-    previous_serie=read_json(old_dir/'passage.json')
+    archived=read_json(previous.HERE/'reference/summary.json')['native_flows']['moving_32']
+    old_dir=previous.OUT/archived['source_directory']
+    if (old_dir/'passage.json').exists():
+        if sha(old_dir/'hydro.csv')!=archived['history_sha256']:
+            raise ValueError('The archived native history changed')
+        prior={row['step']:row['sha256'] for row in read_json(old_dir/'passage.json')['frames']}
+    else:
+        compact=read_json(REFERENCE/'leak_replay.json')
+        if compact['archived_history_sha256']!=archived['history_sha256']:
+            raise ValueError('The archived replay and history refer to different runs')
+        prior={int(k):v for k,v in compact['archived_field_sha256_by_step'].items()}
     reproduced=read_json(OUT/'series-original10/passage.json')
     path=OUT/protocol['flows']['original']
     duration=np.array(reproduced['crossings_star'])[[0,-1]]
     interval=duration*reproduced['n']**2/.36
     budget=diagnostics.budget(path,*interval)
-    prior={row['step']:row['sha256'] for row in previous_serie['frames']}
     shared=[r for r in reproduced['frames'] if r['step'] in prior]
     matched=sum(prior[r['step']]==r['native_sha256'] for r in shared)
     if not shared or matched!=len(shared):
@@ -52,7 +61,17 @@ def old_replay(protocol):
     budget.update(shared_native_fields=len(shared),byte_identical=matched,
                   sampled_wall_fraction_of_observed_gain=sampled/measured,
                   alternate_sample_fraction_of_observed_gain=budget['total_integrated_using_alternate_samples_cells']/measured,
-                  archived_history_sha256=sha(old_dir/'hydro.csv'))
+                  archived_field_sha256_by_step={str(r['step']):prior[r['step']] for r in shared},
+                  archived_history_sha256=archived['history_sha256'])
+    if not (OUT/'series-base10').exists():
+        native_series.catalogue(OUT/protocol['flows']['base'],OUT/'series-base10',10)
+    corrected=read_json(OUT/'series-base10/passage.json')
+    gas=corrected['gas_volume_H3_at_crossings']
+    if corrected['n']!=reproduced['n'] or corrected['flow']['time_step_scale']!=1 or corrected['passages']!=10:
+        raise ValueError('The matched ten-passage wall control changed its native grid, step or duration')
+    budget['corrected_at_same_grid_and_step']=dict(flow=corrected['native_flow'],passages=10,
+        max_relative_change=corrected['max_relative_native_phase_volume_drift'],net_relative_change=gas[-1]/gas[0]-1,
+        native_series_sha256=sha(OUT/'series-base10/passage.json'))
     return budget
 
 

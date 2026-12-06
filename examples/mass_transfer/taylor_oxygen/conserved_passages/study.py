@@ -9,7 +9,7 @@ from . import diagnostics, oxygen, series
 
 SEEDS={'base':410000,'coarse':430000,'matched':460000,'long':490000,'wetgas':520000,'originalstep':550000,'wetgasfine':580000}
 
-def case(source, label, count):
+def case(source, label, count, only_modes=None):
     source=source.resolve()
     base=source.parent
     tag=f'{label}{count}'
@@ -40,7 +40,10 @@ def case(source, label, count):
     if count>=24:
         modes+=['nodiff']
     seed_base=SEEDS[label]+count
-    pending=[(i,mode) for i,mode in enumerate(modes) if mode not in summary['runs']]
+    if only_modes is not None and not set(only_modes)<=set(modes):
+        raise ValueError('The requested diagnostic is not part of this passage horizon')
+    pending=[(i,mode) for i,mode in enumerate(modes) if mode not in summary['runs']
+             and (only_modes is None or mode in only_modes)]
     if pending:
         # Each native process reads the same immutable flow and writes its own trajectories.
         # Short horizons share the machine with the carrier. At the long endpoint the
@@ -64,6 +67,8 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('label',choices=[*SEEDS,'original'])
     p.add_argument('counts',nargs='+',type=int)
+    p.add_argument('--modes',nargs='+',choices=['forward','backward','nodiff'],
+                   help='Calculate selected diagnostics at an interim horizon')
     a=p.parse_args()
     for horizon in a.counts:
-        case(a.source,a.label,horizon)
+        case(a.source,a.label,horizon,a.modes)

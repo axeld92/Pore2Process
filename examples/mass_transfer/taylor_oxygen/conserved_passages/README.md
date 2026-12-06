@@ -15,7 +15,7 @@ The generic cuboid intersection in OpenLB 1.9r0 uses a numerical ray search. Mos
 | Phase only | +0.0000000000024% |
 | Both | +0.0000000000041% |
 
-Replaying all ten passages reproduced all 157 archived fields sampled at the same steps, byte for byte. The gas gain was 3,199.10 lattice-cell volumes. Integrating the sampled wall leakage accounted for 99.987% of the measured increase. Repeating that integration with alternate samples gave 99.994%. [Full ten-passage gas budget](reference/leak_replay.json)
+Replaying all ten passages reproduced all 157 archived fields sampled at the same steps, byte for byte. The gas gain was 3,199.10 lattice-cell volumes. Integrating the sampled wall leakage accounted for 99.987% of the measured increase. Repeating that integration with alternate samples gave 99.994%. On the same 32-cell grid and time step, the corrected run changed by $-1.38\times10^{-9}$% over ten passages. [Full ten-passage gas budget](reference/leak_replay.json)
 
 With the original geometry all population discrepancies occurred on wall links. With the analytical phase boundary every audited outgoing population matched its receiver, including at corners and where a wall crosses the periodic seam. [16-cell and 32-cell controls](reference/wall_controls.json)
 
@@ -68,10 +68,12 @@ python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native build -
 python -m examples.mass_transfer.taylor_oxygen.conserved_passages.native flow --n 24 --scale 1 --match-force --phase-setup wet-gas --passages 96 --threads 4
 ```
 
-Each native run prints its results directory. Pass that directory to the study driver. The numbers select complete passage counts from the same continuous flow.
+Each native run prints its results directory. Set `FLOW_DIR` to that directory. The study driver uses the measured bubble crossings to select each exposure. The 24-passage calculation follows oxygen entering the liquid. The 96-passage calculation also measures oxygen already in the liquid and repeats the advection with oxygen diffusivity set to zero. Each exposure starts from the same oxygen-free condition and retains the oxygen throughout its passages.
 
 ```sh
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" wetgas 12 96
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" wetgas 3 12
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" wetgas 24 --modes forward
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.study "$FLOW_DIR" wetgas 96
 ```
 
 The six-passage spatial check uses the same gas indicator with `--n 32 --passages 6` and study label `wetgasfine`. To repeat the liquid-indicator comparison, omit `--phase-setup wet-gas`. Use `--n 24 --scale 1` and study label `originalstep` for the original time step. At three times the flow step, first run `native build --match-force`, then pass `--n 24 --scale 3 --match-force` and use study label `long`. Each 96-passage forward solution starts from one oxygen-free liquid and keeps the trajectory history throughout the exposure.
@@ -79,7 +81,8 @@ The six-passage spatial check uses the same gas indicator with `--n 32 --passage
 The independent scalar-discretization check uses the measured 96-passage native series. From the same repository root, run
 
 ```sh
-python -m examples.mass_transfer.taylor_oxygen.conserved_passages.scalar_check     results/mass_transfer/taylor_oxygen/conserved_passages/series-wetgas96 --count 96
+python -m examples.mass_transfer.taylor_oxygen.conserved_passages.scalar_check \
+    results/mass_transfer/taylor_oxygen/conserved_passages/series-wetgas96 --count 96
 ```
 
 At the original time step, use 24 cells across for the 12-passage check and 32 cells for the 24-passage check. Pass the flow directory to the study driver with `coarse 3 12` or `base 6 24`, respectively. For the equal-step cross-grid check, use `--n 32 --scale 3 --match-force --passages 16` and study label `matched`. These matched runs keep the stock TRT/Liang uniform-liquid acceleration response at its original value. [Uniform-acceleration derivation and control](../moving_film/nose_refinement/README.md)
