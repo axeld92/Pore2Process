@@ -4,13 +4,18 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-from pore2process_demo.io import read_json
+from pore2process_demo.io import read_json, sha
 from .report import REFERENCE
 
 
 def draw(report,filename):
-    fig,axes=plt.subplots(2,2,figsize=(10,7),layout='constrained')
-    gas,surface,rates,blocks=axes.ravel()
+    import pyvista as pv
+
+    fig=plt.figure(figsize=(10.4,9.6),layout='constrained')
+    panels=fig.add_gridspec(4,2,height_ratios=(1,1,.09,.9))
+    gas,surface,rates,blocks=[fig.add_subplot(panels[i,j]) for i in range(2) for j in range(2)]
+    legend=fig.add_subplot(panels[2,:])
+    section=fig.add_subplot(panels[3,:])
     teal,brown='#146883','#a35730'
     bluegray='#657492'
     studies=report['studies']
@@ -50,11 +55,31 @@ def draw(report,filename):
                xticklabels=[f'{i}–{j}' for i,j in late['passage_ranges']],xlim=(-.5,2.5),
                xlabel='Passages in block',ylabel=r'$k_La$ per total volume (s⁻¹)')
     for ax in (surface,rates): ax.set_xticks([0,24,48,72,96])
-    for ax in axes.ravel():
+    for ax in (gas,surface,rates,blocks):
         ax.grid(axis='y',alpha=.20)
         ax.spines[['top','right']].set_visible(False)
         ax.title.set_fontsize(11)
-        ax.legend(frameon=False,fontsize=8)
+    gas.legend(frameon=False,fontsize=8)
+    handles,labels=rates.get_legend_handles_labels()
+    legend.set_axis_off()
+    legend.legend(handles,labels,loc='center',ncol=3,frameon=False,fontsize=8.5)
+    field=REFERENCE/'oxygen_after_96_passages.vti'
+    if sha(field)!=report['oxygen_field']['sha256']:
+        raise ValueError('The plotted oxygen section must come from the reported 96-passage field')
+    mesh=pv.read(field)
+    shape=np.asarray(mesh.dimensions)-1
+    centre=shape[2]//2
+    water,mass=[np.asarray(mesh.cell_data[name]).reshape(shape,order='F')[:,:,centre-1:centre+1].sum(2)
+                for name in ('liquid_volume_over_whole_cell','volume_weighted_oxygen_over_whole_cell')]
+    saturation=np.divide(mass,water,out=np.full_like(mass,np.nan),where=water>0.)
+    x,y=[mesh.origin[d]+np.arange(shape[d]+1)*mesh.spacing[d] for d in (0,1)]
+    cmap=plt.colormaps['viridis'].copy()
+    cmap.set_bad('#e5e5e5')
+    image=section.pcolormesh(x,y,saturation.T,cmap=cmap,vmin=0.,vmax=1.,shading='flat')
+    section.set(aspect='equal',xlabel='Axial distance from bubble centre (µm)',ylabel='Transverse distance (µm)',
+                title=f'Oxygen in the central {2*mesh.spacing[2]:g} µm of the channel after 96 passages')
+    section.title.set_fontsize(11)
+    fig.colorbar(image,ax=section,label='Fraction of oxygen saturation',shrink=.82,pad=.025)
     fig.savefig(filename,dpi=175)
     plt.close(fig)
 

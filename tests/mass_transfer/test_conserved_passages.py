@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from pore2process_demo.io import read_json, write_json
+from pore2process_demo.io import read_json, sha, write_json
 from examples.mass_transfer.taylor_oxygen.conserved_passages import diagnostics, series
 
 
@@ -231,3 +231,90 @@ def test_fixed_physical_width_allows_the_six_passage_grid_comparison():
     assert match['zero_diffusivity_gas_hits']==0 and match['zero_diffusivity_paths']>100_000
     closure=match['finer_independent_inventory']
     assert abs(closure['difference'])<=closure['halfwidth']
+
+
+def test_evolving_96_passage_budget_and_test_for_settling():
+    import tomllib
+
+    here = series.native.HERE
+    protocol = tomllib.loads((here/'protocol.toml').read_text())
+    report = read_json(here/'reference/summary.json')
+    primary_tag = report['long_record']
+    main = report['studies'][primary_tag]
+    flow = main['flow']
+    times = np.asarray(flow['crossings_star'])
+    assert flow['passages'] == 96 and len(times) == 97 and np.all(np.diff(times) > 0)
+    assert flow['phase_setup'] == 'wet-gas' and flow['time_step_scale'] == 1 and flow['n'] == 24
+    assert flow['max_relative_native_phase_volume_drift'] < protocol['native_relative_gas_conservation_tolerance']
+    assert max(report['native_budgets'][primary_tag]['max_absolute_link_error_cells'].values()) == 0
+    prefix = report['wet_gas_interim_prefix']
+    assert prefix['byte_identical'] == prefix['common_native_fields'] == report['studies']['wetgas24']['flow']['snapshots']
+    assert main['grid']['exterior_liquid_only'] and not report['mesh_checks']['primary_flow_domain']['frames_with_folds_or_ambiguous_geometry']
+
+    result = main['runs']['forward']['result']
+    rows = result['passages']
+    assert [row['passage'] for row in rows] == list(range(1, 97))
+    saturation = np.r_[0., [row['bulk_saturation']['mean'] for row in rows]]
+    assert np.all(np.diff(saturation) > 0) and saturation[-1] < 1
+    np.testing.assert_allclose(np.diff(saturation), [row['gain_in_saturation']['mean'] for row in rows])
+    duration = np.asarray([row['duration_ms'] for row in rows])
+    rates = np.asarray([row['kLa_cell_s_inv']['mean'] for row in rows])
+    assert result['maximum_log_budget_error'] < 1e-12
+    assert np.average(rates, weights=duration) == pytest.approx(result['whole_run_kLa_cell_s_inv']['mean'])
+    late = result['late']
+    assert late['passage_ranges'] == [[25, 48], [49, 72], [73, 96]]
+    for (first, last), measured in zip(late['passage_ranges'], late['block_kla'], strict=True):
+        window = slice(first-1, last)
+        assert np.average(rates[window], weights=duration[window]) == pytest.approx(measured['mean'])
+    assert late['tolerance'] == .1
+    intervals = []
+    for previous, comparison in zip(late['block_kla'][:2], late['late_relative_to_first_and_middle'], strict=True):
+        relative = late['block_kla'][-1]['mean']/previous['mean'] - 1.
+        assert comparison['change'] == pytest.approx(relative)
+        margin = comparison['simultaneous_halfwidth']
+        intervals.append((relative-margin, relative+margin))
+    assert intervals[0][1] < -.1 and intervals[1][0] < -.1 < intervals[1][1]
+    assert late['decision'] == 'decline exceeds tolerance'
+    control = report['scalar_grid_check']
+    assert control['m'] < main['runs']['forward']['m'] and control['dt_us'] > main['runs']['forward']['dt_us']
+    assert control['result']['late']['decision'] == late['decision']
+    for row, primary, coarser in zip(report['common_uptake_windows']['scalar_refinement'],
+                                     late['block_kla'], control['result']['late']['block_kla'], strict=True):
+        assert row['difference_s_inv'] == pytest.approx(coarser['mean'] - primary['mean'])
+        assert abs(row['difference_s_inv']) < row['difference_halfwidth_95']
+
+
+def test_final_3d_oxygen_field_recovers_the_independent_liquid_inventory():
+    import pyvista as pv
+
+    here = series.native.HERE
+    ref = here/'reference'
+    report = read_json(ref/'summary.json')
+    main = report['studies'][report['long_record']]
+    independent = main['runs']['backward']
+    exported = report['oxygen_field']
+    path = ref/'oxygen_after_96_passages.vti'
+    assert exported['sha256'] == sha(path) and exported['passage'] == independent['passages'] == 96
+    assert exported['source_run'] == independent['run_directory']
+    mesh = pv.read(path)
+    assert tuple(np.asarray(mesh.dimensions)-1) == tuple(exported['grid_cells']) == (32, 10, 10)
+    volume = np.asarray(mesh.cell_data['liquid_volume_over_whole_cell'])
+    oxygen = np.asarray(mesh.cell_data['volume_weighted_oxygen_over_whole_cell'])
+    concentration = np.asarray(mesh.cell_data['oxygen_C_over_Csat'])
+    wet = volume > 0
+    assert np.all(volume >= 0) and np.all(oxygen[~wet] == 0)
+    assert np.all(np.isnan(concentration[~wet]))
+    assert np.all((concentration[wet] >= 0) & (concentration[wet] <= 1 + 1e-14))
+    np.testing.assert_allclose(oxygen[wet], volume[wet]*concentration[wet], atol=1e-16)
+    assert volume.sum() == pytest.approx(independent['liquid_fraction'])
+    inventory = oxygen.sum()/volume.sum()
+    assert inventory == pytest.approx(independent['result']['bulk_saturation']['mean'], abs=1e-12)
+    assert inventory == pytest.approx(exported['integrated_liquid_saturation'], abs=1e-12)
+    closure = main['independent_inventory']
+    absorbed = main['runs']['forward']['result']['passages'][-1]['bulk_saturation']['mean']
+    assert closure['passage'] == 96 and closure['difference'] == pytest.approx(absorbed-inventory, abs=1e-12)
+    assert abs(closure['difference']) < closure['halfwidth']
+    assert main['runs']['nodiff']['result']['gas_hits'] == 0
+    assert report['interface_checks_sha256'] == sha(ref/'interface_checks.json')
+    assert report['protocol_sha256'] == sha(here/'protocol.toml')
+    assert report['source_sha256'] == {p.name: sha(p) for p in here.iterdir() if p.suffix in ('.py', '.h')}

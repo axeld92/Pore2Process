@@ -137,7 +137,9 @@ def secondary_phases(source):
 
 
 if __name__=='__main__':
+    measurements = {'budget': budget, 'geometry': geometry, 'topology': secondary_phases}
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['budget','geometry'])
+    p.add_argument('action',choices=measurements)
     p.add_argument('folder',type=Path);p.add_argument('output',type=Path)
-    a=p.parse_args();write_json(a.output,budget(a.folder) if a.action=='budget' else geometry(a.folder))
+    a=p.parse_args()
+    write_json(a.output, measurements[a.action](a.folder))

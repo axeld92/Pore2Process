@@ -686,6 +686,16 @@
       "frames_with_detached_gas": 0,
       "frames_with_isolated_liquid": 122
     },
+    "wetgas96-topology": {
+      "flow": "exact24x1-matched-wet-gas-ov81pw5r",
+      "n": 24,
+      "frames": 797,
+      "passages": 96,
+      "max_detached_gas_cells": 0,
+      "max_isolated_liquid_cells": 8,
+      "frames_with_detached_gas": 0,
+      "frames_with_isolated_liquid": 700
+    },
     "wetgasfine-topology": {
       "flow": "exact32x1-matched-wet-gas-8nqu55dz",
       "n": 32,
@@ -953,6 +963,32 @@
         "maximum_back_facing_fraction_of_area": 0.0,
         "frames_with_folds_or_ambiguous_geometry": []
       }
+    },
+    "primary_flow_domain": {
+      "native_flow": "exact24x1-matched-wet-gas-ov81pw5r",
+      "n": 24,
+      "m": 22,
+      "passages": 96,
+      "native_series_sha256": "1bd20a5670b82d6143680e0c68c17a78210b5cb174b0344edc39606924a55926",
+      "frames": 800,
+      "max_detached_gas_cells": 0,
+      "max_enclosed_liquid_cells": 8,
+      "initial": {
+        "raw_node_crossings": {
+          "rays": 8714,
+          "multiple": 0,
+          "missing": 0,
+          "maximum": 1
+        },
+        "exterior_node_crossings": {
+          "rays": 8714,
+          "multiple": 0,
+          "missing": 0,
+          "maximum": 1
+        }
+      },
+      "maximum_back_facing_fraction_of_area": 0.0,
+      "frames_with_folds_or_ambiguous_geometry": []
     },
     "matched_fresh_passage": {
       "native_passage": 2,

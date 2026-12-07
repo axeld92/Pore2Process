@@ -24,6 +24,8 @@ reference_files = [
     "repeated_passages/reference/oxygen_after_ten_passages.vti",
     "conserved_passages/reference/wall_controls.json", "conserved_passages/reference/wetting.json",
     "conserved_passages/reference/interface_checks.json", "conserved_passages/reference/leak_replay.json",
+    "conserved_passages/reference/summary.json", "conserved_passages/reference/evolving_passages.png",
+    "conserved_passages/reference/oxygen_after_96_passages.vti",
 ]
 protocol_files = ["protocol.toml", "flowing_film/protocol.toml", "bubble_patches/protocol.toml", "moving_film/protocol.toml",
                   "moving_film/nose_refinement/protocol.toml", "whole_bubble/protocol.toml", "passage/protocol.toml",
@@ -65,6 +67,13 @@ planar_3d_wall_angle_evaluation = "passed"
 fully_surrounding_film_at_60_degrees = "failed"
 oxygen_advection_at_detached_half_phase_contours = "failed"
 three_passage_oxygen_at_all_exterior_gas_with_gas_indicator = "passed"
+six_passage_flow_grid_check_at_fixed_dimensional_interface_width = "passed"
+single_valued_exterior_oxygen_mesh_on_32_cells_at_four_cell_width = "failed"
+native_gas_conservation_through_96_evolving_passages = "passed"
+evolving_96_passage_independent_oxygen_inventories = "passed"
+evolving_96_passage_zero_diffusion_advection = "passed"
+evolving_96_passage_scalar_discretization_check = "passed"
+late_steady_kla_in_96_evolving_passages = "failed"
 matched_experimental_transfer = "not_assessed"
-note = "Equivalence of the three late 24-passage coefficients within 10% remains unresolved in the 96-passage fixed-flow extension."
+note = "With the corrected native gas volume and evolving flow, the final block was 20.3% below passages 25–48 (simultaneous 95% interval for the decline 18.1–22.6%). The earlier fixed-flow extension was inconclusive at the same 10% settling threshold."
 scope = "The original high-Péclet unit cell failed its bounds test. The physical-diffusivity flowing film and local bubble calculations have separate analytical, balance and refinement checks. The moving-interface study compares frozen and tracked OpenLB flow fields at three resolutions. Reconstruction of the near-interface liquid velocity limits the regional flux estimates in this reduced-property scenario."

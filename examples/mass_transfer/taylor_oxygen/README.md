@@ -1,10 +1,10 @@
 # Oxygen transfer around a Taylor bubble
 
+In 96 passages with the bubble and flow evolving, **$k_La$ was still falling**. It averaged **1.51, 1.35 and 1.20 s⁻¹** per total channel volume over passages 25–48, 49–72 and 73–96. The initially oxygen-free liquid reached 65.8% saturation. Correcting the distance to the square walls held the native gas-volume change below $2.84\times10^{-8}$% over all 96 passages. The model computed the flux everywhere on the bubble from three-dimensional advection and diffusion. [Gas-volume correction, uptake history and final 3D oxygen field](conserved_passages/README.md)
+
 Solving three-dimensional oxygen transport through one complete bubble-and-slug passage gives **2.97 s⁻¹ per total channel volume** over 5.73 ms. The same method gives **6.04 s⁻¹** in the original 0.10–0.20 ms window. The nose flux emerges from the solution, and 54% of the absorbed oxygen reaches the liquid slug by passage end. [Whole-passage results, mixing profile and downloadable 3D field](passage/README.md)
 
 In the earlier consecutive-passage study, the same liquid kept its oxygen. With the bubble and flow evolving, the coefficient fell to **1.78 ± 0.06 s⁻¹ over passages 9–10**, while the native gas volume grew by 11.26%. In a separate 96-passage extension with a steadily translating flow, the rate reached **1.40 ± 0.03 s⁻¹** over the final 24 passages. The slug centre and surrounding liquid then reached 62% and 64% saturation. [Earlier passage rates, mixing and flow assumptions](repeated_passages/README.md)
-
-An exact intersection with the square walls eliminated the source of the gas gain in the native phase solver. The subsequent study follows gas conservation, bubble shape and oxygen uptake through evolving passages. [Wall correction and evolving-flow results](conserved_passages/README.md)
 
 This standalone example starts with a liquid film with a known analytical solution and a three-dimensional bubble in a periodic square channel. A follow-on study resolves the oxygen layer at physical diffusivity in a flowing film and along the nose and wall-film side of the frozen bubble. [Original unit-cell results](REPORT.md) · [Resolved-layer results and figure](LAYERS.md)
 
