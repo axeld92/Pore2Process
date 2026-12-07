@@ -36,9 +36,10 @@ def case(source, label, count, only_modes=None):
         summary['geometry']=diagnostics.geometry(observed)
         write_json(output,summary)
     modes=['forward']
-    if count>=12:
+    finer_width_check=label=='wetgaswidth' and count==6
+    if count>=12 or finer_width_check:
         modes+=['backward']
-    if count>=24:
+    if count>=24 or finer_width_check:
         modes+=['nodiff']
     seed_base=SEEDS[label]+count
     if only_modes is not None and not set(only_modes)<=set(modes):

@@ -695,6 +695,16 @@
       "max_isolated_liquid_cells": 448,
       "frames_with_detached_gas": 1,
       "frames_with_isolated_liquid": 122
+    },
+    "wetgaswidth6-topology": {
+      "flow": "exact32x1-matched-wet-gas-width5.333-nuboy6yl",
+      "n": 32,
+      "frames": 126,
+      "passages": 6,
+      "max_detached_gas_cells": 0,
+      "max_isolated_liquid_cells": 12,
+      "frames_with_detached_gas": 0,
+      "frames_with_isolated_liquid": 59
     }
   },
   "pockets": {
@@ -916,6 +926,32 @@
             }
           }
         ]
+      },
+      "wetgaswidth6": {
+        "native_flow": "exact32x1-matched-wet-gas-width5.333-nuboy6yl",
+        "n": 32,
+        "m": 28,
+        "passages": 6,
+        "native_series_sha256": "2825b701a0850baa17498afa1b0a1c0c18b85e452e3eb20a76e8be58eeb27621",
+        "frames": 130,
+        "max_detached_gas_cells": 0,
+        "max_enclosed_liquid_cells": 12,
+        "initial": {
+          "raw_node_crossings": {
+            "rays": 14114,
+            "multiple": 0,
+            "missing": 0,
+            "maximum": 1
+          },
+          "exterior_node_crossings": {
+            "rays": 14114,
+            "multiple": 0,
+            "missing": 0,
+            "maximum": 1
+          }
+        },
+        "maximum_back_facing_fraction_of_area": 0.0,
+        "frames_with_folds_or_ambiguous_geometry": []
       }
     },
     "matched_fresh_passage": {
@@ -1021,6 +1057,98 @@
       "max_enclosed_liquid_cells": 8,
       "node_rays_per_frame": 8714,
       "edge_rays_per_frame": 17424
+    },
+    "matched_width_six": {
+      "coarse_study": "wetgas24",
+      "fine_study": "wetgaswidth6",
+      "interface_width_over_channel": [
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "uptake_windows": [
+        {
+          "passages": [
+            1,
+            6
+          ],
+          "first": {
+            "mean": 2.266138980991964,
+            "se": 0.012025746445297454,
+            "halfwidth": 0.025170176582222762
+          },
+          "second": {
+            "mean": 2.2892730427438686,
+            "se": 0.017983189986505277,
+            "halfwidth": 0.03885031999006148
+          },
+          "difference_s_inv": 0.02313406175190469,
+          "difference_halfwidth_95": 0.04673660382864879
+        },
+        {
+          "passages": [
+            1,
+            2
+          ],
+          "first": {
+            "mean": 2.762671819965633,
+            "se": 0.025345261023323767,
+            "halfwidth": 0.05304824098707395
+          },
+          "second": {
+            "mean": 2.80581168367694,
+            "se": 0.03753977790853093,
+            "halfwidth": 0.08109975956416443
+          },
+          "difference_s_inv": 0.04313986371130696,
+          "difference_halfwidth_95": 0.09785342507654898
+        },
+        {
+          "passages": [
+            3,
+            4
+          ],
+          "first": {
+            "mean": 2.115196986106718,
+            "se": 0.021376346595164804,
+            "halfwidth": 0.044741207619049046
+          },
+          "second": {
+            "mean": 2.1275652948413546,
+            "se": 0.032452290974542955,
+            "halfwidth": 0.07010891225181284
+          },
+          "difference_s_inv": 0.012368308734636457,
+          "difference_halfwidth_95": 0.0839519199652674
+        },
+        {
+          "passages": [
+            5,
+            6
+          ],
+          "first": {
+            "mean": 1.9222289976003506,
+            "se": 0.03159155692742728,
+            "halfwidth": 0.06612188856531469
+          },
+          "second": {
+            "mean": 1.9358417433633475,
+            "se": 0.03274164115082986,
+            "halfwidth": 0.07073401530340505
+          },
+          "difference_s_inv": 0.01361274576299687,
+          "difference_halfwidth_95": 0.0982918247042521
+        }
+      ],
+      "finer_independent_inventory": {
+        "passage": 6,
+        "forward_saturation": 0.09801021087776206,
+        "backward_saturation": 0.09865617393549861,
+        "difference": -0.000645963057736551,
+        "combined_se": 0.0011205860401900267,
+        "halfwidth": 0.0024208789580962846
+      },
+      "zero_diffusivity_gas_hits": 0,
+      "zero_diffusivity_paths": 194400
     }
   }
 }

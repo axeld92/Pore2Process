@@ -225,7 +225,18 @@ def exterior_checks(protocol):
     domains={tag:read_json(OUT/(tag+'-exterior.json')) for tag in tags if (OUT/(tag+'-exterior.json')).is_file()}
     files={'primary_flow_domain':'wetgas96-exterior.json','matched_fresh_passage':'wetgas-paired-passage2.json',
            'original_width_replay':'width4-replay.json','exterior_replay_through_24':'wetgas24-exterior-check.json'}
-    return dict(fine_flow_domains=domains,**{name:read_json(OUT/file) for name,file in files.items() if (OUT/file).is_file()})
+    checks=dict(fine_flow_domains=domains,**{name:read_json(OUT/file) for name,file in files.items() if (OUT/file).is_file()})
+    tag=settings['fixed_physical_width_study']
+    record=OUT/('study-'+tag+'.json')
+    if record.is_file() and {'forward','backward','nodiff'}<=read_json(record)['runs'].keys():
+        coarse,fine=observations('wetgas24'),observations(tag)
+        advection=fine['runs']['nodiff']
+        checks['matched_width_six']=dict(coarse_study='wetgas24',fine_study=tag,
+            interface_width_over_channel=[c['flow']['interface_width_cells']/c['flow']['n'] for c in (coarse,fine)],
+            uptake_windows=rate_comparison(coarse,fine,[(0,6),(0,2),(2,4),(4,6)]),
+            finer_independent_inventory=fine['independent_inventory'],zero_diffusivity_gas_hits=advection['result']['gas_hits'],
+            zero_diffusivity_paths=advection['paths'])
+    return checks
 
 
 def interface_controls(protocol):
@@ -270,6 +281,8 @@ def main():
     for tag,domain in fine_domains.items():
         if not domain['frames_with_folds_or_ambiguous_geometry']:
             studies[tag]=observations(tag)
+            if tag==mesh_settings['fixed_physical_width_study'] and not {'forward','backward','nodiff'}<=studies[tag]['runs'].keys():
+                raise ValueError('The six-passage fixed-width comparison requires both inventories and pure advection')
     long=protocol['oxygen_studies']['long_record']
     refined=protocol['oxygen_studies']['scalar_refinement_record']
     baseline=protocol['oxygen_studies']['original_liquid_marker']
@@ -302,14 +315,16 @@ def main():
                           for a,b in [('base24','unmatched3'),('base24','matched16'),('coarse12','long12')] },
         original_step_replayed_prefix=repeated_flow_prefix(OUT/'series-coarse12',OUT/('series-'+baseline)),
         wet_gas_prefix=repeated_flow_prefix(OUT/'series-wetgas3',OUT/('series-'+long)),
+        wet_gas_interim_prefix=repeated_flow_prefix(OUT/'series-wetgas24',OUT/('series-'+long)),
         unmatched_step_trial=flow(OUT/'series-unmatched3'),source_sha256={p.name:sha(p) for p in HERE.iterdir()
         if p.suffix in ('.py','.h')},wall_controls_sha256=sha(REFERENCE/'wall_controls.json'),
         protocol_sha256=sha(HERE/'protocol.toml'))
     report['mesh_checks']=mesh_checks
     for tag in fine_tags:
         if tag in studies:
-            report['common_uptake_windows']['gas_marker_24_vs_'+tag]=rate_comparison(
-                studies[long],studies[tag],[(0,2),(2,4),(4,6)])
+            report['common_uptake_windows']['gas_marker_24_vs_'+tag]=(
+                mesh_checks['matched_width_six']['uptake_windows'] if tag==mesh_settings['fixed_physical_width_study']
+                else rate_comparison(studies['wetgas24'],studies[tag],[(0,6),(0,2),(2,4),(4,6)]))
     write_json(REFERENCE/'summary.json',report)
 
 

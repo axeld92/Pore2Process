@@ -217,3 +217,17 @@ def test_exterior_replay_and_matched_passage_distinguish_a_folding_fine_grid():
     measured=second['kLa_cell_s_inv']['mean']-first['kLa_cell_s_inv']['mean']
     diff=window['paired_rate_difference_s_inv']
     assert measured==pytest.approx(diff['mean']) and abs(measured)<diff['halfwidth']
+
+
+def test_fixed_physical_width_allows_the_six_passage_grid_comparison():
+    checks=read_json(series.native.HERE/'reference/interface_checks.json')['exterior_surface_checks']
+    match=checks['matched_width_six']
+    np.testing.assert_allclose(match['interface_width_over_channel'],[1/6,1/6])
+    domain=checks['fine_flow_domains'][match['fine_study']]
+    assert domain['passages']==6 and domain['frames_with_folds_or_ambiguous_geometry']==[]
+    assert domain['max_detached_gas_cells']==0
+    overall=match['uptake_windows'][0]
+    assert overall['passages']==[1,6] and abs(overall['difference_s_inv'])<overall['difference_halfwidth_95']
+    assert match['zero_diffusivity_gas_hits']==0 and match['zero_diffusivity_paths']>100_000
+    closure=match['finer_independent_inventory']
+    assert abs(closure['difference'])<=closure['halfwidth']
