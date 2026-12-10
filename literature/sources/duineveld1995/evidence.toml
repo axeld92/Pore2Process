@@ -1,0 +1,31 @@
+primary_url = "https://doi.org/10.1017/S0022112095001546"
+authors_repository = "https://research.utwente.nl/en/publications/the-rise-velocity-and-shape-of-bubbles-in-pure-water-at-high-reyn/"
+medium = "Individual air bubbles in hyperclean water in a 0.5 m cubic tank. The experiment reported less than 10 ppb organic particles. This is a separate benchmark from the Wild column."
+temperature_C = 19.6
+temperature_reported_plus_minus_C = 0.2
+measurement_location_m = [0.10,0.12]
+uncertainty_note = "Section 3.1 gives a maximum speed error of 0.003 m/s across the series. No per-point shape uncertainty is inferred from the plot."
+
+[small]
+source = "Duineveld (1995), section 3.1, p. 327. Values below are the experimental result."
+radius_mm = 0.36
+speed_m_s = 0.153
+speed_reported_plus_minus_m_s = 0.002
+
+[plot]
+source = "Duineveld (1995), Figs. 1 and 3, reproduced against diameter as black square measurements in Yang et al. (2025), Fig. 5(a,b), printed p. 4. Red numerical points are excluded."
+doi = "10.1016/j.ces.2025.121428"
+url = "https://pure.tue.nl/ws/portalfiles/portal/354810953/1-s2.0-S0009250925002519-main.pdf"
+sha256 = "2fc57cfecbdad6c34bbdb9d6bf49a512f756028d99c7fc6dfb3883a92151e4cd"
+pixel_basis = "PDF page 5 rendered 1238 x 1650, origin top left. Linear interpolation of the black markers bracketing 1.668 mm. Coordinates reproduce figure readings, not measurement uncertainty."
+speed_x_px = [274.0,590.0]
+speed_diameter_mm = [0.6,2.0]
+speed_y_px = [1443.0,1152.0]
+speed_m_s = [0.10,0.40]
+speed_bracketing_marks_px = [[511.0,1192.0],[518.0,1191.0]]
+shape_x_px = [698.0,999.0]
+shape_diameter_mm = [1.0,2.0]
+shape_y_px = [1445.0,1154.0]
+shape_aspect_ratio = [1.0,2.2]
+shape_bracketing_marks_px = [[893.5,1271.0],[903.0,1262.0]]
+aspect_note = "Duineveld measures the axes of a fitted outline. The simulation reports a ratio of moment-equivalent axes, which agrees with an ellipsoid and can differ for an asymmetric bubble."

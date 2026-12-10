@@ -22,3 +22,5 @@ source scripts/env.sh
 The runner verifies the stock OpenLB 1.9r0 archive, builds an external application, computes the liquid velocity and transports oxygen. The results directory holds velocity fields, trajectory counts for each independent sample and the combined comparison. The `--stage build`, `--stage fields` and `--stage native` options run those stages separately. The Julia solver uses only its standard libraries. A source-only checkout can check the archived numerical results with `.venv/bin/python -m examples.mass_transfer.wild_column.check`.
 
 The measured figure coordinates and the histogram bar heights are included. To re-read the optional high-aeration histogram from the [open-access PDF](https://d-nb.info/127739668X/34), run `python -m examples.mass_transfer.wild_column.extract_histogram path/to/paper.pdf` in a Python environment with Pillow and pypdf. The simulation needs neither package nor the PDF.
+
+The [freely rising bubble study](free_rise/REPORT.md) tests the high-aeration case with deforming bubbles and interacting wakes. It includes an independent balance of oxygen entering the liquid.

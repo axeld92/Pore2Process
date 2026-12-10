@@ -1,0 +1,18 @@
+schema_version = 1
+id = "mass_transfer/wild_column/free_rise"
+title = "Oxygen uptake by freely rising bubble pairs in water"
+area = "mass_transfer"
+status = "complete"
+readme = "README.md"
+report = "REPORT.md"
+prerequisites = ["mass_transfer/wild_column"]
+run_module = "examples.mass_transfer.wild_column.free_rise.study"
+check_module = "examples.mass_transfer.wild_column.free_rise.check"
+reference_files = ["reference/summary.json","reference/counts.json.gz","reference/uptake.png"]
+protocol_files = ["protocol.toml"]
+[validation]
+native_openlb_free_surface_flow = "failed"
+isolated_rise_and_deformation = "mixed"
+oxygen_mass_balance = "passed"
+column_scale_prediction = "not_assessed"
+scope = "Finite-time local comparisons. Gas throughput and observed high-aeration column kLa are held out."
