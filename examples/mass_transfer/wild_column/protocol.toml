@@ -1,0 +1,12 @@
+temperature_K = 310.15
+water_kinematic_viscosity_m2_s = 6.96e-7
+water_property_source = "Rounded liquid-water value at 37 °C and atmospheric pressure, consistent with IAPWS 2008 (https://iapws.org/technical-guidance/release/viscosity)."
+oxygen_diffusivity = "Han and Bartels (1996), Eq. 3 for H2O, log10(D in cm²/s) = -4.410 + 773.8/T - (506.4/T)^2. https://doi.org/10.1021/jp952903y"
+gas_velocities_cm_s = [0.19,0.59]
+geometry = "One axisymmetric sphere of measured d32, in a uniform relative stream, in each of two independent cases. The distribution is represented by the Sauter diameter for transport. Specific area follows Eq. 4 exactly for spherical size classes."
+speed = "Use uG/epsilon, the gas-volume mean vertical speed in the cylindrical column. Take this as the representative bubble-to-liquid slip assuming quiescent ambient water. Vary the assumed slip by +/-25%."
+interface = "Primary: spherical, shear-free, constant dissolved oxygen at the gas surface, uniform far-field concentration. Compare finite interfacial friction using a Navier slip length equal to 0.2 bubble radii. No measured kLa or kL is used in the solver."
+flow = "Steady axisymmetric incompressible Navier–Stokes exterior in the bubble frame for the measured diameter and inferred speed. Fixed shape and gas reservoir. Oxygen solved with OpenLB particles, checked independently by a conservative steady finite-volume solve."
+area = "6 epsilon / ((1-epsilon) d32), per liquid volume as in Wild et al. Eq. 4."
+scalar_outer_radius = 12.0
+native_seed = 681373

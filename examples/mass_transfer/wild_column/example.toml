@@ -1,0 +1,21 @@
+schema_version = 1
+id = "mass_transfer/wild_column"
+title = "Oxygen transfer in the 60 mL air–water column of Wild et al."
+area = "mass_transfer"
+status = "complete"
+readme = "README.md"
+report = "REPORT.md"
+prerequisites = []
+run_module = "examples.mass_transfer.wild_column.run"
+check_module = "examples.mass_transfer.wild_column.check"
+reference_files = ["reference/summary.json","reference/comparison.png"]
+protocol_files = ["protocol.toml"]
+
+[validation]
+steady_single_sphere_flow = "passed"
+analytical_oxygen_controls = "passed"
+independent_transport_solvers = "passed"
+oxygen_grid_and_domain = "passed"
+low_rate_experimental_comparison = "conditional"
+high_rate_experimental_comparison = "failed"
+scope = "Measured size and gas holdup. Flow and oxygen transport around representative spheres. Column circulation, unsteady shape and slip by size are unmeasured and unresolved."

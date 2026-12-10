@@ -1,0 +1,3400 @@
+{
+  "rows": [
+    {
+      "gas_velocity_cm_s": 0.19,
+      "diameter_m": 0.0009317562748490091,
+      "gas_fraction": 0.010143447395182375,
+      "assumed_slip_m_s": 0.1873130431871125,
+      "area_per_liquid_volume_m_inv": 65.98758632104261,
+      "D_m2_s": 2.6243515192092957e-09,
+      "nu_m2_s": 6.96e-07,
+      "re_d": 250.7616427451947,
+      "pe_d": 66504.08760913271,
+      "predicted_kL_m_s": 0.0007461269613967638,
+      "measured_kLa_divided_by_area_m_s": 0.0006524118698441072,
+      "predicted_kLa_per_s": 0.04923511727162618,
+      "measured_kLa_per_s": 0.043051084578210844,
+      "percent_difference": 14.36440627222948,
+      "mc_95_halfwidth_per_s": 0.00044663770337677734
+    },
+    {
+      "gas_velocity_cm_s": 0.59,
+      "diameter_m": 0.0016681196697927098,
+      "gas_fraction": 0.02686167219121404,
+      "assumed_slip_m_s": 0.21964380914192608,
+      "area_per_liquid_volume_m_inv": 99.28474252663449,
+      "D_m2_s": 2.6243515192092957e-09,
+      "nu_m2_s": 6.96e-07,
+      "re_d": 526.4255149106936,
+      "pe_d": 139612.4549992582,
+      "predicted_kL_m_s": 0.0006227013367815332,
+      "measured_kLa_divided_by_area_m_s": 0.0010169924230601086,
+      "predicted_kLa_per_s": 0.061824741893345636,
+      "measured_kLa_per_s": 0.10097183087506102,
+      "percent_difference": -38.77030716631712,
+      "mc_95_halfwidth_per_s": 0.0005209527302756454
+    }
+  ],
+  "measured_low_plotted_bar_per_s": [
+    0.03475392352857839,
+    0.051346277960552224
+  ],
+  "measured_high_plotted_bar_per_s": null,
+  "high_histogram_sensitivity": [
+    {
+      "baseline_pixel": 384,
+      "visible_number_frequency_percent": 93.83386581469648,
+      "histogram_d32_mm": 1.3324327379606602,
+      "histogram_area_m_inv": 124.29808064643457,
+      "area_weights": [
+        0.0036174542165950713,
+        0.008342753787022381,
+        0.014650689577210038,
+        0.022609088853719195,
+        0.030115306353153962,
+        0.04320596879945739,
+        0.05860275830884015,
+        0.0631810988017183,
+        0.08478408320144697,
+        0.09574949129550078,
+        0.06674203029617905,
+        0.07832918833371018,
+        0.062039339814605465,
+        0.06613158489712864,
+        0.0607732308387972,
+        0.0424711734117115,
+        0.04028939633732761,
+        0.012242821614288944,
+        0.022609088853719195,
+        0.02492652046122542,
+        0.005471399502600045,
+        0.03588062401085236,
+        0.019534252769613382,
+        0.02119602080036174,
+        0.007641872032557089,
+        0.0,
+        0.008862762830657924
+      ],
+      "area_weighted_kL_m_s": 0.0007256182675259696,
+      "finite_volume_area_weighted_kL_m_s": 0.0007262914836732772,
+      "kLa_with_published_d32_area_per_s": 0.07204282286393848,
+      "kLa_with_histogram_area_per_s": 0.09019295793546911,
+      "quadrature_mc_se_with_published_area_per_s": 0.00018395788328561896
+    },
+    {
+      "baseline_pixel": 385,
+      "visible_number_frequency_percent": 96.42172523961662,
+      "histogram_d32_mm": 1.3969669241887017,
+      "histogram_area_m_inv": 118.55601521501167,
+      "area_weights": [
+        0.003368928909361255,
+        0.007767252763249559,
+        0.013642082497166565,
+        0.021055805683507844,
+        0.028074407578010455,
+        0.04025038212388092,
+        0.05456832998866626,
+        0.05895625591382197,
+        0.07902425836773315,
+        0.08932860574173625,
+        0.06288667297474342,
+        0.07380449814396974,
+        0.059101826916078314,
+        0.06316741705052353,
+        0.0585611346219833,
+        0.042070019652085296,
+        0.040427146912335066,
+        0.015014609089869298,
+        0.02495502895823152,
+        0.027512919426450257,
+        0.01006519501315338,
+        0.03850353009680471,
+        0.023956827799902256,
+        0.025994821831491165,
+        0.014057999646470426,
+        0.007580090046062825,
+        0.016303952252711258
+      ],
+      "area_weighted_kL_m_s": 0.0007129281155044695,
+      "finite_volume_area_weighted_kL_m_s": 0.0007134640340270841,
+      "kLa_with_published_d32_area_per_s": 0.07078288438785998,
+      "kLa_with_histogram_area_per_s": 0.08452191650895749,
+      "quadrature_mc_se_with_published_area_per_s": 0.000174617535482458
+    },
+    {
+      "baseline_pixel": 386,
+      "visible_number_frequency_percent": 99.00958466453675,
+      "histogram_d32_mm": 1.451918449069172,
+      "histogram_area_m_inv": 114.06896305034373,
+      "area_weights": [
+        0.003157307048110429,
+        0.007277207708449646,
+        0.012783243170398324,
+        0.01973316905069018,
+        0.02633656123057967,
+        0.03773366959936854,
+        0.051132972681593294,
+        0.05535875863927769,
+        0.07411970814161678,
+        0.08386115549737212,
+        0.059603796469206625,
+        0.06995167780066613,
+        0.056600504399052814,
+        0.060643397570413725,
+        0.056677511888031114,
+        0.04172843309011801,
+        0.040544442947076605,
+        0.017374814700729643,
+        0.0269526211424061,
+        0.029715264809502734,
+        0.013976859249562022,
+        0.04073696166952236,
+        0.027722696032189128,
+        0.030081050382149668,
+        0.01952139845599985,
+        0.01403461486629575,
+        0.02264020175962112
+      ],
+      "area_weighted_kL_m_s": 0.0007021223202305941,
+      "finite_volume_area_weighted_kL_m_s": 0.0007025413284103284,
+      "kLa_with_published_d32_area_per_s": 0.06971003378629774,
+      "kLa_with_histogram_area_per_s": 0.08009036500320524,
+      "quadrature_mc_se_with_published_area_per_s": 0.00016714256294759835
+    }
+  ],
+  "primary": "OpenLB physical 3D stochastic characteristics on the finest finite-Re steady sphere flow",
+  "finite_volume": {
+    "low_coarse": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.1873130431871125,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 250.7616427451947,
+        "pe_d": 66504.08760913271
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 3.0073339427715852e-05,
+      "finite_volume_sherwood_d": 258.75375809607675,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.153578173430537e-09,
+      "iterations": 19,
+      "concentration_bounds": [
+        0.0,
+        0.9998924394200701
+      ],
+      "re_radius": 125.38082137259735,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 1.6050716725517888e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        64,
+        64
+      ],
+      "scalar_cells": [
+        145,
+        100
+      ],
+      "surface_equatorial_speed_over_slip": 1.2361388066149706,
+      "kL_m_s": 0.000728796613975683,
+      "kLa_per_s": 0.048091529475203953
+    },
+    "low_middle": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.1873130431871125,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 250.7616427451947,
+        "pe_d": 66504.08760913271
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 3.0073339427715852e-05,
+      "finite_volume_sherwood_d": 262.42774120624904,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.0756990614082798e-11,
+      "iterations": 17,
+      "concentration_bounds": [
+        0.0,
+        0.999953692978368
+      ],
+      "re_radius": 125.38082137259735,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.418093624598093e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2620812854796983,
+      "kL_m_s": 0.0007391446238759033,
+      "kLa_per_s": 0.04877436967174574
+    },
+    "low_fine": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.1873130431871125,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 250.7616427451947,
+        "pe_d": 66504.08760913271
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 3.0073339427715852e-05,
+      "finite_volume_sherwood_d": 264.1196855951625,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 9.402784384437979e-10,
+      "iterations": 15,
+      "concentration_bounds": [
+        0.0,
+        0.9999775283940344
+      ],
+      "re_radius": 125.38082137259735,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 8.408306953559034e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        144,
+        144
+      ],
+      "scalar_cells": [
+        320,
+        240
+      ],
+      "surface_equatorial_speed_over_slip": 1.2737340637096977,
+      "kL_m_s": 0.0007439100941467443,
+      "kLa_per_s": 0.049088831552603227
+    },
+    "low_outer": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.1873130431871125,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 250.7616427451947,
+        "pe_d": 66504.08760913271
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 3.0073339427715852e-05,
+      "finite_volume_sherwood_d": 260.9337120986953,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.2807529494850839e-08,
+      "iterations": 21,
+      "concentration_bounds": [
+        0.0,
+        0.9999524741883331
+      ],
+      "re_radius": 125.38082137259735,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.7138784759053914e-14,
+      "outer_radius": 18.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.24878106172099,
+      "kL_m_s": 0.0007349365947335323,
+      "kLa_per_s": 0.048496691985472073
+    },
+    "low_partial": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.1873130431871125,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 250.7616427451947,
+        "pe_d": 66504.08760913271
+      },
+      "mode": "navier",
+      "diffusivity_radius_units": 3.0073339427715852e-05,
+      "finite_volume_sherwood_d": 192.29975402299746,
+      "inverse_slip_length": 5.0,
+      "flow_residual": 1.6734009483938205e-08,
+      "iterations": 34,
+      "concentration_bounds": [
+        0.0,
+        0.9999542342622167
+      ],
+      "re_radius": 125.38082137259735,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 5.6393327414018904e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 0.587051018000193,
+      "kL_m_s": 0.0005416246342914167,
+      "kLa_per_s": 0.035740502308908
+    },
+    "low_slower": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.14048478239033438,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 188.07123205889602,
+        "pe_d": 49878.06570684953
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 4.009778590362114e-05,
+      "finite_volume_sherwood_d": 224.39752641465662,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 3.0996386013448785e-11,
+      "iterations": 12,
+      "concentration_bounds": [
+        0.0,
+        0.9999607124272283
+      ],
+      "re_radius": 94.03561602944801,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 5.070462164360091e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2300338060810703,
+      "kL_m_s": 0.0006320300761575692,
+      "kLa_per_s": 0.041706139207942736
+    },
+    "low_faster": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.23414130398389063,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 313.45205343149337,
+        "pe_d": 83130.10951141588
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 2.4058671542172682e-05,
+      "finite_volume_sherwood_d": 296.063700854368,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 7.812050166453837e-13,
+      "iterations": 22,
+      "concentration_bounds": [
+        0.0,
+        0.999947131526032
+      ],
+      "re_radius": 156.72602671574668,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.408105946896354e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.284549319185569,
+      "kL_m_s": 0.0008338824691529937,
+      "kLa_per_s": 0.055025891414837325
+    },
+    "high_coarse": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 526.4255149106936,
+        "pe_d": 139612.4549992582
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.4325369466575362e-05,
+      "finite_volume_sherwood_d": 383.95839435850206,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.4864891329225923e-12,
+      "iterations": 106,
+      "concentration_bounds": [
+        0.0,
+        0.9998350736596021
+      ],
+      "re_radius": 263.2127574553468,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 1.0723070820525479e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        64,
+        64
+      ],
+      "scalar_cells": [
+        145,
+        100
+      ],
+      "surface_equatorial_speed_over_slip": 1.2951169921254306,
+      "kL_m_s": 0.000604058458032038,
+      "kLa_per_s": 0.05997378847674673
+    },
+    "high_middle": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 526.4255149106936,
+        "pe_d": 139612.4549992582
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.4325369466575362e-05,
+      "finite_volume_sherwood_d": 390.86311255446486,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.0708137037341066e-09,
+      "iterations": 30,
+      "concentration_bounds": [
+        0.0,
+        0.9999270756694802
+      ],
+      "re_radius": 263.2127574553468,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.067149412318855e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3297743729740414,
+      "kL_m_s": 0.0006149212324572918,
+      "kLa_per_s": 0.061052296238682975
+    },
+    "high_fine": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 526.4255149106936,
+        "pe_d": 139612.4549992582
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.4325369466575362e-05,
+      "finite_volume_sherwood_d": 393.33239969305345,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.0847219500192568e-09,
+      "iterations": 27,
+      "concentration_bounds": [
+        0.0,
+        0.9999645902106363
+      ],
+      "re_radius": 263.2127574553468,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.356333724760255e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        144,
+        144
+      ],
+      "scalar_cells": [
+        320,
+        240
+      ],
+      "surface_equatorial_speed_over_slip": 1.3411734135112379,
+      "kL_m_s": 0.0006188060121711623,
+      "kLa_per_s": 0.06143799559234729
+    },
+    "high_outer": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 526.4255149106936,
+        "pe_d": 139612.4549992582
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.4325369466575362e-05,
+      "finite_volume_sherwood_d": 387.5882771161757,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.0811755605593867e-10,
+      "iterations": 52,
+      "concentration_bounds": [
+        0.0,
+        0.9999260651337841
+      ],
+      "re_radius": 263.2127574553468,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 1.9214491998080433e-14,
+      "outer_radius": 18.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3093348307759196,
+      "kL_m_s": 0.000609769132453158,
+      "kLa_per_s": 0.06054077131630107
+    },
+    "high_partial": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 526.4255149106936,
+        "pe_d": 139612.4549992582
+      },
+      "mode": "navier",
+      "diffusivity_radius_units": 1.4325369466575362e-05,
+      "finite_volume_sherwood_d": 292.7348517071607,
+      "inverse_slip_length": 5.0,
+      "flow_residual": 2.391737654150089e-14,
+      "iterations": 59,
+      "concentration_bounds": [
+        0.0,
+        0.9999423226462353
+      ],
+      "re_radius": 263.2127574553468,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.0746116628473816e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 0.6954235131932407,
+      "kL_m_s": 0.0004605419903109595,
+      "kLa_per_s": 0.04572479293072741
+    },
+    "high_slower": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.16473285685644456,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 394.81913618302013,
+        "pe_d": 104709.34124944365
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.910049262210048e-05,
+      "finite_volume_sherwood_d": 335.1644250581418,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.2499646083965824e-14,
+      "iterations": 27,
+      "concentration_bounds": [
+        0.0,
+        0.9999391177576658
+      ],
+      "re_radius": 197.40956809151007,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.3710233169804774e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3058178879281828,
+      "kL_m_s": 0.0005272938650711717,
+      "kLa_per_s": 0.05235223562946523
+    },
+    "high_faster": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.2745547614274076,
+        "area_per_liquid_volume_m_inv": 99.28474252663449,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 658.0318936383669,
+        "pe_d": 174515.56874907276
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.1460295573260288e-05,
+      "finite_volume_sherwood_d": 440.07505016560145,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 5.4749881733480915e-11,
+      "iterations": 34,
+      "concentration_bounds": [
+        0.0,
+        0.9999159302285178
+      ],
+      "re_radius": 329.01594681918345,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.338926651995012e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.346536634382128,
+      "kL_m_s": 0.0006923433896152781,
+      "kLa_per_s": 0.06873913517797027
+    },
+    "low_holdup_plus": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.014370453892671097,
+        "assumed_slip_m_s": 0.1322157263918432,
+        "area_per_liquid_volume_m_inv": 93.88705055879275,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 177.00119640706848,
+        "pe_d": 46942.199548190496
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 4.260558770678855e-05,
+      "finite_volume_sherwood_d": 217.07310133877996,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 7.422895631492565e-12,
+      "iterations": 12,
+      "concentration_bounds": [
+        0.0,
+        0.9999620138428422
+      ],
+      "re_radius": 88.50059820353424,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.845134585755252e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.222795298706313,
+      "kL_m_s": 0.000611400361505713,
+      "kLa_per_s": 0.05740257665235104
+    },
+    "low_holdup_minus": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.0059167320038193095,
+        "assumed_slip_m_s": 0.3211232144321445,
+        "area_per_liquid_volume_m_inv": 38.32728523243883,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 429.8973707569461,
+        "pe_d": 114012.38281409213
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.754195422142161e-05,
+      "finite_volume_sherwood_d": 350.797628181991,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.5042836435352467e-08,
+      "iterations": 26,
+      "concentration_bounds": [
+        0.0,
+        0.9999358071832286
+      ],
+      "re_radius": 214.94868537847304,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.0578726454423054e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3131916071883232,
+      "kL_m_s": 0.0009880440983384966,
+      "kLa_per_s": 0.0378690479792474
+    },
+    "high_holdup_text": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016681196697927098,
+        "gas_fraction": 0.026,
+        "assumed_slip_m_s": 0.22692307692307692,
+        "area_per_liquid_volume_m_inv": 96.01485669618108,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 543.8719082546966,
+        "pe_d": 144239.3846154114
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.3865838413916168e-05,
+      "finite_volume_sherwood_d": 397.708814616354,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 8.813268806643098e-10,
+      "iterations": 30,
+      "concentration_bounds": [
+        0.0,
+        0.9999255511709193
+      ],
+      "re_radius": 271.9359541273483,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.5952120735328715e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3323201361436263,
+      "kL_m_s": 0.0006256911603776343,
+      "kLa_per_s": 0.060075647099725814
+    },
+    "potential": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.19,
+        "diameter_m": 0.0009317562748490091,
+        "gas_fraction": 0.010143447395182375,
+        "assumed_slip_m_s": 0.1873130431871125,
+        "area_per_liquid_volume_m_inv": 65.98758632104261,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 250.7616427451947,
+        "pe_d": 66504.08760913271
+      },
+      "mode": "potential",
+      "diffusivity_radius_units": 3.0073339427715852e-05,
+      "finite_volume_sherwood_d": 291.44713935141016,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 0.0,
+      "iterations": 0,
+      "concentration_bounds": [
+        0.0,
+        0.9998975176818966
+      ],
+      "re_radius": 125.38082137259735,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.760472385032914e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.4997466917308802,
+      "kL_m_s": 0.0008208796265418463,
+      "kLa_per_s": 0.054167865215615306
+    },
+    "size_02": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0002,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 828.0941595949188,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 63.11603710974887,
+        "pe_d": 16738.901594105326
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 0.00011948215292121129,
+      "finite_volume_sherwood_d": 122.20288473898772,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 4.2157849433621664e-10,
+      "iterations": 7,
+      "concentration_bounds": [
+        0.0,
+        0.9999772269232527
+      ],
+      "re_radius": 31.558018554874437,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 1.239167648988573e-13,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.072589027831392,
+      "kL_m_s": 0.0016035166310826043,
+      "kLa_per_s": 1.3278627570128245
+    },
+    "size_03": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0003,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 552.0627730632792,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 94.67405566462331,
+        "pe_d": 25108.35239115799
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 7.965476861414086e-05,
+      "finite_volume_sherwood_d": 153.54678224614423,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 6.753202719256279e-09,
+      "iterations": 7,
+      "concentration_bounds": [
+        0.0,
+        0.9999725679713257
+      ],
+      "re_radius": 47.337027832311655,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 6.793808000325955e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.1375995610946281,
+      "kL_m_s": 0.0013432024375245586,
+      "kLa_per_s": 0.7415320624451639
+    },
+    "size_04": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0004,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 414.0470797974594,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 126.23207421949775,
+        "pe_d": 33477.80318821065
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 5.9741076460605645e-05,
+      "finite_volume_sherwood_d": 180.20797273146317,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 8.095957271196483e-15,
+      "iterations": 12,
+      "concentration_bounds": [
+        0.0,
+        0.9999683052939563
+      ],
+      "re_radius": 63.11603710974887,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 6.977038305110309e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.1791787177983601,
+      "kL_m_s": 0.0011823226675286068,
+      "kLa_per_s": 0.4895372478685621
+    },
+    "size_05": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0005,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 331.2376638379675,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 157.7900927743722,
+        "pe_d": 41847.25398526332
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 4.779286116848451e-05,
+      "finite_volume_sherwood_d": 203.81438482423798,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 4.951872245584354e-13,
+      "iterations": 12,
+      "concentration_bounds": [
+        0.0,
+        0.9999643270240193
+      ],
+      "re_radius": 78.8950463871861,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.843968347973228e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2086027432442523,
+      "kL_m_s": 0.0010697611809003939,
+      "kLa_per_s": 0.35434519442599177
+    },
+    "size_06": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0006,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 276.0313865316396,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 189.34811132924662,
+        "pe_d": 50216.70478231598
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 3.982738430707043e-05,
+      "finite_volume_sherwood_d": 225.2287763225281,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 3.6272623793465186e-11,
+      "iterations": 12,
+      "concentration_bounds": [
+        0.0,
+        0.9999605636819809
+      ],
+      "re_radius": 94.67405566462331,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 5.1247238463534385e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2308304313321436,
+      "kL_m_s": 0.0009851324688527955,
+      "kLa_per_s": 0.2719274812947744
+    },
+    "size_07": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0007,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 236.59833131283392,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 220.90612988412104,
+        "pe_d": 58586.15557936864
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 3.413775797748894e-05,
+      "finite_volume_sherwood_d": 244.97334991629958,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.2082049216463685e-12,
+      "iterations": 17,
+      "concentration_bounds": [
+        0.0,
+        0.9999569685702507
+      ],
+      "re_radius": 110.45306494206052,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.2108760474462625e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2484100755219483,
+      "kL_m_s": 0.0009184231185980445,
+      "kLa_per_s": 0.2172973772994263
+    },
+    "size_08": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0008,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 207.0235398987297,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 252.4641484389955,
+        "pe_d": 66955.6063764213
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 2.9870538230302822e-05,
+      "finite_volume_sherwood_d": 263.3918559095293,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.3022888961673212e-11,
+      "iterations": 17,
+      "concentration_bounds": [
+        0.0,
+        0.9999535094257944
+      ],
+      "re_radius": 126.23207421949775,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.630247010477144e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2627919233102793,
+      "kL_m_s": 0.0008640410215044113,
+      "kLa_per_s": 0.17887683088955766
+    },
+    "size_09": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0009000000000000001,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 184.02092435442637,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 284.02216699387,
+        "pe_d": 75325.05717347398
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 2.6551589538046948e-05,
+      "finite_volume_sherwood_d": 280.72418528300665,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 9.408581217466272e-11,
+      "iterations": 17,
+      "concentration_bounds": [
+        0.0,
+        0.9999501636727067
+      ],
+      "re_radius": 142.011083496935,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.35212646389639e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2748637045802522,
+      "kL_m_s": 0.0008185766023625003,
+      "kLa_per_s": 0.15063522302165303
+    },
+    "size_10": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.001,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 165.61883191898374,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 315.5801855487444,
+        "pe_d": 83694.50797052664
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 2.3896430584242255e-05,
+      "finite_volume_sherwood_d": 297.14527087886756,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 7.972473187485302e-13,
+      "iterations": 22,
+      "concentration_bounds": [
+        0.0,
+        0.9999469152752015
+      ],
+      "re_radius": 157.7900927743722,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.934916030497635e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2852004708184566,
+      "kL_m_s": 0.0007798136430568137,
+      "kLa_per_s": 0.12915182467755681
+    },
+    "size_11": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0011,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 150.5625744718034,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 347.1382041036188,
+        "pe_d": 92063.9587675793
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 2.1724027803856596e-05,
+      "finite_volume_sherwood_d": 312.7872159785251,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.0367874054016966e-12,
+      "iterations": 22,
+      "concentration_bounds": [
+        0.0,
+        0.9999437525701467
+      ],
+      "re_radius": 173.5691020518094,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 4.557001082469993e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.2941925601289903,
+      "kL_m_s": 0.0007462396413113531,
+      "kLa_per_s": 0.11235576156875246
+    },
+    "size_12": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0012,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 138.0156932658198,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 378.69622265849324,
+        "pe_d": 100433.40956463196
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.9913692153535215e-05,
+      "finite_volume_sherwood_d": 327.75266898837805,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.088176265173508e-12,
+      "iterations": 22,
+      "concentration_bounds": [
+        0.0,
+        0.9999406668129169
+      ],
+      "re_radius": 189.34811132924662,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.0166719931826744e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3021155419293264,
+      "kL_m_s": 0.0007167818456537929,
+      "kLa_per_s": 0.09892714334826207
+    },
+    "size_13": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0013000000000000002,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 127.39910147614133,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 410.2542412133677,
+        "pe_d": 108802.86036168464
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.838186968018635e-05,
+      "finite_volume_sherwood_d": 342.12329365673594,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.8030227993014943e-08,
+      "iterations": 26,
+      "concentration_bounds": [
+        0.0,
+        0.9999376512264839
+      ],
+      "re_radius": 205.12712060668386,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.185957021397759e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3091704690018262,
+      "kL_m_s": 0.0006906552195884176,
+      "kLa_per_s": 0.08798885440537149
+    },
+    "size_14": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0014,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 118.29916565641696,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 441.8122597682421,
+        "pe_d": 117172.31115873728
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.706887898874447e-05,
+      "finite_volume_sherwood_d": 355.96535111217764,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 2.185831478822491e-08,
+      "iterations": 26,
+      "concentration_bounds": [
+        0.0,
+        0.9999347003827221
+      ],
+      "re_radius": 220.90612988412104,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.668771446046491e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.315508136672024,
+      "kL_m_s": 0.0006672701499836526,
+      "kLa_per_s": 0.07893750201049832
+    },
+    "size_15": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0015,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 110.41255461265582,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 473.37027832311657,
+        "pe_d": 125541.76195578995
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.593095372282817e-05,
+      "finite_volume_sherwood_d": 369.33350805311443,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.430461794577936e-08,
+      "iterations": 26,
+      "concentration_bounds": [
+        0.0,
+        0.9999318097971419
+      ],
+      "re_radius": 236.68513916155828,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.1546671709557313e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3212443248763173,
+      "kL_m_s": 0.0006461739686360596,
+      "kLa_per_s": 0.07134571860130548
+    },
+    "size_16": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0016,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 103.51176994936485,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 504.928296877991,
+        "pe_d": 133911.2127528426
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.4935269115151411e-05,
+      "finite_volume_sherwood_d": 382.2735131845909,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.618296349250084e-09,
+      "iterations": 30,
+      "concentration_bounds": [
+        0.0,
+        0.999928975661026
+      ],
+      "re_radius": 252.4641484389955,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.3699413486494046e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3264697293598935,
+      "kL_m_s": 0.0006270125469246598,
+      "kLa_per_s": 0.06490317851263072
+    },
+    "size_17": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0017,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 97.42284230528456,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 536.4863154328654,
+        "pe_d": 142280.66354989528
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.405672387308368e-05,
+      "finite_volume_sherwood_d": 394.8241268206259,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 9.410921051964294e-10,
+      "iterations": 30,
+      "concentration_bounds": [
+        0.0,
+        0.9999261946629223
+      ],
+      "re_radius": 268.2431577164327,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.985010272927893e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3312566383226054,
+      "kL_m_s": 0.0006095042923777608,
+      "kLa_per_s": 0.05937964056071264
+    },
+    "size_18": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0018000000000000002,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 92.01046217721318,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 568.04433398774,
+        "pe_d": 150650.11434694796
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.3275794769023474e-05,
+      "finite_volume_sherwood_d": 407.01854309236967,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 6.953599931100179e-10,
+      "iterations": 30,
+      "concentration_bounds": [
+        0.0,
+        0.9999234638686548
+      ],
+      "re_radius": 284.02216699387,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.4559355495635688e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3356635444199398,
+      "kL_m_s": 0.0005934220732837857,
+      "kLa_per_s": 0.0546010392290012
+    },
+    "size_19": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0019,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 87.16780627314934,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 599.6023525426143,
+        "pe_d": 159019.5651440006
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.2577068728548557e-05,
+      "finite_volume_sherwood_d": 418.8854586708366,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.1261665385256401e-10,
+      "iterations": 34,
+      "concentration_bounds": [
+        0.0,
+        0.9999207806397733
+      ],
+      "re_radius": 299.80117627130716,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.5847895786491914e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.339738407252173,
+      "kL_m_s": 0.0005785803630723646,
+      "kLa_per_s": 0.05043358100174028
+    },
+    "size_20": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.002,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 82.80941595949187,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 631.1603710974888,
+        "pe_d": 167389.01594105328
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.1948215292121128e-05,
+      "finite_volume_sherwood_d": 430.44988977689223,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 7.658398123661368e-11,
+      "iterations": 34,
+      "concentration_bounds": [
+        0.0,
+        0.9999181425772613
+      ],
+      "re_radius": 315.5801855487444,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.411629886149297e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3435210105067716,
+      "kL_m_s": 0.0005648259110897305,
+      "kLa_per_s": 0.04677290381612847
+    },
+    "size_21": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0021000000000000003,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 78.8661104376113,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 662.7183896523633,
+        "pe_d": 175758.46673810596
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.1379252659162978e-05,
+      "finite_volume_sherwood_d": 441.7338064426653,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 5.163197223999886e-11,
+      "iterations": 34,
+      "concentration_bounds": [
+        0.0,
+        0.9999155474818312
+      ],
+      "re_radius": 331.35919482618164,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.4675270348611643e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3470446975781711,
+      "kL_m_s": 0.0005520308504875778,
+      "kLa_per_s": 0.04353652601952181
+    },
+    "size_22": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0022,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 75.2812872359017,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 694.2764082072376,
+        "pe_d": 184127.9175351586
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.0862013901928298e-05,
+      "finite_volume_sherwood_d": 452.756631767608,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 9.867576952775268e-12,
+      "iterations": 38,
+      "concentration_bounds": [
+        0.0,
+        0.9999129933251479
+      ],
+      "re_radius": 347.1382041036188,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.380997031690789e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3503376715942228,
+      "kL_m_s": 0.0005400875247324571,
+      "kLa_per_s": 0.040658484081911264
+    },
+    "size_23": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0023,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 72.00818779086251,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 725.834426762112,
+        "pe_d": 192497.36833221125
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 1.0389752427931416e-05,
+      "finite_volume_sherwood_d": 463.53563985627005,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 6.725976066097019e-12,
+      "iterations": 38,
+      "concentration_bounds": [
+        0.0,
+        0.9999104782282716
+      ],
+      "re_radius": 362.917213381056,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.1431812005636116e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3534239843718283,
+      "kL_m_s": 0.0005289045481149806,
+      "kLa_per_s": 0.0380854580241048
+    },
+    "size_24": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0024,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 69.0078466329099,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 757.3924453169865,
+        "pe_d": 200866.81912926392
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 9.956846076767607e-06,
+      "finite_volume_sherwood_d": 474.0862766191576,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 4.664757627160933e-12,
+      "iterations": 38,
+      "concentration_bounds": [
+        0.0,
+        0.9999080004449292
+      ],
+      "re_radius": 378.69622265849324,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.021220842388252e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.356324299381745,
+      "kL_m_s": 0.0005184037667840687,
+      "kLa_per_s": 0.03577392763215781
+    },
+    "size_25": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0025,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 66.2475327675935,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 788.950463871861,
+        "pe_d": 209236.2699263166
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 9.558572233696902e-06,
+      "finite_volume_sherwood_d": 484.4224210691747,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.1069531572791206e-12,
+      "iterations": 42,
+      "concentration_bounds": [
+        0.0,
+        0.9999055583480649
+      ],
+      "re_radius": 394.4752319359305,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.0417825874255707e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.359056487925567,
+      "kL_m_s": 0.0005085178866687734,
+      "kLa_per_s": 0.033688055359996964
+    },
+    "size_26": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0026000000000000003,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 63.69955073807066,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 820.5084824267354,
+        "pe_d": 217605.72072336928
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 9.190934840093174e-06,
+      "finite_volume_sherwood_d": 494.5566001582036,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 8.029124414990871e-13,
+      "iterations": 42,
+      "concentration_bounds": [
+        0.0,
+        0.999903150418676
+      ],
+      "re_radius": 410.2542412133677,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.0226951639732607e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.361636100423349,
+      "kL_m_s": 0.000499188601907756,
+      "kLa_per_s": 0.03179808967508966
+    },
+    "size_27": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0027,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 61.340308118142126,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 852.0665009816099,
+        "pe_d": 225975.17152042192
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 8.850529846015651e-06,
+      "finite_volume_sherwood_d": 504.50016693427256,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 5.875562668828524e-13,
+      "iterations": 42,
+      "concentration_bounds": [
+        0.0,
+        0.9999007752362868
+      ],
+      "re_radius": 426.03325049080496,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 1.9036879048938157e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.3640767429319784,
+      "kL_m_s": 0.0004903651035315931,
+      "kLa_per_s": 0.030079146541012586
+    },
+    "size_28": {
+      "inputs": {
+        "gas_velocity_cm_s": 0.59,
+        "diameter_m": 0.0028,
+        "gas_fraction": 0.02686167219121404,
+        "assumed_slip_m_s": 0.21964380914192608,
+        "area_per_liquid_volume_m_inv": 59.14958282820848,
+        "D_m2_s": 2.6243515192092957e-09,
+        "nu_m2_s": 6.96e-07,
+        "re_d": 883.6245195364842,
+        "pe_d": 234344.62231747457
+      },
+      "mode": "clean",
+      "diffusivity_radius_units": 8.534439494372236e-06,
+      "finite_volume_sherwood_d": 514.263449443883,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.7194803626125176e-13,
+      "iterations": 46,
+      "concentration_bounds": [
+        0.0,
+        0.9998984314706497
+      ],
+      "re_radius": 441.8122597682421,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 2.0355267897705404e-14,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        220,
+        164
+      ],
+      "surface_equatorial_speed_over_slip": 1.366390380863477,
+      "kL_m_s": 0.000482002880293524,
+      "kLa_per_s": 0.028510269291356853
+    },
+    "diffusion": {
+      "inputs": null,
+      "mode": "diffusion",
+      "diffusivity_radius_units": 1.0,
+      "finite_volume_sherwood_d": 3.0000000000097597,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 0.0,
+      "iterations": 0,
+      "concentration_bounds": [
+        0.008922499932475491,
+        0.9999168178493676
+      ],
+      "re_radius": 0.0,
+      "creeping_q_max_error": 0.0,
+      "relative_oxygen_budget_error": 3.249844837672186e-12,
+      "outer_radius": 3.0,
+      "flow_cells": [
+        56,
+        56
+      ],
+      "scalar_cells": [
+        128,
+        96
+      ],
+      "surface_equatorial_speed_over_slip": 0.0
+    },
+    "creeping_coarse": {
+      "inputs": null,
+      "mode": "creeping",
+      "diffusivity_radius_units": 0.01,
+      "finite_volume_sherwood_d": 10.786488446366137,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.3877787807814457e-17,
+      "iterations": 2,
+      "concentration_bounds": [
+        0.0,
+        0.9999715865282828
+      ],
+      "re_radius": 0.0,
+      "creeping_q_max_error": 0.0021704390466318335,
+      "relative_oxygen_budget_error": 1.9877814980923342e-13,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        48,
+        48
+      ],
+      "scalar_cells": [
+        128,
+        96
+      ],
+      "surface_equatorial_speed_over_slip": 0.4946039329826979
+    },
+    "creeping_fine": {
+      "inputs": null,
+      "mode": "creeping",
+      "diffusivity_radius_units": 0.01,
+      "finite_volume_sherwood_d": 10.822839540801292,
+      "inverse_slip_length": 0.0,
+      "flow_residual": 1.3877787807814457e-17,
+      "iterations": 2,
+      "concentration_bounds": [
+        0.0,
+        0.9999716300514344
+      ],
+      "re_radius": 0.0,
+      "creeping_q_max_error": 0.0005108189075135883,
+      "relative_oxygen_budget_error": 2.1990907285168602e-13,
+      "outer_radius": 12.0,
+      "flow_cells": [
+        96,
+        96
+      ],
+      "scalar_cells": [
+        128,
+        96
+      ],
+      "surface_equatorial_speed_over_slip": 0.49871860354960623
+    }
+  },
+  "openlb": {
+    "diffusion": {
+      "exact_shell": {
+        "kappa": 1.0,
+        "gap_radii": 0.025,
+        "dt_radius_over_slip": 0.00012,
+        "replicas": 24,
+        "paths_per_replica": 16000,
+        "seed": 681373,
+        "velocity_sha256": "506c9678f9e37e1c849c259dbd2861e40279d31c78ad9fd2b5c533f8682c8acb",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          588,
+          610,
+          596,
+          600,
+          551,
+          596,
+          560,
+          543,
+          594,
+          546,
+          604,
+          577,
+          550,
+          589,
+          561,
+          598,
+          586,
+          572,
+          587,
+          563,
+          612,
+          618,
+          595,
+          559
+        ],
+        "maximum_steps": 2505,
+        "sh_d": 2.979973958333333,
+        "mc_95_halfwidth_sh": 0.04862149145293861
+      }
+    },
+    "potential": {
+      "potential_control": {
+        "kappa": 3.0073339427715852e-05,
+        "gap_radii": 0.0007677483004105126,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 12000,
+        "seed": 689292,
+        "velocity_sha256": "814a57e4cadbd0a008708a88787e598268469ade61012c8b3362f31c8e270553",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          1284,
+          1388,
+          1320,
+          1323,
+          1287,
+          1387,
+          1371,
+          1341,
+          1349,
+          1352,
+          1305,
+          1345,
+          1352,
+          1411,
+          1335,
+          1364,
+          1386,
+          1321,
+          1359,
+          1363,
+          1298,
+          1386,
+          1344,
+          1315
+        ],
+        "maximum_steps": 574,
+        "sh_d": 292.25785166859026,
+        "mc_95_halfwidth_sh": 3.1195683648984245
+      }
+    },
+    "low_fine": {
+      "primary": {
+        "kappa": 3.0073339427715852e-05,
+        "gap_radii": 0.0007677483004105126,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 24000,
+        "seed": 697211,
+        "velocity_sha256": "4acd28480f31cd322ba7123a33ef7005a401efb30e756fcba214e9f17609f1d3",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          2490,
+          2404,
+          2460,
+          2469,
+          2511,
+          2412,
+          2518,
+          2492,
+          2468,
+          2451,
+          2382,
+          2330,
+          2424,
+          2408,
+          2407,
+          2499,
+          2437,
+          2431,
+          2428,
+          2389,
+          2403,
+          2544,
+          2371,
+          2401
+        ],
+        "maximum_steps": 678,
+        "sh_d": 264.9067676440395,
+        "mc_95_halfwidth_sh": 2.4031089365899567
+      },
+      "larger_gap": {
+        "kappa": 3.0073339427715852e-05,
+        "gap_radii": 0.0013161399435608785,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 14000,
+        "seed": 705130,
+        "velocity_sha256": "4acd28480f31cd322ba7123a33ef7005a401efb30e756fcba214e9f17609f1d3",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          2337,
+          2373,
+          2418,
+          2450,
+          2370,
+          2366,
+          2428,
+          2429,
+          2406,
+          2411,
+          2392,
+          2331,
+          2406,
+          2502,
+          2368,
+          2428,
+          2478,
+          2442,
+          2415,
+          2357,
+          2364,
+          2423,
+          2429,
+          2345
+        ],
+        "maximum_steps": 921,
+        "sh_d": 261.1528410390244,
+        "mc_95_halfwidth_sh": 2.0039712567890438
+      },
+      "smaller_step": {
+        "kappa": 3.0073339427715852e-05,
+        "gap_radii": 0.0007677483004105126,
+        "dt_radius_over_slip": 0.003125,
+        "replicas": 24,
+        "paths_per_replica": 14000,
+        "seed": 713049,
+        "velocity_sha256": "4acd28480f31cd322ba7123a33ef7005a401efb30e756fcba214e9f17609f1d3",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          1441,
+          1377,
+          1450,
+          1439,
+          1419,
+          1451,
+          1486,
+          1367,
+          1390,
+          1410,
+          1428,
+          1380,
+          1437,
+          1437,
+          1388,
+          1410,
+          1352,
+          1449,
+          1371,
+          1458,
+          1402,
+          1393,
+          1387,
+          1459
+        ],
+        "maximum_steps": 1405,
+        "sh_d": 263.65821694189515,
+        "mc_95_halfwidth_sh": 2.7732177168007053
+      }
+    },
+    "high_fine": {
+      "primary": {
+        "kappa": 1.4325369466575362e-05,
+        "gap_radii": 0.0005298841774811522,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 24000,
+        "seed": 720968,
+        "velocity_sha256": "96aa088af648a43e3bd50d544a70094a5ccbb8dcc579978faf3a16336c627940",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          2472,
+          2502,
+          2500,
+          2549,
+          2620,
+          2545,
+          2427,
+          2515,
+          2453,
+          2515,
+          2565,
+          2548,
+          2567,
+          2472,
+          2495,
+          2519,
+          2537,
+          2574,
+          2437,
+          2574,
+          2458,
+          2469,
+          2489,
+          2569
+        ],
+        "maximum_steps": 723,
+        "sh_d": 395.8083894967156,
+        "mc_95_halfwidth_sh": 3.335193239140941
+      },
+      "larger_gap": {
+        "kappa": 1.4325369466575362e-05,
+        "gap_radii": 0.000908372875681975,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 14000,
+        "seed": 728887,
+        "velocity_sha256": "96aa088af648a43e3bd50d544a70094a5ccbb8dcc579978faf3a16336c627940",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          2466,
+          2523,
+          2526,
+          2470,
+          2486,
+          2478,
+          2461,
+          2480,
+          2548,
+          2428,
+          2327,
+          2411,
+          2435,
+          2524,
+          2496,
+          2516,
+          2501,
+          2485,
+          2500,
+          2513,
+          2438,
+          2482,
+          2359,
+          2454
+        ],
+        "maximum_steps": 750,
+        "sh_d": 388.9796122805216,
+        "mc_95_halfwidth_sh": 3.473835432340972
+      },
+      "smaller_step": {
+        "kappa": 1.4325369466575362e-05,
+        "gap_radii": 0.0005298841774811522,
+        "dt_radius_over_slip": 0.003125,
+        "replicas": 24,
+        "paths_per_replica": 14000,
+        "seed": 736806,
+        "velocity_sha256": "96aa088af648a43e3bd50d544a70094a5ccbb8dcc579978faf3a16336c627940",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          1415,
+          1439,
+          1440,
+          1418,
+          1474,
+          1455,
+          1460,
+          1423,
+          1465,
+          1444,
+          1457,
+          1458,
+          1477,
+          1438,
+          1406,
+          1455,
+          1471,
+          1464,
+          1460,
+          1453,
+          1469,
+          1500,
+          1424,
+          1456
+        ],
+        "maximum_steps": 1460,
+        "sh_d": 391.364177142719,
+        "mc_95_halfwidth_sh": 2.5368033479090375
+      }
+    },
+    "size_02": {
+      "size_class": {
+        "kappa": 0.00011948215292121129,
+        "gap_radii": 0.001530310490474316,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 744725,
+        "velocity_sha256": "1d7021deceafc1daeb097fba2b0c603ffa28c00623f0122e241262cbfc58fdaf",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          278,
+          279,
+          265,
+          274,
+          286,
+          280,
+          263,
+          290,
+          297,
+          295,
+          284,
+          263,
+          291,
+          277,
+          277,
+          304,
+          289,
+          275,
+          291,
+          323,
+          278,
+          283,
+          296,
+          291
+        ],
+        "maximum_steps": 759,
+        "sh_d": 124.14783602762677,
+        "mc_95_halfwidth_sh": 2.488444406146486
+      }
+    },
+    "size_03": {
+      "size_class": {
+        "kappa": 7.965476861414086e-05,
+        "gap_radii": 0.0012494932832301105,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 752644,
+        "velocity_sha256": "d12e4dbd1805e3524cdc9ce5c0f45d358b3e79d5e464fca9f510085c04b93b8c",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          301,
+          277,
+          286,
+          314,
+          307,
+          271,
+          290,
+          297,
+          292,
+          279,
+          293,
+          270,
+          300,
+          284,
+          264,
+          304,
+          286,
+          301,
+          304,
+          297,
+          287,
+          264,
+          302,
+          310
+        ],
+        "maximum_steps": 635,
+        "sh_d": 155.36790342033132,
+        "mc_95_halfwidth_sh": 3.2306096296983284
+      }
+    },
+    "size_04": {
+      "size_class": {
+        "kappa": 5.9741076460605645e-05,
+        "gap_radii": 0.0010820929251353004,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 760563,
+        "velocity_sha256": "4856a78e8014ce7ac89119c57076e3e93fb43d6c8530518011f391cbc000908a",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          308,
+          305,
+          301,
+          312,
+          292,
+          263,
+          285,
+          286,
+          294,
+          284,
+          293,
+          293,
+          296,
+          279,
+          285,
+          319,
+          285,
+          290,
+          289,
+          272,
+          275,
+          290,
+          282,
+          262
+        ],
+        "maximum_steps": 869,
+        "sh_d": 178.34547917694243,
+        "mc_95_halfwidth_sh": 3.613300350440979
+      }
+    },
+    "size_05": {
+      "size_class": {
+        "kappa": 4.779286116848451e-05,
+        "gap_radii": 0.000967853335429649,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 768482,
+        "velocity_sha256": "48052fb1250e458cf11db8cf65fba43bfeaea07de44297219425e4763d41ff4d",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          288,
+          320,
+          324,
+          285,
+          322,
+          282,
+          283,
+          302,
+          329,
+          313,
+          314,
+          284,
+          280,
+          293,
+          334,
+          301,
+          284,
+          290,
+          294,
+          292,
+          281,
+          316,
+          328,
+          310
+        ],
+        "maximum_steps": 648,
+        "sh_d": 208.25056003413073,
+        "mc_95_halfwidth_sh": 5.211951603943027
+      }
+    },
+    "size_06": {
+      "size_class": {
+        "kappa": 3.982738430707043e-05,
+        "gap_radii": 0.0008835251736190546,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 776401,
+        "velocity_sha256": "f806ef9645b43cbc5c8845cc5c57aeb344f6c6dbd265ac10ba5165739085da0d",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          267,
+          319,
+          311,
+          301,
+          321,
+          293,
+          290,
+          316,
+          298,
+          299,
+          293,
+          321,
+          324,
+          301,
+          294,
+          263,
+          281,
+          300,
+          303,
+          288,
+          303,
+          328,
+          324,
+          289
+        ],
+        "maximum_steps": 782,
+        "sh_d": 227.41555495875087,
+        "mc_95_halfwidth_sh": 5.510960941775702
+      }
+    },
+    "size_07": {
+      "size_class": {
+        "kappa": 3.413775797748894e-05,
+        "gap_radii": 0.0008179853643915541,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 784320,
+        "velocity_sha256": "3832c9b6054c54d2eb271c24266631792a5a6b6b26e887913b883b693ef766cc",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          287,
+          330,
+          313,
+          308,
+          319,
+          290,
+          328,
+          268,
+          322,
+          289,
+          283,
+          312,
+          308,
+          303,
+          294,
+          317,
+          318,
+          298,
+          277,
+          305,
+          300,
+          294,
+          307,
+          325
+        ],
+        "maximum_steps": 648,
+        "sh_d": 247.93187428861847,
+        "mc_95_halfwidth_sh": 5.665468535020026
+      }
+    },
+    "size_08": {
+      "size_class": {
+        "kappa": 2.9870538230302822e-05,
+        "gap_radii": 0.000765155245237158,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 792239,
+        "velocity_sha256": "0c4e0b19ee00479b836c289f1a9b716a6ab8b7e9aa8c6bd651038667c1f2eb1c",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          302,
+          323,
+          300,
+          330,
+          315,
+          315,
+          283,
+          281,
+          305,
+          307,
+          316,
+          299,
+          323,
+          282,
+          304,
+          302,
+          312,
+          301,
+          285,
+          302,
+          305,
+          310,
+          293,
+          318
+        ],
+        "maximum_steps": 843,
+        "sh_d": 265.6902934936077,
+        "mc_95_halfwidth_sh": 4.90205940205281
+      }
+    },
+    "size_09": {
+      "size_class": {
+        "kappa": 2.6551589538046948e-05,
+        "gap_radii": 0.0007213952834235334,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 800158,
+        "velocity_sha256": "b45e641d569366e8d980fd4276321806a0565dfda0a59f43d2a2dc8d1d8ad4ef",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          313,
+          264,
+          305,
+          296,
+          294,
+          292,
+          281,
+          300,
+          312,
+          274,
+          300,
+          311,
+          324,
+          284,
+          305,
+          306,
+          283,
+          328,
+          312,
+          298,
+          311,
+          311,
+          317,
+          334
+        ],
+        "maximum_steps": 649,
+        "sh_d": 279.55985241414805,
+        "mc_95_halfwidth_sh": 6.606603709913904
+      }
+    },
+    "size_10": {
+      "size_class": {
+        "kappa": 2.3896430584242255e-05,
+        "gap_radii": 0.000684375656676323,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 808077,
+        "velocity_sha256": "2e0a296b5b3f0482fffbe07a724c7452b90c36a53a8b805522edf269d5c5b616",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          290,
+          342,
+          300,
+          325,
+          300,
+          280,
+          319,
+          312,
+          304,
+          314,
+          298,
+          317,
+          317,
+          296,
+          291,
+          305,
+          306,
+          320,
+          300,
+          275,
+          282,
+          285,
+          302,
+          325
+        ],
+        "maximum_steps": 677,
+        "sh_d": 296.70187113289273,
+        "mc_95_halfwidth_sh": 6.697699487336586
+      }
+    },
+    "size_11": {
+      "size_class": {
+        "kappa": 2.1724027803856596e-05,
+        "gap_radii": 0.0006525265856312595,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 815996,
+        "velocity_sha256": "71818d2fae7e87942ce3886dac7ec8e5e7df8603feae49e037b8ad6615328b10",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          309,
+          308,
+          289,
+          298,
+          295,
+          277,
+          293,
+          301,
+          324,
+          268,
+          294,
+          315,
+          295,
+          306,
+          277,
+          303,
+          327,
+          305,
+          315,
+          298,
+          329,
+          297,
+          308,
+          311
+        ],
+        "maximum_steps": 590,
+        "sh_d": 308.49001051822626,
+        "mc_95_halfwidth_sh": 6.539855699512497
+      }
+    },
+    "size_12": {
+      "size_class": {
+        "kappa": 1.9913692153535215e-05,
+        "gap_radii": 0.0006247466416150553,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 823915,
+        "velocity_sha256": "48f7c2668c88c35b94efdc3d67468f986615b9da5356f3c16be8adbec0304933",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          296,
+          326,
+          308,
+          306,
+          290,
+          302,
+          314,
+          308,
+          290,
+          326,
+          298,
+          327,
+          273,
+          308,
+          327,
+          307,
+          316,
+          305,
+          330,
+          297,
+          304,
+          280,
+          283,
+          296
+        ],
+        "maximum_steps": 625,
+        "sh_d": 325.5351308958637,
+        "mc_95_halfwidth_sh": 7.02070697274586
+      }
+    },
+    "size_13": {
+      "size_class": {
+        "kappa": 1.838186968018635e-05,
+        "gap_radii": 0.0006002371579064832,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 831834,
+        "velocity_sha256": "965a8245b690b7a213342e656db1fcfcab64dc15c659f636e21b8cd50437a4b5",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          301,
+          305,
+          317,
+          315,
+          280,
+          309,
+          302,
+          296,
+          306,
+          331,
+          259,
+          303,
+          306,
+          305,
+          301,
+          304,
+          320,
+          314,
+          309,
+          331,
+          280,
+          300,
+          307,
+          328
+        ],
+        "maximum_steps": 667,
+        "sh_d": 339.3750768866391,
+        "mc_95_halfwidth_sh": 7.5691606977425065
+      }
+    },
+    "size_14": {
+      "size_class": {
+        "kappa": 1.706887898874447e-05,
+        "gap_radii": 0.000578402998072617,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 839753,
+        "velocity_sha256": "50dfb3b61e2abdcd58126882f73dc80feaa0f540c68a06628720aaa4f813c0b5",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          309,
+          313,
+          319,
+          283,
+          305,
+          313,
+          275,
+          305,
+          281,
+          322,
+          314,
+          303,
+          310,
+          340,
+          337,
+          304,
+          320,
+          318,
+          319,
+          310,
+          325,
+          322,
+          305,
+          319
+        ],
+        "maximum_steps": 706,
+        "sh_d": 359.0019643026784,
+        "mc_95_halfwidth_sh": 7.529889810471939
+      }
+    },
+    "size_15": {
+      "size_class": {
+        "kappa": 1.593095372282817e-05,
+        "gap_radii": 0.000558790383746385,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 847672,
+        "velocity_sha256": "73a8ca2d3288bc3d42206a5ddd982e46722406b624182dc33d8566a9cb4ee90a",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          298,
+          322,
+          334,
+          310,
+          324,
+          310,
+          314,
+          302,
+          308,
+          301,
+          260,
+          295,
+          318,
+          331,
+          305,
+          313,
+          318,
+          289,
+          319,
+          292,
+          295,
+          299,
+          297,
+          303
+        ],
+        "maximum_steps": 722,
+        "sh_d": 365.92488361005104,
+        "mc_95_halfwidth_sh": 7.918466882174214
+      }
+    },
+    "size_16": {
+      "size_class": {
+        "kappa": 1.4935269115151411e-05,
+        "gap_radii": 0.0005410464625676502,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 855591,
+        "velocity_sha256": "a4c193a9b11565fa8923c81d25860e3a515aaccb23d1a52163cad077f506c0db",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          321,
+          309,
+          320,
+          328,
+          316,
+          310,
+          323,
+          287,
+          328,
+          315,
+          274,
+          333,
+          303,
+          295,
+          272,
+          317,
+          314,
+          296,
+          283,
+          313,
+          334,
+          293,
+          308,
+          291
+        ],
+        "maximum_steps": 913,
+        "sh_d": 379.25447654083547,
+        "mc_95_halfwidth_sh": 9.252618475602265
+      }
+    },
+    "size_17": {
+      "size_class": {
+        "kappa": 1.405672387308368e-05,
+        "gap_radii": 0.0005248921678901678,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 863510,
+        "velocity_sha256": "e8e2134728c6adb56669a76386411346a0a98289647c3e2480922b7c2345d1ec",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          318,
+          298,
+          313,
+          307,
+          306,
+          334,
+          315,
+          328,
+          300,
+          318,
+          290,
+          313,
+          335,
+          313,
+          293,
+          302,
+          327,
+          323,
+          312,
+          330,
+          301,
+          295,
+          317,
+          298
+        ],
+        "maximum_steps": 597,
+        "sh_d": 396.37397084999793,
+        "mc_95_halfwidth_sh": 7.076305438654631
+      }
+    },
+    "size_18": {
+      "size_class": {
+        "kappa": 1.3275794769023474e-05,
+        "gap_radii": 0.000510103496824772,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 871429,
+        "velocity_sha256": "b8e07c547c96ee444e61c748378ea65a983e58b9788025fae73e823338053121",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          325,
+          303,
+          350,
+          287,
+          328,
+          307,
+          309,
+          299,
+          321,
+          316,
+          287,
+          296,
+          295,
+          290,
+          287,
+          282,
+          297,
+          303,
+          327,
+          308,
+          300,
+          317,
+          312,
+          321
+        ],
+        "maximum_steps": 596,
+        "sh_d": 401.3759505201544,
+        "mc_95_halfwidth_sh": 9.0952917974381
+      }
+    },
+    "size_19": {
+      "size_class": {
+        "kappa": 1.2577068728548557e-05,
+        "gap_radii": 0.0004964982850721156,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 879348,
+        "velocity_sha256": "2f13852307fee825f925518552e60787bc02e75a161e6157361c937c909d96d1",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          300,
+          343,
+          335,
+          335,
+          324,
+          278,
+          326,
+          321,
+          290,
+          301,
+          293,
+          308,
+          331,
+          291,
+          310,
+          299,
+          331,
+          300,
+          299,
+          308,
+          283,
+          314,
+          319,
+          329
+        ],
+        "maximum_steps": 604,
+        "sh_d": 418.02247156848273,
+        "mc_95_halfwidth_sh": 10.28004374784511
+      }
+    },
+    "size_20": {
+      "size_class": {
+        "kappa": 1.1948215292121128e-05,
+        "gap_radii": 0.0004839266677148245,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 887267,
+        "velocity_sha256": "686a339bb95f5d738e4d70c13df5751c3c48c6dac2dd455cc49f1c0cba2f92ab",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          297,
+          315,
+          278,
+          323,
+          298,
+          299,
+          268,
+          284,
+          331,
+          329,
+          312,
+          295,
+          313,
+          339,
+          295,
+          337,
+          322,
+          315,
+          291,
+          317,
+          308,
+          326,
+          297,
+          260
+        ],
+        "maximum_steps": 641,
+        "sh_d": 422.04261671625034,
+        "mc_95_halfwidth_sh": 12.189981993554111
+      }
+    },
+    "size_21": {
+      "size_class": {
+        "kappa": 1.1379252659162978e-05,
+        "gap_radii": 0.0004722640703246378,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 895186,
+        "velocity_sha256": "1e6240198c5a2e9b38e09870651909aeae4fdb9f670bb7557bf635d2e0f503df",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          338,
+          317,
+          312,
+          315,
+          308,
+          331,
+          322,
+          333,
+          326,
+          328,
+          338,
+          313,
+          321,
+          306,
+          281,
+          330,
+          330,
+          278,
+          302,
+          299,
+          299,
+          290,
+          335,
+          314
+        ],
+        "maximum_steps": 855,
+        "sh_d": 445.22955279569527,
+        "mc_95_halfwidth_sh": 10.284706162362497
+      }
+    },
+    "size_22": {
+      "size_class": {
+        "kappa": 1.0862013901928298e-05,
+        "gap_radii": 0.00046140597360436793,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 903105,
+        "velocity_sha256": "93fe85b6a00615608d8fd2c4895039839e106716f828910047c4b5352554699c",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          313,
+          321,
+          312,
+          308,
+          317,
+          310,
+          288,
+          320,
+          300,
+          333,
+          302,
+          308,
+          342,
+          348,
+          284,
+          335,
+          306,
+          322,
+          338,
+          318,
+          332,
+          324,
+          303,
+          317
+        ],
+        "maximum_steps": 775,
+        "sh_d": 457.81008855036356,
+        "mc_95_halfwidth_sh": 9.81174577458961
+      }
+    },
+    "size_23": {
+      "size_class": {
+        "kappa": 1.0389752427931416e-05,
+        "gap_radii": 0.00045126394447978646,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 911024,
+        "velocity_sha256": "91ca2d470821b4b0de02461496c4daed98148b627f750af5bef975d7a43528cb",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          312,
+          317,
+          306,
+          324,
+          306,
+          328,
+          324,
+          302,
+          315,
+          313,
+          293,
+          315,
+          316,
+          316,
+          325,
+          330,
+          343,
+          294,
+          318,
+          306,
+          333,
+          300,
+          343,
+          295
+        ],
+        "maximum_steps": 714,
+        "sh_d": 466.43174661651227,
+        "mc_95_halfwidth_sh": 8.7585906839247
+      }
+    },
+    "size_24": {
+      "size_class": {
+        "kappa": 9.956846076767607e-06,
+        "gap_radii": 0.0004417625868095273,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 918943,
+        "velocity_sha256": "213ef7af69ef3aa7ff48658837701707db4237e8c0ada1cad360a02cd08c9759",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          308,
+          317,
+          295,
+          302,
+          337,
+          297,
+          316,
+          306,
+          306,
+          322,
+          338,
+          302,
+          317,
+          307,
+          314,
+          337,
+          307,
+          321,
+          316,
+          315,
+          309,
+          313,
+          343,
+          290
+        ],
+        "maximum_steps": 651,
+        "sh_d": 474.0057786050057,
+        "mc_95_halfwidth_sh": 8.834711026239807
+      }
+    },
+    "size_25": {
+      "size_class": {
+        "kappa": 9.558572233696902e-06,
+        "gap_radii": 0.00043283717005412013,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 926862,
+        "velocity_sha256": "2877805b096ab286f7397749dd8a04a57cfefedd8c17e5b0c550319d2d92c285",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          327,
+          316,
+          320,
+          307,
+          324,
+          309,
+          325,
+          341,
+          308,
+          307,
+          306,
+          301,
+          325,
+          336,
+          321,
+          338,
+          332,
+          318,
+          333,
+          296,
+          335,
+          330,
+          296,
+          321
+        ],
+        "maximum_steps": 659,
+        "sh_d": 492.5717296753731,
+        "mc_95_halfwidth_sh": 8.692914722805947
+      }
+    },
+    "size_26": {
+      "size_class": {
+        "kappa": 9.190934840093174e-06,
+        "gap_radii": 0.0004244317646758148,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 934781,
+        "velocity_sha256": "1fd98965ff15f81a55d5a00135f3b4366e964f034546013301cdf36f226cf81c",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          317,
+          305,
+          312,
+          314,
+          309,
+          324,
+          315,
+          305,
+          286,
+          336,
+          325,
+          282,
+          332,
+          281,
+          325,
+          344,
+          323,
+          274,
+          336,
+          321,
+          277,
+          338,
+          312,
+          307
+        ],
+        "maximum_steps": 793,
+        "sh_d": 491.06069329385696,
+        "mc_95_halfwidth_sh": 13.347064258941707
+      }
+    },
+    "size_27": {
+      "size_class": {
+        "kappa": 8.850529846015651e-06,
+        "gap_radii": 0.0004164977610767035,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 942700,
+        "velocity_sha256": "4865e02e89f9aeeeda30291b52b311c7cc5cc4f682e4c92a0a0e4dda5fe84109",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          327,
+          310,
+          339,
+          326,
+          307,
+          333,
+          325,
+          316,
+          315,
+          306,
+          336,
+          325,
+          311,
+          335,
+          283,
+          340,
+          338,
+          327,
+          301,
+          303,
+          326,
+          324,
+          307,
+          333
+        ],
+        "maximum_steps": 671,
+        "sh_d": 513.2883479360147,
+        "mc_95_halfwidth_sh": 9.877486042211721
+      }
+    },
+    "size_28": {
+      "size_class": {
+        "kappa": 8.534439494372236e-06,
+        "gap_radii": 0.00040899268219577703,
+        "dt_radius_over_slip": 0.00625,
+        "replicas": 24,
+        "paths_per_replica": 3000,
+        "seed": 950619,
+        "velocity_sha256": "5debb2fe14d4ef662576a2a8e41c5cfcf5ad094adc7030ec85cc72e5d17e596f",
+        "executable_sha256": "91464b03e8bd39362d7054e840807df45edacc468c0e0a5a4dbf2332a55ccc42",
+        "escaped_counts": [
+          309,
+          312,
+          355,
+          311,
+          312,
+          303,
+          322,
+          310,
+          320,
+          309,
+          345,
+          309,
+          311,
+          338,
+          305,
+          312,
+          294,
+          310,
+          308,
+          316,
+          338,
+          326,
+          320,
+          311
+        ],
+        "maximum_steps": 575,
+        "sh_d": 516.7921042206409,
+        "mc_95_halfwidth_sh": 9.799001833097398
+      }
+    }
+  },
+  "openlb_vendor": {
+    "archive_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+    "original_files_checked": 2070,
+    "preexisting_vendor_config_ignored": true
+  },
+  "compiler": "g++-15 (Homebrew GCC 15.2.0) 15.2.0",
+  "source_sha256": {
+    "literature/sources/wild2023/evidence.toml": "7bcb705ae2686c99fa21c9ba3b890da2b03ef256e0c66ecb6d54ad4874016574",
+    "examples/mass_transfer/wild_column/protocol.toml": "c0ac418e17d1b08187baecca56833efdc8b93cc83f494ad7071174d41730bb68",
+    "examples/mass_transfer/wild_column/sphere.jl": "73071c0afe2129208776ec7ca47dc48b55316e4cd318b5ba799839f0114a9013",
+    "examples/mass_transfer/wild_column/run.py": "e89f61b0d200058061f84bec536d6aecc797e88e4a0d448a0c131574190bb634",
+    "examples/mass_transfer/wild_column/openlb/Makefile": "7496933479681423af2639132a88b683a2cae23148b5b7559aa9417e21d6a951",
+    "examples/mass_transfer/wild_column/openlb/config.mk": "aa9e674195ab2eb11b12b01ad624a44f5839e15001962dccfc426f8c9b659f8c",
+    "examples/mass_transfer/wild_column/openlb/oxygen.cpp": "8a1a9300c1afa1add2ae7036d2998070c838b8b64b575fbc3a98752c8b512d7f"
+  }
+}

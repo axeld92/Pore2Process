@@ -1,0 +1,62 @@
+title = "Revisiting Basics of kLa Dependency on Aeration in Bubble Columns: a Is Surprisingly Stable"
+authors = ["Moritz Wild", "Yannic Mast", "Ralf Takors"]
+year = 2023
+doi = "10.1002/cite.202200165"
+url = "https://doi.org/10.1002/cite.202200165"
+pdf_url = "https://d-nb.info/127739668X/34"
+pdf_sha256 = "5faa079bd26f2bba09013ba55ce5c0d4b24c1814ea9e58fe0e816093d434b3ab"
+specimen = "Deionized water, air, 60 mL liquid, 30 mm ID cylindrical column, 200 mm housing, 30 mm sintered sparger with 10–16 µm pores. Measurements at 37 °C and atmospheric pressure."
+size_measurement = "Section 2.4. Separate rectangular optical chamber, 7.5 mm sparger, one sixteenth of the gas flow, matched superficial velocity and pore Reynolds number. Images 40 mm above the sparger. Sauter means from 2500–20000 bubbles per distribution."
+holdup_measurement = "Section 2.5. Expansion of liquid height, 25 images per setting, gas fraction of the aerated volume. Eq. 4 uses interfacial area per liquid volume."
+reference_measurement = "Section 2.1. Dynamic nitrogen stripping and air reoxygenation, optical probe sampled every 0.2 s, 3 s probe response included in their fit."
+selection = "Lowest and highest aeration with identifiable water squares in ALL of Figs. 4, 7 and 8. Fig. 7 has no water square at 0.12 cm/s."
+digitization = "Filled square centres from vector paths in the German National Library PDF, in PDF points from top left. Axis values are read at the centres of the frame lines. Coordinates reproduce the drawing, not extra experimental precision. The paper does not identify the statistical meaning of the plotted bars. A missing distinguishable bar is not zero uncertainty."
+
+[fig4]
+page = 4
+quantity = "Sauter diameter (mm)"
+x_frame = [101.6471, 259.437]
+x_domain = [0.0, 0.8]
+y_frame = [184.506, 79.0692]
+y_domain = [0.0, 2.0]
+centres = [[139.0685,135.3853], [217.9965,96.5654]]
+uncertainty = "No separately visible vertical error bar at either selected square. Section 3.1 gives 1.67 mm at the upper setting."
+
+[fig7]
+page = 5
+quantity = "gas volume fraction"
+x_frame = [332.1837, 486.3380]
+x_domain = [0.0, 0.8]
+y_frame = [181.9700, 78.9148]
+y_domain = [0.0, 0.15]
+centres = [[368.7430,175.0011], [445.8520,163.5151]]
+low_bar_y = [172.097,177.905]
+upper_text_value = 0.026
+uncertainty = "Lower water bar is distinct, upper water bar is unresolved. Section 3.3 gives 0.026 at the upper condition, slightly below the plotted centre. Retain both readings."
+
+[fig8]
+page = 6
+quantity = "measured liquid-volume kLa (1/s), comparison only"
+x_frame = [106.9192,259.6175]
+x_domain = [0.0,0.8]
+y_frame = [180.5700,78.9268]
+y_domain = [0.0,0.25]
+centres = [[143.1327,163.0666], [219.5140,139.5176]]
+low_bar_y = [159.694,166.440]
+uncertainty = "Lower water bar is distinct, upper water bar is unresolved. The larger bars above the upper water square belong to other liquids."
+
+[fig5_high]
+page = 4
+gas_velocity_cm_s = 0.59
+quantity = "Relative number frequency of water bubble diameters. No histogram is published at 0.19 cm/s."
+image = "PDF page 4 embedded Im10.tif raster, 552 by 470 pixels. Intrinsic CMYK channels decode with white ink on dark background using Pillow convert('L')."
+x_tick_pixels = [117, 501]
+x_tick_mm = [0.5, 4.5]
+y_tick_pixels = [385, 72]
+y_tick_percent = [0, 30]
+diameter_start_mm = 0.2
+bin_spacing_mm = 0.1
+last_bin_mm = 2.8
+top_rows_px = [304,302,303,304,310,306,303,315,309,314,343,343,356,358,363,371,373,381,379,379,383,378,381,381,383,384,383]
+readout = "First bright pixel at the central column of each bar, between ordinate rows 280 and 384 inclusive. Calculate height from row 385. Repeat the integration at 384 and 386 to test the graphic baseline. The y axis is several pixels thick. These alternative readings are numerical digitization scenarios."
+tail = "Section 3.2 states a 2.8 mm maximum. Beyond 2.8 mm, the graphic shows identical one-pixel protrusions above the axis to 4.1 mm. Their frequencies cannot be distinguished from the plotting baseline. Do not assign those classes measured frequencies. Fig. 4 supplies the published d32 for the primary comparison. Keep the histogram's reconstructed surface area separate when it disagrees."
