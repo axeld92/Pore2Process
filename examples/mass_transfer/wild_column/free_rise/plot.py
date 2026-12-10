@@ -20,10 +20,12 @@ def draw(data,target):
     ref=data['held_out_high_kLa_per_s']
     a.axvline(ref,color='#37494d',lw=1,ls='--');b.axhline(ref,color='#37494d',lw=1,ls='--')
     a.set_title('Two counts over the full 52 ms',loc='left',weight='bold',pad=10);b.set_title('Uptake during the final 13 ms',loc='left',weight='bold',pad=10)
+    # The archived standard error is estimated from 16 independent replicates.
+    t15=2.13144954556
     for i,(k,label,col) in enumerate(zip(kinds,names,colors)):
         row=data['oxygen'][f'v_{k}_n80'];v=row['higher_statistics_budget'];y=2-i
         for dy,key,marker in [(.095,'surface','o'),(-.095,'inventory','D')]:
-            a.errorbar(v[key+'_effective_kLa_per_s'],y+dy,xerr=1.96*v[key+'_kLa_sampling_se'],fmt=marker,
+            a.errorbar(v[key+'_effective_kLa_per_s'],y+dy,xerr=t15*v[key+'_kLa_sampling_se'],fmt=marker,
                        color=col,mfc=col if key=='surface' else 'white',capsize=2.5,ms=5.6,lw=1.4)
         xx=[];yy=[]
         for g in ('5','6','n80'):
@@ -40,7 +42,7 @@ def draw(data,target):
     b.set_ylim(.045,.11);b.grid(axis='y',color='#eceff0');b.set_axisbelow(True)
     for ax in (a,b):ax.tick_params(length=3)
     b.text(10,.1028,'Wild column measurement',fontsize=8,color='#37494d')
-    fig.text(.067,.025,'Dashed line shows Wild et al.’s column measurement. Bars show 95% Monte Carlo sampling intervals only.',fontsize=8.1,color='#4c6061')
+    fig.text(.067,.025,'Dashed line shows Wild et al.’s column measurement. Bars show approximate 95% sampling intervals from 16 independent replicates.',fontsize=8.1,color='#4c6061')
     fig.savefig(target,dpi=180,facecolor='white')
     plt.close(fig)
 
