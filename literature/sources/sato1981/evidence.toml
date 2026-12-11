@@ -1,0 +1,7 @@
+url = "https://www.sciencedirect.com/science/article/pii/0301932281900033"
+implementation_crosscheck = "https://ansyshelp.ansys.com/public/views/secured/corp/v252/en/cfx_thry/i1306662.html"
+application_reference = "https://doi.org/10.1021/acsengineeringau.5c00101"
+quantity = "Additional liquid kinematic eddy viscosity from bubble agitation, in m2/s."
+conditions = "Published two-phase bubbly channel flow model. The undamped local algebraic term used in contemporary column calculations is a sensitivity scenario for Wild's batch column."
+expression = "nu_b = 0.6*sum_i(alpha_i*d_i*abs(u_bi-u_l)). Each alpha_i is the gas volume deposited by the tracked bubbles divided by local volume. All velocities and sizes are simulated or specified independently of the holdup comparison."
+uncertainty = "The constant and wall treatment are literature model assumptions. No effective-viscosity data for Wild's water are available."

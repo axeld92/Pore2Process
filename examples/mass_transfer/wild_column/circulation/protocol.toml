@@ -1,0 +1,27 @@
+[apparatus]
+inner_diameter_m = 0.030
+housing_height_m = 0.200
+liquid_volume_m3 = 0.000060
+superficial_gas_m_s = 0.0059
+temperature_K = 310.15
+gas_pressure_Pa = 101325
+source = "Wild, Mast and Takors (2023), sections 2.1–2.5. The whole bottom plate is porous. Treat the stated superficial velocity as actual reactor gas volume per area per second."
+[water]
+density = 993.3
+kinematic_viscosity = 6.96e-7
+surface_tension = 0.07005
+air_density = 1.138
+gravity = 9.80665
+[model]
+primary = "Uniform full-disk release, one equivalent diameter from Wild Fig. 4. Use the previously simulated isolated, clean air bubble at 37 °C to set its drag. No column holdup, inferred slip from holdup, or oxygen measurement enters the run."
+drag_controls = "Tomiyama et al. (1998) clean and fully contaminated branches. Alternative interfacial mobility is a scenario. Deionized water does not establish surface mobility."
+boundaries = "Closed batch liquid. Solid bottom and sidewall. Flat shear-free top. Predict its mean height from the initial water charge and instantaneous bubble inventory. The carrier uses a fixed grid. Recheck the carrier height using the predicted expansion."
+closure = "Dilute, two-way coupled point bubbles with added mass 0.5, small-bubble shear lift and wall repulsion. The 3D liquid equations use native forced TRT and a Smagorinsky subgrid viscosity. Individual pore orifices, bubble breakup/coalescence and resolved bubble wakes are outside this column-scale model."
+
+[verification]
+liquid_grids = [12, 18, 24, 30]
+stationary_primary_s = [6, 24]
+wake_mixing_extension_s = [12, 48]
+audits = "Native particle counts/volume, feed quantization, residence including censored active bubbles, plane-wise force deposition, zero feed, isolated quiescent trajectory, full-feed quiescent reference, two water collision operators, mean-height remesh, time step, particle sampling scale, release locations and independent random seeds."
+quality = "Record early numerical stops. Screen completed runs using the maximum density departure of 0.03 and maximum liquid Mach number of 0.15 over all observations. These are numerical diagnostics, not experimental error bars."
+additional_model = "Sato bubble-induced viscosity with a literature coefficient of 0.6, no wall damping. Use simulated local gas volume, equivalent diameters and slip to compute it. Check against the original molecular-plus-Smagorinsky model."

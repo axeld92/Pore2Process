@@ -1,0 +1,9 @@
+url = "https://onlinelibrary.wiley.com/doi/10.1002/ceat.202300130"
+geometry = "Section 2.1, rectangular 100 by 50 mm water column, static fill 500 mm. Deionized water, air, and 14 needles on the bottom."
+case = "Table 1, T3. Distinct experiment suggested for an independent circulation test."
+orifice_diameter_um = 200
+superficial_air_mm_s = 6
+mean_bubble_diameter_mm = 2.69
+velocity_measurement = "Sections 2.2–2.4. Simultaneous liquid PIV and shadowgraphy of bubble trajectories. Three camera fields centered at heights of 100, 250 and 400 mm."
+uncertainty = "No individual diameter uncertainty is printed for T3 in Table 1. Measurement errors and sample averaging are discussed in the article. Its measured velocities and size do not represent the Wild reactor."
+use = "Proposed independent test of the water and gas velocity profiles. No number from this source enters the Wild computation."

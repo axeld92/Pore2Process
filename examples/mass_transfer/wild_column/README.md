@@ -24,3 +24,5 @@ The runner verifies the stock OpenLB 1.9r0 archive, builds an external applicati
 The measured figure coordinates and the histogram bar heights are included. To re-read the optional high-aeration histogram from the [open-access PDF](https://d-nb.info/127739668X/34), run `python -m examples.mass_transfer.wild_column.extract_histogram path/to/paper.pdf` in a Python environment with Pillow and pypdf. The simulation needs neither package nor the PDF.
 
 The [freely rising bubble study](free_rise/REPORT.md) tests the high-aeration case with deforming bubbles and interacting wakes. It includes an independent balance of oxygen entering the liquid.
+
+The [feed-driven circulation study](circulation/REPORT.md) holds out the high-rate gas holdup. Starting from gas-free water, the primary column simulation predicts 1.66% at 0.59 cm/s, compared with 2.69% in Wild’s Fig. 7.

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "mass_transfer/wild_column/circulation"
+title = "Feed-driven gas holdup and liquid circulation in Wild’s water column"
+area = "mass_transfer"
+status = "complete"
+readme = "README.md"
+report = "REPORT.md"
+prerequisites = ["mass_transfer/wild_column/free_rise"]
+run_module = "examples.mass_transfer.wild_column.circulation.study"
+check_module = "examples.mass_transfer.wild_column.circulation.check"
+reference_files = ["reference/summary.json","reference/records.json.gz","reference/column.png","reference/circulation.png"]
+protocol_files = ["protocol.toml","suite.toml"]
+
+[validation]
+analytical_quiescent_rise_and_inventory = "passed"
+conservation_and_residence = "passed"
+liquid_circulation = "conditional"
+numerical_stability = "mixed"
+held_out_high_rate_holdup = "failed"
+oxygen_transport = "not_assessed"
+scope = "Dilute point bubbles in a 3D batched water column. Area-averaged flow, individual bubble residence and holdup are predicted for specified bubble drag and release assumptions. Wild did not report a radial velocity profile."
