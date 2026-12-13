@@ -1,0 +1,334 @@
+/*  Lattice Boltzmann sample, written in C++, using the OpenLB
+ *  library
+ *
+ *  Copyright (C) 2024 Michael Rennick, Tim Bingert
+ *  E-mail contact: info@openlb.net
+ *  The most recent release of OpenLB can be downloaded at
+ *  <http://www.openlb.net/>
+ *
+ *  This program is free software; you can redistribute it and/or
+ *  modify it under the terms of the GNU General Public License
+ *  as published by the Free Software Foundation; either version 2
+ *  of the License, or (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public
+ *  License along with this program; if not, write to the Free
+ *  Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+ *  Boston, MA  02110-1301, USA.
+ */
+
+/* phaseFieldBubble3d.cpp
+ * Gravity-free air bubble in a periodic water box. Adapted from the OpenLB
+ * contactAngle3d, flatInterfaceEOC2d and bubbleChannel2d examples.
+ * The exact continuum velocity is zero. No terminal speed is supplied.
+ */
+
+#include <olb.h>
+
+#include <cmath>
+#include <iomanip>
+#include <stdexcept>
+
+using namespace olb;
+using namespace olb::descriptors;
+using namespace olb::names;
+
+// === Step 1: Declarations ===
+using MyCase =
+    Case<NavierStokes, Lattice<double, D3Q19<RHO, NABLARHO, FORCE, EXTERNAL_FORCE, BODY_FORCE, TAU_EFF>>, Component1,
+         Lattice<double, D3Q19<FORCE, SOURCE, SOURCE_OLD, PHIWETTING, VELOCITY, OLD_PHIU, STATISTIC, CHEM_POTENTIAL,
+                               BOUNDARY>>>;
+
+using NSBulkDynamics      = MultiPhaseIncompressibleTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
+using NSInterfaceDynamics = MultiPhaseIncompressibleInterfaceTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
+using CHBulkDynamics      = WellBalancedCahnHilliardBGKdynamics<MyCase::value_t, MyCase::descriptor_t_of<Component1>>;
+using MixtureRules        = LinearTauViscosity;
+using Coupling            = WellBalancedCahnHilliardPostProcessor<MixtureRules>;
+
+namespace olb::parameters {
+
+struct USE_INTERFACE_TRT : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct RELAXATION_TIME_PF : public descriptors::FIELD_BASE<1> {};
+
+} // namespace olb::parameters
+
+Mesh<MyCase::value_t, MyCase::d> createMesh(MyCase::ParametersD& params)
+{
+  using T = MyCase::value_t;
+
+  const T              diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
+  const T              dx       = diameter / params.get<parameters::RESOLUTION>();
+  const T              side     = params.get<parameters::DOMAIN_L>() * diameter;
+  IndicatorCuboid3D<T> cuboid({side - dx, side - dx, side - dx}, {0., 0., 0.});
+
+  Mesh<T, MyCase::d> mesh(cuboid, dx, singleton::mpi().getSize());
+  mesh.setOverlap(params.get<parameters::OVERLAP>());
+  mesh.getCuboidDecomposition().setPeriodicity({true, true, true});
+  return mesh;
+}
+
+void prepareGeometry(MyCase& myCase)
+{
+  OstreamManager clout(std::cout, "prepareGeometry");
+  clout << "Prepare geometry ..." << std::endl;
+
+  auto& geometry = myCase.getGeometry();
+  geometry.rename(0, 1);
+  geometry.checkForErrors();
+  geometry.print();
+
+  clout << "Prepare geometry ... OK" << std::endl;
+}
+
+void prepareLattice(MyCase& myCase)
+{
+  using T            = MyCase::value_t;
+  using NSDESCRIPTOR = MyCase::descriptor_t_of<NavierStokes>;
+
+  OstreamManager clout(std::cout, "prepareLattice");
+  auto&          params     = myCase.getParameters();
+  auto&          geometry   = myCase.getGeometry();
+  auto&          sLatticeNS = myCase.getLattice(NavierStokes {});
+  auto&          sLatticeCH = myCase.getLattice(Component1 {});
+
+  const T rhoL = params.get<parameters::RHO_LIQUID>();
+  const T rhoG = params.get<parameters::RHO_VAPOR>();
+  sLatticeNS.setUnitConverter<MultiPhaseUnitConverterFromRelaxationTime<T, NSDESCRIPTOR>>(
+      params.get<parameters::RESOLUTION>(), params.get<parameters::LATTICE_RELAXATION_TIME>(), 1.,
+      params.get<parameters::PHYS_CHAR_LENGTH>(), params.get<parameters::NU_LIQUID>(), rhoL);
+  const auto& converter = sLatticeNS.getUnitConverter();
+  converter.print();
+  sLatticeCH.setUnitConverter(converter);
+
+  const T tauL  = converter.getLatticeRelaxationTime();
+  const T tauG  = converter.computeRelaxationTimefromPhysViscosity(params.get<parameters::NU_VAPOR>());
+  const T sigma = converter.computeLatticeSurfaceTension(params.get<parameters::SURFACE_TENSION>());
+  clout << "Lattice surface tension = " << sigma << ", tau liquid = " << tauL << ", tau gas = " << tauG << std::endl;
+
+  if (params.get<parameters::USE_INTERFACE_TRT>()) {
+    dynamics::set<NSInterfaceDynamics>(sLatticeNS, geometry, 1);
+    sLatticeNS.setParameter<collision::ITRT::TAU_MINUS>(params.get<collision::ITRT::TAU_MINUS>());
+    // Maximum gradient of the initial spherical tanh profile in lattice units.
+    sLatticeNS.setParameter<collision::ITRT::MAXNABLARHO>((1. - rhoG / rhoL) /
+                                                          params.get<parameters::INTERFACE_WIDTH>());
+  }
+  else {
+    dynamics::set<NSBulkDynamics>(sLatticeNS, geometry, 1);
+    sLatticeNS.setParameter<collision::TRT::MAGIC>((tauL - 0.5) * (1.6 - 0.5));
+  }
+  dynamics::set<CHBulkDynamics>(sLatticeCH, geometry, 1);
+  sLatticeCH.addPostProcessor<stage::PreCoupling>(meta::id<RhoWettingStatistics>());
+  sLatticeCH.addPostProcessor<stage::ChemPotCalc>(meta::id<ChemPotentialPhaseFieldProcessor>());
+
+  auto& coupling =
+      myCase.setCouplingOperator("Coupling", Coupling {}, NavierStokes {}, sLatticeNS, Component1 {}, sLatticeCH);
+  coupling.setParameter<MixtureRules::RHOS>({rhoG / rhoL, 1.});
+  coupling.setParameter<MixtureRules::TAUS>({tauG, tauL});
+
+  sLatticeNS.setParameter<OMEGA>(1. / tauL);
+  sLatticeCH.setParameter<OMEGA>(1. / params.get<parameters::RELAXATION_TIME_PF>());
+  sLatticeCH.setParameter<INTERFACE_WIDTH>(params.get<parameters::INTERFACE_WIDTH>());
+  sLatticeCH.setParameter<SCALAR>(sigma);
+  sLatticeCH.setParameter<ADDEND>(params.get<descriptors::ADDEND>());
+
+  auto& communicator = sLatticeCH.getCommunicator(stage::PreCoupling());
+  communicator.requestOverlap(1);
+  communicator.requestField<STATISTIC>();
+  communicator.requestField<PHIWETTING>();
+  communicator.requestField<CHEM_POTENTIAL>();
+  communicator.exchangeRequests();
+}
+
+void setInitialValues(MyCase& myCase)
+{
+  using T = MyCase::value_t;
+
+  auto&       params     = myCase.getParameters();
+  auto&       sLatticeNS = myCase.getLattice(NavierStokes {});
+  auto&       sLatticeCH = myCase.getLattice(Component1 {});
+  const auto& converter  = sLatticeNS.getUnitConverter();
+  auto        bulk       = myCase.getGeometry().getMaterialIndicator(1);
+
+  const T diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
+  const T centre   = (params.get<parameters::DOMAIN_L>() * diameter - converter.getPhysDeltaX()) / 2.;
+  const T width    = params.get<parameters::INTERFACE_WIDTH>() * converter.getPhysDeltaX();
+
+  SphericalInterface3D<T>    phi({centre, centre, centre}, diameter / 2., width, 1., true);
+  AnalyticalConst3D<T, T>    zero(0.);
+  AnalyticalConst3D<T, T>    one(1.);
+  AnalyticalConst3D<T, T>    rest(0., 0., 0.);
+  AnalyticalConst3D<T, T>    rhoG(params.get<parameters::RHO_VAPOR>() / params.get<parameters::RHO_LIQUID>());
+  AnalyticalConst3D<T, T>    tauG(converter.computeRelaxationTimefromPhysViscosity(params.get<parameters::NU_VAPOR>()));
+  AnalyticalConst3D<T, T>    tauL(converter.getLatticeRelaxationTime());
+  AnalyticalIdentity3D<T, T> rho(rhoG + (one - rhoG) * phi);
+  AnalyticalIdentity3D<T, T> tau(tauG + (tauL - tauG) * phi);
+
+  fields::set<RHO>(sLatticeNS, bulk, rho);
+  fields::set<TAU_EFF>(sLatticeNS, bulk, tau);
+  fields::set<EXTERNAL_FORCE>(sLatticeNS, bulk, rest);
+  fields::set<BODY_FORCE>(sLatticeNS, bulk, rest);
+  fields::set<CHEM_POTENTIAL>(sLatticeCH, bulk, zero);
+  fields::set<BOUNDARY>(sLatticeCH, bulk, zero);
+  fields::set<SOURCE>(sLatticeCH, bulk, zero);
+  fields::set<SOURCE_OLD>(sLatticeCH, bulk, zero);
+
+  // Zero initial hydrodynamic pressure as in the well-balanced example.
+  momenta::setIncompressiblePressure(sLatticeNS, bulk, zero);
+  momenta::setVelocity(sLatticeNS, bulk, rest);
+  sLatticeNS.iniEquilibrium(bulk, zero, rest);
+  momenta::setOrderParameter(sLatticeCH, bulk, phi);
+  momenta::setVelocity(sLatticeCH, bulk, rest);
+  sLatticeCH.iniEquilibrium(bulk, phi, rest);
+  sLatticeNS.initialize();
+  sLatticeCH.initialize();
+}
+
+void applyCoupling(MyCase& myCase)
+{
+  auto& sLatticeCH = myCase.getLattice(Component1 {});
+  sLatticeCH.executePostProcessors(stage::PreCoupling());
+  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
+  sLatticeCH.executePostProcessors(stage::ChemPotCalc());
+  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
+  myCase.getOperator("Coupling").apply();
+}
+
+bool getResults(MyCase& myCase, std::size_t iT)
+{
+  using T            = MyCase::value_t;
+  using NSDESCRIPTOR = MyCase::descriptor_t_of<NavierStokes>;
+  using CHDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
+
+  OstreamManager clout(std::cout, "getResults");
+  auto&          sLatticeNS = myCase.getLattice(NavierStokes {});
+  auto&          sLatticeCH = myCase.getLattice(Component1 {});
+  auto&          geometry   = myCase.getGeometry();
+  const auto&    converter  = sLatticeNS.getUnitConverter();
+
+  SuperLatticeDensity3D phi(sLatticeCH);
+  SuperSum3D<T>         sumPhi(phi, geometry, 1);
+  SuperMin3D<T>         minPhi(phi, geometry, 1);
+  SuperMax3D<T>         maxPhi(phi, geometry, 1);
+
+  SuperLatticeExternalScalarField3D<T, NSDESCRIPTOR, RHO> rho(sLatticeNS);
+  SuperMin3D<T>                                           minRho(rho, geometry, 1);
+
+  SuperLatticePhysVelocity3D velocity(sLatticeNS, converter);
+  SuperEuklidNorm3D<T>       speed(velocity);
+  SuperMax3D<T>              maxSpeed(speed, geometry, 1);
+  SuperSum3D<T>              sumSpeed(speed, geometry, 1);
+
+  SuperIndicatorFieldThreshold3D<T, CHDESCRIPTOR, PHIWETTING> liquid(geometry, sLatticeCH, {1}, 0.99, "higher");
+  SuperMax3D<T>                                               maxLiquidSpeed(speed, liquid);
+
+  int input[4] {};
+  T   sum[2] {}, totalSpeed[2] {};
+  T   low {}, high {}, lowestRho {}, peak {}, liquidPeak {};
+  sumSpeed(totalSpeed, input);
+  sumPhi(sum, input);
+  minPhi(&low, input);
+  maxPhi(&high, input);
+  minRho(&lowestRho, input);
+  maxSpeed(&peak, input);
+  maxLiquidSpeed(&liquidPeak, input);
+
+  // The second component of SuperSum3D is the number of included cells.
+  const T gas = sum[1] - sum[0];
+  clout << std::setprecision(12) << iT << " " << converter.getPhysTime(iT) << " " << sum[1] << " " << gas << " " << low
+        << " " << high << " " << converter.getPhysDensity(lowestRho) << " " << peak << " " << liquidPeak << std::endl;
+  return std::isfinite(gas) && std::isfinite(totalSpeed[0]) && std::isfinite(lowestRho) && lowestRho > 0. &&
+         std::isfinite(liquidPeak) && converter.getLatticeVelocity(peak) < 0.1;
+}
+
+bool simulate(MyCase& myCase)
+{
+  using T = MyCase::value_t;
+
+  OstreamManager clout(std::cout, "simulate");
+  auto&          sLatticeNS = myCase.getLattice(NavierStokes {});
+  auto&          sLatticeCH = myCase.getLattice(Component1 {});
+  const auto&    converter  = sLatticeNS.getUnitConverter();
+  auto&          params     = myCase.getParameters();
+
+  const std::size_t iTmax    = converter.getLatticeTime(params.get<parameters::MAX_PHYS_T>());
+  const std::size_t statIter = params.get<parameters::LATTICE_STAT_ITER_T>();
+  util::Timer<T>    timer(iTmax, myCase.getGeometry().getStatistics().getNvoxel());
+  timer.start();
+
+  clout << "step time_s cells gas_cells min_phi max_phi min_density_kg_m3 max_speed_m_s max_liquid_speed_m_s"
+        << std::endl;
+  applyCoupling(myCase);
+  if (!getResults(myCase, 0)) {
+    return false;
+  }
+
+  for (std::size_t iT = 1; iT <= iTmax; ++iT) {
+    sLatticeNS.collideAndStream();
+    sLatticeCH.collideAndStream();
+    applyCoupling(myCase);
+
+    if (iT % statIter == 0 || iT == iTmax || !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
+      if (!getResults(myCase, iT) || !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
+        clout << "Density, finiteness or lattice speed check failed at step " << iT << std::endl;
+        return false;
+      }
+    }
+  }
+
+  timer.stop();
+  timer.printSummary();
+  return true;
+}
+
+int main(int argc, char* argv[])
+{
+  initialize(&argc, &argv);
+
+  MyCase::ParametersD myCaseParameters;
+  {
+    using namespace olb::parameters;
+    myCaseParameters.set<RESOLUTION>(24);
+    myCaseParameters.set<USE_INTERFACE_TRT>(true);
+    myCaseParameters.set<collision::ITRT::TAU_MINUS>(1.);
+    myCaseParameters.set<OVERLAP>(2);
+    myCaseParameters.set<DOMAIN_L>(3.); // periodic box side in bubble diameters
+    myCaseParameters.set<PHYS_CHAR_LENGTH>(1.66811966979271e-3);
+    myCaseParameters.set<LATTICE_RELAXATION_TIME>(0.50075);
+    myCaseParameters.set<RHO_LIQUID>(993.3);
+    myCaseParameters.set<RHO_VAPOR>(1.138);
+    myCaseParameters.set<NU_LIQUID>(6.96e-7);
+    myCaseParameters.set<NU_VAPOR>(1.90e-5 / 1.138);
+    myCaseParameters.set<SURFACE_TENSION>(0.07005);
+    myCaseParameters.set<parameters::INTERFACE_WIDTH>(6.);
+    myCaseParameters.set<RELAXATION_TIME_PF>(0.8);
+    myCaseParameters.set<descriptors::ADDEND>(0.);
+    myCaseParameters.set<MAX_PHYS_T>(0.001);
+    myCaseParameters.set<LATTICE_STAT_ITER_T>(24);
+  }
+  myCaseParameters.fromCLI(argc, argv);
+  if (myCaseParameters.get<parameters::RESOLUTION>() < 1 || myCaseParameters.get<parameters::OVERLAP>() < 1 ||
+      myCaseParameters.get<parameters::LATTICE_STAT_ITER_T>() < 1 ||
+      myCaseParameters.get<parameters::PHYS_CHAR_LENGTH>() <= 0. ||
+      myCaseParameters.get<parameters::RHO_LIQUID>() <= 0. || myCaseParameters.get<parameters::RHO_VAPOR>() <= 0. ||
+      myCaseParameters.get<parameters::NU_LIQUID>() <= 0. || myCaseParameters.get<parameters::NU_VAPOR>() <= 0. ||
+      myCaseParameters.get<parameters::SURFACE_TENSION>() < 0. ||
+      myCaseParameters.get<parameters::RELAXATION_TIME_PF>() <= 0.5 ||
+      myCaseParameters.get<collision::ITRT::TAU_MINUS>() <= 0.5 ||
+      myCaseParameters.get<parameters::INTERFACE_WIDTH>() <= 0. ||
+      myCaseParameters.get<parameters::LATTICE_RELAXATION_TIME>() <= 0.5 ||
+      myCaseParameters.get<parameters::DOMAIN_L>() <= 1. || myCaseParameters.get<parameters::MAX_PHYS_T>() <= 0.) {
+    throw std::invalid_argument("Invalid bubble properties, discretization or output interval");
+  }
+
+  Mesh   mesh = createMesh(myCaseParameters);
+  MyCase myCase(myCaseParameters, mesh);
+  prepareGeometry(myCase);
+  prepareLattice(myCase);
+  setInitialValues(myCase);
+  return simulate(myCase) ? 0 : 1;
+}

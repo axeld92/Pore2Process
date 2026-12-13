@@ -26,6 +26,22 @@ Preserve completed examples and unrelated files.
 
 ## OpenLB
 
+- Use OpenLB throughout the simulation, including two-phase flow, bubble
+  motion, mass transfer and coupling. Keep previous hybrid results as
+  historical comparisons and identify their solver provenance. Do not feed
+  another solver's results into a calculation described as fully OpenLB.
+- Exhaust relevant native OpenLB approaches before considering another
+  solver for two-phase flow. Document any fundamental limitation with a
+  reproducible case, the native alternatives tried and the verification
+  results. A failure in one setup alone does not establish such a limit.
+- Search the installed OpenLB source and examples before implementing any
+  capability. If OpenLB already provides it, use that implementation. Do
+  not write a substitute, including in scripts, generated code or helpers.
+- Follow the installed OpenLB coding style for all implementation files,
+  including headers and templated classes. Use the closest stock example
+  and source headers as references for naming, namespaces, types, templates,
+  include guards, file organization and formatting. Follow OpenLB's
+  `.clang-format` and `.editorconfig`.
 - Porous-media simulations must use at least TRT collision dynamics. Reuse
   stock OpenLB TRT or a suitable more advanced model; retain older BGK runs
   as historical evidence and revalidate new results after a dynamics change.

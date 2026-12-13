@@ -1,0 +1,54 @@
+# Can OpenLB keep an air bubble still in water?
+
+**The current phase-field setup has yet to pass this test.** With gravity off, a spherical bubble at equilibrium should leave the water still. The initial diffuse interface can take time to relax. To trust a rising-bubble calculation we need the artificial motion to decay, the gas volume to settle and the result to hold on finer grids.
+
+This test uses OpenLB 1.9r0 for both phases, surface tension, velocity and diagnostics. It takes no drag, rise speed, flow field or holdup from the [earlier hybrid study](../free_rise/REPORT.md). It does not calculate drag, column holdup or oxygen transfer.
+
+## What happened
+
+At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.
+
+| Cells across diameter | Interface width in cells | TRT | Interface TRT | Initial minimum density (kg/m³) |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 4 | Completed | Completed | 6.95 |
+| 16 | 4 | Stopped at 0.416 ms | Stopped at final sample | 1.93 |
+| 24 | 4 | Stopped at 0.208 ms | Stopped at 0.292 ms | 1.15 |
+| 16 | 6 | Completed | Completed | 9.60 |
+| 24 | 6 | Stopped at 0.666 ms | Completed | 1.73 |
+
+At 24 cells and width 4 the minimum density is close to the specified air density of 1.138 kg/m³. Neither model completes that run. The 12-cell runs last longer, but the diffuse transition occupies so much of the bubble that even its lightest fluid is six times as dense as the specified air.
+
+The default case uses interface TRT at 24 cells with width 6. This keeps the same physical interface width as 16 cells with width 4, about 0.417 mm. The highest sampled liquid speed reaches **7.84 mm/s** and ends at **1.25 mm/s**. The integrated gas volume falls by **0.36%**. Initially the diffuse gas volume already exceeds that of a sharp sphere of the nominal diameter by **15.4%**. This initial size bias is separate from the subsequent drift.
+
+Both 16-cell controls with surface tension removed remain still to numerical precision. Halving the time step at 16 cells with width 4 does not restore stability. At 24 cells with width 4, varying the interface TRT relaxation time from 1 to 0.6 or 1.6 also fails. These checks implicate the coupled interface calculation. They do not isolate a specific operator or establish a limitation of OpenLB.
+
+The next useful test is to refine the grid at a fixed, resolved interface width in cells, follow the bubble for longer and check for both a realistic air core and diminishing liquid motion. A single quiet final sample would be insufficient.
+
+## Physical and numerical inputs
+
+- [Wild, Mast and Takors, Fig. 4 and §2.4](../../../../literature/sources/wild2023/evidence.toml) give a Sauter diameter of about 1.67 mm for deionized water at 37 °C and 0.59 cm/s superficial gas velocity. They measured bubble sizes in a separate optical chamber. No distinct uncertainty bar is visible for this point. We use the digitized diameter for one nominal sphere. There is no gas feed in this test.
+- The [material scenarios](../free_rise/protocol.toml) use water density 993.3 kg/m³, water kinematic viscosity 6.96 × 10⁻⁷ m²/s, air density 1.138 kg/m³ and air dynamic viscosity 1.90 × 10⁻⁵ Pa s. These are property inputs, separate from Wild’s measurements.
+- The periodic cube spans three nominal diameters. Both lattices use D3Q19. The initial velocity and hydrodynamic pressure are zero. OpenLB’s `SphericalInterface3D` sets the liquid phase field φ. The first sample follows the first force evaluation, so its reported velocity can already include a half-step force correction.
+- The [application](openlb/phaseFieldBubble3d.cpp) follows the installed `contactAngle3d`, `flatInterfaceEOC2d` and `bubbleChannel2d` examples. It uses `WellBalancedCahnHilliardBGKdynamics` for the phase field, `ChemPotentialPhaseFieldProcessor`, `WellBalancedCahnHilliardPostProcessor` with `LinearTauViscosity`, and either `MultiPhaseIncompressibleTRTdynamics` or `MultiPhaseIncompressibleInterfaceTRTdynamics` for momentum.
+- The phase relaxation time is 0.8. The liquid relaxation times 0.500375, 0.5005 and 0.50075 at 12, 16 and 24 cells keep the velocity conversion constant. The corresponding sampling intervals are 12, 16 and 24 steps. The half-step checks use 0.50025 and 32 steps at 16 cells.
+
+## Reproduction
+
+Use the project’s existing external build helper from the repository root. It checks the OpenLB distribution and uses its `onlysample` target. All generated files stay outside OpenLB.
+
+```sh
+source scripts/env.sh
+case_dir=examples/mass_transfer/wild_column/phaseFieldBubble3d
+build_dir="$PWD/.local/wild_column/phaseFieldBubble3d"
+result_dir="$PWD/results/mass_transfer/wild_column/phaseFieldBubble3d"
+.venv/bin/python -c "from pore2process_demo.runtime.openlb import build_case; build_case('$case_dir/openlb', '$build_dir', '$result_dir/build')"
+mkdir -p "$result_dir/repeat"
+cd "$result_dir/repeat"
+export OMP_NUM_THREADS=1
+"$build_dir/phaseFieldBubble3d" > default.log
+"$build_dir/phaseFieldBubble3d" --RESOLUTION 16 --LATTICE_RELAXATION_TIME 0.5005 --LATTICE_STAT_ITER_T 16 --INTERFACE_WIDTH 4 --SURFACE_TENSION 0 > control.log
+```
+
+The [reference record](reference/rest.json) contains the exact argument lists, build hashes, exit codes and sampled outputs for all 16 runs. Append any run’s `options` to the same executable. An empty list uses the defaults. The application returns 1 if a diagnostic detects a nonfinite state, nonpositive density or peak lattice speed at least 0.1. Nine runs triggered a stop. A normal exit means only that the case ran to the end.
+
+Each row records the step, physical time, cell count, integrated gas volume in cell units, extrema of φ, minimum physical density from the momentum lattice, maximum speed anywhere and maximum speed in liquid cells (φ > 0.99). Gas volume is the sum of 1 − φ times the cell volume. The density and velocity reductions use OpenLB functors. For a zero velocity field, the maximum functor returns its positive initialization value of about 2.23 × 10⁻³⁰⁸ m/s.

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "mass_transfer/wild_column/phaseFieldBubble3d"
+title = "Stationary air bubble in water using OpenLB phase-field dynamics"
+area = "mass_transfer"
+status = "in_progress"
+readme = "README.md"
+report = "README.md"
+prerequisites = []
+run_module = ""
+check_module = ""
+reference_files = ["reference/rest.json"]
+protocol_files = ["openlb/phaseFieldBubble3d.cpp", "openlb/config.mk", "openlb/Makefile"]
+
+[validation]
+zero_surface_tension_control = "passed"
+numerical_stability = "mixed"
+stationary_bubble_under_refinement = "failed"
+drag = "not_assessed"
+gas_holdup = "not_assessed"
+oxygen_transport = "not_assessed"
+scope = "Gravity-free periodic 3D bubble using the high-feed water diameter from Wild et al. The test measures numerical motion and gas volume drift."
