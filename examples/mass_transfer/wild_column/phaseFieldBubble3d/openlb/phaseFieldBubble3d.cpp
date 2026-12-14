@@ -39,15 +39,16 @@ using namespace olb::descriptors;
 using namespace olb::names;
 
 // === Step 1: Declarations ===
-using MyCase =
-    Case<NavierStokes, Lattice<double, D3Q19<RHO, NABLARHO, FORCE, EXTERNAL_FORCE, BODY_FORCE, TAU_EFF>>, Component1,
-         Lattice<double, D3Q19<FORCE, SOURCE, SOURCE_OLD, PHIWETTING, VELOCITY, OLD_PHIU, STATISTIC, CHEM_POTENTIAL,
-                               BOUNDARY>>>;
+using MyCase = Case<
+    NavierStokes, Lattice<double, D3Q19<RHO, NABLARHO, FORCE, EXTERNAL_FORCE, BODY_FORCE, TAU_EFF, SCALAR>>, Component1,
+    Lattice<double,
+            D3Q19<FORCE, SOURCE, SOURCE_OLD, PHIWETTING, VELOCITY, OLD_PHIU, STATISTIC, CHEM_POTENTIAL, BOUNDARY>>>;
 
 using NSBulkDynamics        = MultiPhaseIncompressibleTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
 using NSInterfaceDynamics   = MultiPhaseIncompressibleInterfaceTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
 using NSRegularizedDynamics = MultiPhaseIncompressibleRLBdynamics<MyCase::value_t, MyCase::descriptor_t>;
 using CHBulkDynamics        = WellBalancedCahnHilliardBGKdynamics<MyCase::value_t, MyCase::descriptor_t_of<Component1>>;
+using ACBulkDynamics        = ConservativePhaseFieldBGKdynamics<MyCase::value_t, MyCase::descriptor_t_of<Component1>>;
 using MixtureRules          = LinearTauViscosity;
 using Coupling              = WellBalancedCahnHilliardPostProcessor<MixtureRules>;
 
@@ -58,6 +59,8 @@ struct USE_RLB : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct MATCH_INITIAL_VOLUME : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct INITIALIZE_CAPILLARY_PRESSURE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct FLAT_INTERFACE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct USE_ALLEN_CAHN : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct USE_LIANG_SINGLE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct PHASE_ONLY : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct INTERFACE_SHIFT : public descriptors::FIELD_BASE<1> {};
 struct PHASE_RELAXATION_STEPS : public descriptors::TYPED_FIELD_BASE<std::size_t, 1> {};
@@ -109,7 +112,7 @@ void prepareLattice(MyCase& myCase)
   auto&          params     = myCase.getParameters();
   auto&          geometry   = myCase.getGeometry();
   auto&          sLatticeNS = myCase.getLattice(NavierStokes {});
-  auto&          sLatticeCH = myCase.getLattice(Component1 {});
+  auto&          sLatticePF = myCase.getLattice(Component1 {});
 
   const T rhoL = params.get<parameters::RHO_LIQUID>();
   const T rhoG = params.get<parameters::RHO_VAPOR>();
@@ -118,7 +121,7 @@ void prepareLattice(MyCase& myCase)
       params.get<parameters::PHYS_CHAR_LENGTH>(), params.get<parameters::NU_LIQUID>(), rhoL);
   const auto& converter = sLatticeNS.getUnitConverter();
   converter.print();
-  sLatticeCH.setUnitConverter(converter);
+  sLatticePF.setUnitConverter(converter);
 
   const T tauL  = converter.getLatticeRelaxationTime();
   const T tauG  = converter.computeRelaxationTimefromPhysViscosity(params.get<parameters::NU_VAPOR>());
@@ -139,22 +142,38 @@ void prepareLattice(MyCase& myCase)
     dynamics::set<NSBulkDynamics>(sLatticeNS, geometry, 1);
     sLatticeNS.setParameter<collision::TRT::MAGIC>((tauL - 0.5) * (1.6 - 0.5));
   }
-  dynamics::set<CHBulkDynamics>(sLatticeCH, geometry, 1);
-  sLatticeCH.addPostProcessor<stage::PreCoupling>(meta::id<RhoWettingStatistics>());
-  sLatticeCH.addPostProcessor<stage::ChemPotCalc>(meta::id<ChemPotentialPhaseFieldProcessor>());
-
-  auto& coupling =
-      myCase.setCouplingOperator("Coupling", Coupling {}, NavierStokes {}, sLatticeNS, Component1 {}, sLatticeCH);
-  coupling.setParameter<MixtureRules::RHOS>({rhoG / rhoL, 1.});
-  coupling.setParameter<MixtureRules::TAUS>({tauG, tauL});
+  if (params.get<parameters::USE_ALLEN_CAHN>()) {
+    dynamics::set<ACBulkDynamics>(sLatticePF, geometry, 1);
+    if (params.get<parameters::USE_LIANG_SINGLE>()) {
+      sLatticePF.addPostProcessor<stage::PostCoupling>(meta::id<LiangSinglePostProcessor>());
+    }
+    else {
+      auto& coupling = myCase.setCouplingOperator("Coupling", LiangPostProcessor {}, NavierStokes {}, sLatticeNS,
+                                                  Component1 {}, sLatticePF);
+      coupling.setParameter<LiangPostProcessor::RHOS>({rhoG / rhoL, 1.});
+      coupling.setParameter<LiangPostProcessor::TAUS>({tauG, tauL});
+      coupling.setParameter<LiangPostProcessor::SIGMA>(sigma);
+      coupling.setParameter<LiangPostProcessor::W>(params.get<parameters::INTERFACE_WIDTH>());
+      coupling.setParameter<LiangPostProcessor::SWITCH>(params.get<parameters::PHASE_ONLY>() ? 0. : 1.);
+    }
+  }
+  else {
+    dynamics::set<CHBulkDynamics>(sLatticePF, geometry, 1);
+    auto& coupling =
+        myCase.setCouplingOperator("Coupling", Coupling {}, NavierStokes {}, sLatticeNS, Component1 {}, sLatticePF);
+    coupling.setParameter<MixtureRules::RHOS>({rhoG / rhoL, 1.});
+    coupling.setParameter<MixtureRules::TAUS>({tauG, tauL});
+  }
+  sLatticePF.addPostProcessor<stage::PreCoupling>(meta::id<RhoWettingStatistics>());
+  sLatticePF.addPostProcessor<stage::ChemPotCalc>(meta::id<ChemPotentialPhaseFieldProcessor>());
 
   sLatticeNS.setParameter<OMEGA>(1. / tauL);
-  sLatticeCH.setParameter<OMEGA>(1. / params.get<parameters::RELAXATION_TIME_PF>());
-  sLatticeCH.setParameter<INTERFACE_WIDTH>(params.get<parameters::INTERFACE_WIDTH>());
-  sLatticeCH.setParameter<SCALAR>(sigma);
-  sLatticeCH.setParameter<ADDEND>(params.get<descriptors::ADDEND>());
+  sLatticePF.setParameter<OMEGA>(1. / params.get<parameters::RELAXATION_TIME_PF>());
+  sLatticePF.setParameter<INTERFACE_WIDTH>(params.get<parameters::INTERFACE_WIDTH>());
+  sLatticePF.setParameter<SCALAR>(sigma);
+  sLatticePF.setParameter<ADDEND>(params.get<descriptors::ADDEND>());
 
-  auto& communicator = sLatticeCH.getCommunicator(stage::PreCoupling());
+  auto& communicator = sLatticePF.getCommunicator(stage::PreCoupling());
   communicator.requestOverlap(1);
   communicator.requestField<STATISTIC>();
   communicator.requestField<PHIWETTING>();
@@ -162,23 +181,25 @@ void prepareLattice(MyCase& myCase)
   communicator.exchangeRequests();
 }
 
-void updateChemicalPotential(MyCase& myCase)
+void updatePhaseField(MyCase& myCase)
 {
-  auto& sLatticeCH = myCase.getLattice(Component1 {});
-  sLatticeCH.executePostProcessors(stage::PreCoupling());
-  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
-  sLatticeCH.executePostProcessors(stage::ChemPotCalc());
-  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
+  auto& sLatticePF = myCase.getLattice(Component1 {});
+  sLatticePF.executePostProcessors(stage::PreCoupling());
+  sLatticePF.getCommunicator(stage::PreCoupling()).communicate();
+  if (!myCase.getParameters().get<parameters::USE_ALLEN_CAHN>()) {
+    sLatticePF.executePostProcessors(stage::ChemPotCalc());
+    sLatticePF.getCommunicator(stage::PreCoupling()).communicate();
+  }
 }
 
 void setInitialValues(MyCase& myCase)
 {
   using T            = MyCase::value_t;
-  using CHDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
+  using PFDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
 
   auto&       params     = myCase.getParameters();
   auto&       sLatticeNS = myCase.getLattice(NavierStokes {});
-  auto&       sLatticeCH = myCase.getLattice(Component1 {});
+  auto&       sLatticePF = myCase.getLattice(Component1 {});
   const auto& converter  = sLatticeNS.getUnitConverter();
   auto        bulk       = myCase.getGeometry().getMaterialIndicator(1);
 
@@ -197,7 +218,7 @@ void setInitialValues(MyCase& myCase)
         throw std::runtime_error("Unable to match the initial gas volume at this interface width");
       }
       SphericalInterface3D<T>                         trial({centre, centre, centre}, radius, width, 1., true);
-      SuperLatticeFfromAnalyticalF3D<T, CHDESCRIPTOR> liquid(trial, sLatticeCH);
+      SuperLatticeFfromAnalyticalF3D<T, PFDESCRIPTOR> liquid(trial, sLatticePF);
       SuperSum3D<T>                                   sumPhi(liquid, myCase.getGeometry(), 1);
       T                                               sum[2] {};
       int                                             input[4] {};
@@ -224,30 +245,35 @@ void setInitialValues(MyCase& myCase)
   AnalyticalIdentity3D<T, T> rho(rhoG + (one - rhoG) * phi);
   AnalyticalIdentity3D<T, T> tau(tauG + (tauL - tauG) * phi);
 
+  fields::set<SCALAR>(sLatticeNS, bulk, one);
+  fields::set<FORCE>(sLatticePF, bulk, rest);
+  fields::set<OLD_PHIU>(sLatticePF, bulk, rest);
   fields::set<RHO>(sLatticeNS, bulk, rho);
   fields::set<TAU_EFF>(sLatticeNS, bulk, tau);
   fields::set<EXTERNAL_FORCE>(sLatticeNS, bulk, rest);
   fields::set<BODY_FORCE>(sLatticeNS, bulk, rest);
-  fields::set<CHEM_POTENTIAL>(sLatticeCH, bulk, zero);
-  fields::set<BOUNDARY>(sLatticeCH, bulk, zero);
-  fields::set<SOURCE>(sLatticeCH, bulk, zero);
-  fields::set<SOURCE_OLD>(sLatticeCH, bulk, zero);
+  fields::set<CHEM_POTENTIAL>(sLatticePF, bulk, zero);
+  fields::set<BOUNDARY>(sLatticePF, bulk, zero);
+  fields::set<SOURCE>(sLatticePF, bulk, zero);
+  fields::set<SOURCE_OLD>(sLatticePF, bulk, zero);
 
-  momenta::setOrderParameter(sLatticeCH, bulk, phi);
-  momenta::setVelocity(sLatticeCH, bulk, rest);
-  sLatticeCH.iniEquilibrium(bulk, phi, rest);
+  momenta::setOrderParameter(sLatticePF, bulk, phi);
+  momenta::setVelocity(sLatticePF, bulk, rest);
+  sLatticePF.iniEquilibrium(bulk, phi, rest);
 
   if (params.get<parameters::INITIALIZE_CAPILLARY_PRESSURE>()) {
-    // The well-balanced force is -phi grad(mu). Transform the Laplace
-    // profile for mu grad(phi) by subtracting phi mu in pressure units.
-    updateChemicalPotential(myCase);
-    SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, CHEM_POTENTIAL> chemicalPotential(sLatticeCH);
+    LaplacePressure3D<T>    laplace({centre, centre, centre}, radius, width,
+                                    flat ? 0. : params.get<parameters::SURFACE_TENSION>());
+    AnalyticalConst3D<T, T> pressureScale(converter.getConversionFactorPressure());
+    // Liang uses mu grad(phi) directly. Only -phi grad(mu) needs the pressure shift.
+    const bool allenCahn = params.get<parameters::USE_ALLEN_CAHN>();
+    if (!allenCahn) {
+      updatePhaseField(myCase);
+    }
+    SuperLatticeExternalScalarField3D<T, PFDESCRIPTOR, CHEM_POTENTIAL> chemicalPotential(sLatticePF);
     AnalyticalFfromSuperF3D<T, T>                                      mu(chemicalPotential, false, false);
-    // A planar interface has zero Laplace jump. Keep the same pressure transformation.
-    LaplacePressure3D<T>       laplace({centre, centre, centre}, radius, width,
-                                       flat ? 0. : params.get<parameters::SURFACE_TENSION>());
-    AnalyticalConst3D<T, T>    pressureScale(converter.getConversionFactorPressure());
-    AnalyticalIdentity3D<T, T> pressure(laplace - pressureScale * (phi * mu));
+    AnalyticalF3D<T, T>&                                               pressure =
+        allenCahn ? static_cast<AnalyticalF3D<T, T>&>(laplace) : laplace - pressureScale * (phi * mu);
     AnalyticalIdentity3D<T, T> latticePressure(pressure / pressureScale);
     momenta::setIncompressiblePressure(sLatticeNS, bulk, pressure);
     momenta::setVelocity(sLatticeNS, bulk, rest);
@@ -259,23 +285,26 @@ void setInitialValues(MyCase& myCase)
     sLatticeNS.iniEquilibrium(bulk, zero, rest);
   }
   sLatticeNS.initialize();
-  sLatticeCH.initialize();
+  sLatticePF.initialize();
 
   // Optional flat-interface control. Relax the phase field at rest before
   // the first coupling of a two-lattice run.
   const auto steps = params.get<parameters::PHASE_RELAXATION_STEPS>();
   for (std::size_t iT = 0; iT < steps; ++iT) {
-    updateChemicalPotential(myCase);
-    sLatticeCH.collideAndStream();
+    updatePhaseField(myCase);
+    sLatticePF.collideAndStream();
   }
 }
 
 void updatePhaseAndCoupling(MyCase& myCase)
 {
-  updateChemicalPotential(myCase);
-  // The coupling writes the external velocity and source of the phase lattice.
-  // Leave both at their prescribed zero values, including at step zero.
-  if (!myCase.getParameters().get<parameters::PHASE_ONLY>()) {
+  updatePhaseField(myCase);
+  // Allen-Cahn needs the normal-dependent flux even at zero velocity.
+  auto& params = myCase.getParameters();
+  if (params.get<parameters::USE_LIANG_SINGLE>()) {
+    myCase.getLattice(Component1 {}).executePostProcessors(stage::PostCoupling());
+  }
+  else if (params.get<parameters::USE_ALLEN_CAHN>() || !params.get<parameters::PHASE_ONLY>()) {
     myCase.getOperator("Coupling").apply();
   }
 }
@@ -284,15 +313,15 @@ bool getResults(MyCase& myCase, std::size_t iT)
 {
   using T            = MyCase::value_t;
   using NSDESCRIPTOR = MyCase::descriptor_t_of<NavierStokes>;
-  using CHDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
+  using PFDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
 
   OstreamManager clout(std::cout, "getResults");
   auto&          sLatticeNS = myCase.getLattice(NavierStokes {});
-  auto&          sLatticeCH = myCase.getLattice(Component1 {});
+  auto&          sLatticePF = myCase.getLattice(Component1 {});
   auto&          geometry   = myCase.getGeometry();
   const auto&    converter  = sLatticeNS.getUnitConverter();
 
-  SuperLatticeDensity3D phi(sLatticeCH);
+  SuperLatticeDensity3D phi(sLatticePF);
   SuperSum3D<T>         sumPhi(phi, geometry, 1);
   SuperMin3D<T>         minPhi(phi, geometry, 1);
   SuperMax3D<T>         maxPhi(phi, geometry, 1);
@@ -311,7 +340,11 @@ bool getResults(MyCase& myCase, std::size_t iT)
                                                                        : static_cast<IndicatorF3D<T>&>(sphere);
   SuperIndicatorFfromIndicatorF3D<T> coreCells(core, geometry);
 
-  SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, CHEM_POTENTIAL> mu(sLatticeCH);
+  if (params.get<parameters::USE_ALLEN_CAHN>()) {
+    // Diagnostic only. Liang computes the capillary force within its coupling.
+    sLatticePF.executePostProcessors(stage::ChemPotCalc());
+  }
+  SuperLatticeExternalScalarField3D<T, PFDESCRIPTOR, CHEM_POTENTIAL> mu(sLatticePF);
   // SuperMax starts with a small positive value. Use the minimum of -mu for signed data.
   SuperConst3D<T, T>    minusOne(geometry, -1.);
   SuperIdentity3D<T, T> negativeMu(minusOne * mu);
@@ -330,10 +363,10 @@ bool getResults(MyCase& myCase, std::size_t iT)
   maxPhi(&high, input);
 
   if (params.get<parameters::PHASE_ONLY>()) {
-    SuperLatticePhysVelocity3D                                 velocity(sLatticeCH, sLatticeCH.getUnitConverter());
+    SuperLatticePhysVelocity3D                                 velocity(sLatticePF, sLatticePF.getUnitConverter());
     SuperEuklidNorm3D<T>                                       speed(velocity);
     SuperSum3D<T>                                              sumSpeed(speed, geometry, 1);
-    SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, SOURCE> source(sLatticeCH);
+    SuperLatticeExternalScalarField3D<T, PFDESCRIPTOR, SOURCE> source(sLatticePF);
     SuperEuklidNorm3D<T>                                       absSource(source);
     SuperSum3D<T>                                              sumSource(absSource, geometry, 1);
     T                                                          totalSource[2] {};
@@ -348,7 +381,7 @@ bool getResults(MyCase& myCase, std::size_t iT)
     // mixture rule directly to the phase extrema and the core average.
     SuperAverage3D<T> meanCorePhi(phi, coreCells);
     meanCorePhi(coreRho, input);
-    StaticParametersD<T, CHDESCRIPTOR, MixtureRules::RHOS> mixture;
+    StaticParametersD<T, PFDESCRIPTOR, MixtureRules::RHOS> mixture;
     mixture.set<MixtureRules::RHOS>({params.get<parameters::RHO_VAPOR>() / params.get<parameters::RHO_LIQUID>(), 1.});
     lowestRho  = util::min(MixtureRules().computeRho(low, mixture), MixtureRules().computeRho(high, mixture));
     coreRho[0] = MixtureRules().computeRho(coreRho[0], mixture);
@@ -361,7 +394,7 @@ bool getResults(MyCase& myCase, std::size_t iT)
     SuperEuklidNorm3D<T>                                        speed(velocity);
     SuperMax3D<T>                                               maxSpeed(speed, geometry, 1);
     SuperSum3D<T>                                               sumSpeed(speed, geometry, 1);
-    SuperIndicatorFieldThreshold3D<T, CHDESCRIPTOR, PHIWETTING> liquid(geometry, sLatticeCH, {1}, 0.99, "higher");
+    SuperIndicatorFieldThreshold3D<T, PFDESCRIPTOR, PHIWETTING> liquid(geometry, sLatticePF, {1}, 0.99, "higher");
     SuperMax3D<T>                                               maxLiquidSpeed(speed, liquid);
     SuperLatticeKineticEnergy3D<T, NSDESCRIPTOR>                kinetic(sLatticeNS);
     SuperIdentity3D<T, T>                                       energyDensity(rho * kinetic);
@@ -372,6 +405,31 @@ bool getResults(MyCase& myCase, std::size_t iT)
     meanCoreRho(coreRho, input);
     maxSpeed(&peak, input);
     maxLiquidSpeed(&liquidPeak, input);
+  }
+
+  if (params.get<parameters::USE_ALLEN_CAHN>()) {
+    OstreamManager                                              interface(std::cout, "interface");
+    SuperIndicatorFieldThreshold3D<T, PFDESCRIPTOR, PHIWETTING> gasRegion(geometry, sLatticePF, {1}, 0.5, "lower");
+    SuperSum3D<T>                                               gasSum(phi, gasRegion);
+    T                                                           gasPhase[2] {};
+    gasSum(gasPhase, input);
+    interface << std::setprecision(12) << iT << " " << gasPhase[1];
+    if (!params.get<parameters::PHASE_ONLY>()) {
+      // Sample far water in a corner of the box or the middle of the slab.
+      const T                            height = nodes[1] * dx;
+      IndicatorCuboid3D<T>               middle({nodes[0] * dx, height / 16., nodes[2] * dx}, {0., height / 2., 0.});
+      IndicatorCuboid3D<T>               corner({diameter / 8., diameter / 8., diameter / 8.}, {0., 0., 0.});
+      SuperIndicatorFfromIndicatorF3D<T> waterCells(params.get<parameters::FLAT_INTERFACE>() ? middle : corner,
+                                                    geometry);
+      SuperLatticePhysIncPressure3D      pressure(sLatticeNS, converter);
+      SuperAverage3D<T>                  inside(pressure, coreCells);
+      SuperAverage3D<T>                  outside(pressure, waterCells);
+      T                                  gasPressure[2] {}, waterPressure[2] {};
+      inside(gasPressure, input);
+      outside(waterPressure, input);
+      interface << " " << gasPressure[0] - waterPressure[0];
+    }
+    interface << std::endl;
   }
 
   // The second component of SuperSum3D is the number of included cells.
@@ -391,7 +449,7 @@ bool simulate(MyCase& myCase)
 
   OstreamManager clout(std::cout, "simulate");
   auto&          sLatticeNS = myCase.getLattice(NavierStokes {});
-  auto&          sLatticeCH = myCase.getLattice(Component1 {});
+  auto&          sLatticePF = myCase.getLattice(Component1 {});
   const auto&    converter  = sLatticeNS.getUnitConverter();
   auto&          params     = myCase.getParameters();
 
@@ -404,17 +462,17 @@ bool simulate(MyCase& myCase)
 
   // Omit overlap cells so each physical location appears exactly once.
   SuperVTMwriter3D<T>        vtmWriter("phaseFieldBubble3d", 0);
-  SuperLatticeDensity3D      phi(sLatticeCH);
+  SuperLatticeDensity3D      phi(sLatticePF);
   SuperLatticePhysVelocity3D velocityNS(sLatticeNS, converter);
-  SuperLatticePhysVelocity3D velocityCH(sLatticeCH, sLatticeCH.getUnitConverter());
+  SuperLatticePhysVelocity3D velocityPF(sLatticePF, sLatticePF.getUnitConverter());
   if (vtk) {
     phi.getName()        = "phi";
     velocityNS.getName() = "velocity_m_s";
-    velocityCH.getName() = "velocity_m_s";
+    velocityPF.getName() = "velocity_m_s";
     vtmWriter.createMasterFile();
     vtmWriter.addFunctor(phi);
     if (phaseOnly) {
-      vtmWriter.addFunctor(velocityCH);
+      vtmWriter.addFunctor(velocityPF);
     }
     else {
       vtmWriter.addFunctor(velocityNS);
@@ -435,10 +493,10 @@ bool simulate(MyCase& myCase)
     if (!phaseOnly) {
       sLatticeNS.collideAndStream();
     }
-    sLatticeCH.collideAndStream();
+    sLatticePF.collideAndStream();
     updatePhaseAndCoupling(myCase);
 
-    const bool finite = std::isfinite(phaseOnly ? sLatticeCH.getStatistics().getAverageEnergy()
+    const bool finite = std::isfinite(phaseOnly ? sLatticePF.getStatistics().getAverageEnergy()
                                                 : sLatticeNS.getStatistics().getAverageEnergy());
     if (iT % statIter == 0 || iT == iTmax || (flat && (iT & (iT - 1)) == 0) || !finite) {
       if (!getResults(myCase, iT) || !finite) {
@@ -473,6 +531,8 @@ int main(int argc, char* argv[])
     myCaseParameters.set<INITIALIZE_CAPILLARY_PRESSURE>(false);
     myCaseParameters.set<FLAT_INTERFACE>(false);
     myCaseParameters.set<PHASE_ONLY>(false);
+    myCaseParameters.set<USE_ALLEN_CAHN>(false);
+    myCaseParameters.set<USE_LIANG_SINGLE>(false);
     myCaseParameters.set<VTK_ENABLED>(false);
     myCaseParameters.set<LATTICE_VTK_ITER_T>(0);
     myCaseParameters.set<PHASE_RELAXATION_STEPS>(0);
@@ -495,6 +555,15 @@ int main(int argc, char* argv[])
     myCaseParameters.set<LATTICE_STAT_ITER_T>(24);
   }
   myCaseParameters.fromCLI(argc, argv);
+  if (myCaseParameters.get<parameters::USE_LIANG_SINGLE>() &&
+      (!myCaseParameters.get<parameters::USE_ALLEN_CAHN>() || !myCaseParameters.get<parameters::PHASE_ONLY>())) {
+    throw std::invalid_argument("LiangSingle requires a motionless Allen-Cahn case");
+  }
+  if (myCaseParameters.get<parameters::USE_ALLEN_CAHN>() &&
+      (myCaseParameters.get<parameters::PHASE_RELAXATION_STEPS>() > 0 ||
+       myCaseParameters.get<descriptors::ADDEND>() != 0.)) {
+    throw std::invalid_argument("The penalty and preliminary relaxation apply only to Cahn-Hilliard");
+  }
   if (myCaseParameters.get<parameters::PHASE_RELAXATION_STEPS>() > 0 &&
       (myCaseParameters.get<parameters::PHASE_ONLY>() || !myCaseParameters.get<parameters::FLAT_INTERFACE>() ||
        myCaseParameters.get<parameters::INITIALIZE_CAPILLARY_PRESSURE>())) {

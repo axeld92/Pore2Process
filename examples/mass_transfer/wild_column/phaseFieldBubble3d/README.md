@@ -1,6 +1,8 @@
 # Can OpenLB keep an air bubble still in water?
 
-**The current phase-field setup has yet to pass this test.** With gravity off, a spherical bubble at equilibrium should leave the water still. The initial diffuse interface can take time to relax. To trust a rising-bubble calculation we need the artificial motion to decay, the gas volume to settle and the result to hold on finer grids.
+**[Conservative Allen–Cahn](ALLEN_CAHN.md) kept the air density near its target through 15 ms.** The coupled bubble ended 0.18% larger by its enclosed volume. Water speed still reached 1.21 mm/s in the last millisecond.
+
+With gravity off, a spherical bubble at equilibrium should leave the water still. The initial diffuse interface can take time to relax. To trust a rising-bubble calculation we need the artificial motion to decay, the gas volume to settle and the result to hold on finer grids.
 
 This test uses OpenLB 1.9r0 for both phases, surface tension, velocity and diagnostics. It takes no drag, rise speed, flow field or holdup from the [earlier hybrid study](../free_rise/REPORT.md). It does not calculate drag, column holdup or oxygen transfer.
 
@@ -10,7 +12,7 @@ The [flat-interface study](FLAT_INTERFACE.md) removes curvature and tests whethe
 
 The [DTU benchmark](DTU_BENCHMARK.md) repeats the 48-cell refinement case on a Mac and on a DTU compute node. It compares OpenMP and MPI timings, checks the bubble diagnostics over 5 ms and compares the fields across MPI partitions at step 36.
 
-**The [50 ms test](RELAXATION_50MS.md) stopped at 7.996 ms.** The lightest cell reached a negative density even though gas volume had stayed within 0.268% of its initial value. The separate flat-interface control completed 50 ms. This rules out using the current bubble settings for a longer rise or drag calculation.
+**The Cahn–Hilliard [50 ms test](RELAXATION_50MS.md) stopped at 7.996 ms.** The lightest cell reached a negative density even though gas volume had stayed within 0.268% of its initial value. The separate flat-interface control completed 50 ms. These Cahn–Hilliard settings cannot support a longer rise or drag calculation.
 
 The [native penalty test](PENALTY.md) delayed the first rejected sample from 7.996 to 8.246 ms. The low-density shell remained inside the bubble. The seven shared peaks in water speed agreed to three decimal places.
 
@@ -67,4 +69,4 @@ Each row records the step, physical time, cell count, integrated gas volume in c
 
 The application appends the mean density within d/8 of the bubble centre, the number of sampled cells, both extrema of chemical potential in Pa and total kinetic energy in J. The flat mode uses a band of air in place of the central sphere. The original first nine columns are unchanged. The slab, phase relaxation, volume matching and pressure initialization options are off by default.
 
-With `--PHASE_ONLY 1` the momentum lattice and the coupling stay idle throughout the run. OpenLB applies the same mixture rule to the current phase field for the density diagnostics and checks that the phase velocity and source remain zero. With VTK enabled, `--LATTICE_VTK_ITER_T` optionally sets a positive interval for intermediate field exports. The default of zero preserves final output only.
+With `--PHASE_ONLY 1` the momentum lattice stays idle throughout the run. Cahn–Hilliard skips the coupling. With `--USE_ALLEN_CAHN 1` OpenLB keeps the phase flux active even when velocity is zero, as described in the [Allen–Cahn protocol](ALLEN_CAHN.md#what-changed). In phase-only mode OpenLB applies the same mixture rule to the current phase field for the density diagnostics and checks that the phase velocity and source remain zero. With VTK enabled, `--LATTICE_VTK_ITER_T` optionally sets a positive interval for intermediate field exports. The default of zero preserves final output only.

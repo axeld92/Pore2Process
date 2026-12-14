@@ -4,7 +4,7 @@ title = "Stationary air bubble in water using OpenLB phase-field dynamics"
 area = "mass_transfer"
 status = "in_progress"
 readme = "README.md"
-report = "REFINEMENT.md"
+report = "ALLEN_CAHN.md"
 prerequisites = []
 run_module = ""
 check_module = ""
@@ -16,13 +16,14 @@ reference_files = [
     "reference/phase_2292.png",
     "reference/penalty_005.json", "reference/penalty_005.csv.gz", "reference/penalty_005.png",
     "reference/phase_only.json", "reference/phase_only.csv.gz", "reference/phase_only.png",
+    "reference/allen_cahn.json", "reference/allen_cahn.csv.gz", "reference/allen_cahn.png",
     "reference/phase_refinement.json", "reference/phase_refinement.csv.gz", "reference/phase_refinement.png",
 ]
 protocol_files = [
     "openlb/phaseFieldBubble3d.cpp", "openlb/config.mk", "openlb/Makefile",
     "juFlat2d/juFlat2d.cpp", "juFlat2d/config.mk", "juFlat2d/Makefile", "FLAT_INTERFACE.md",
     "dtu/benchmark.lsf", "dtu/config.mk", "DTU_BENCHMARK.md",
-    "RELAXATION_50MS.md", "PENALTY.md", "PHASE_ONLY.md", "PHASE_REFINEMENT.md",
+    "REFINEMENT.md", "RELAXATION_50MS.md", "PENALTY.md", "PHASE_ONLY.md", "PHASE_REFINEMENT.md",
 ]
 
 [validation]
@@ -42,6 +43,9 @@ phase_only_sphere_positive_density = "failed"
 phase_only_flat_positive_density = "passed"
 phase_only_72_sphere_positive_density = "failed"
 phase_only_72_flat_positive_density = "passed"
+allen_cahn_48_phase_only_positive_density_15ms = "passed"
+allen_cahn_48_coupled_positive_density_15ms = "passed"
+allen_cahn_48_stationary_bubble_15ms = "mixed"
 drag = "not_assessed"
 gas_holdup = "not_assessed"
 oxygen_transport = "not_assessed"
