@@ -40,9 +40,9 @@ The stop moved by 72 steps, or six sampling intervals. At the last positive read
 
 A separate flat-interface control completed 50 ms on the Mac. Across that run the minimum density increased from 1.1262 to 1.1278 kg/m³ with the penalty. Peak speed in the last complete window changed from 0.03247 to 0.03243 mm/s. The flat result cannot establish stability for a curved bubble.
 
-## Next diagnostic
+## Follow-up diagnostic
 
-Use the same sphere and hold velocity at zero while evolving only OpenLB’s Cahn–Hilliard lattice. The [current application](openlb/phaseFieldBubble3d.cpp) restricts that preparation to flat slabs, so the spherical control still needs to be added. A repeat of the negative shell under zero velocity would show that phase evolution alone can produce it. If the shell disappears, investigate how the evolving velocity and interface are coupled. The current test leaves drag, holdup and oxygen transfer unverified.
+The [zero-velocity test](PHASE_ONLY.md) subsequently reproduced the shell with OpenLB’s Cahn–Hilliard lattice alone. The density became nonpositive with both penalty settings. Drag, holdup and oxygen transfer remain unverified.
 
 ## Reproduction
 

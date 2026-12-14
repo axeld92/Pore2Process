@@ -183,3 +183,67 @@ def test_native_penalty_matches_initial_state_and_sampling():
     assert rejected[0, 0] - baseline["stop"]["step"] == 72
     assert rejected[0, 6] < 0 < cases["bubble"][-1, 6]
     assert rejected[0, 7] * report["common"]["dt_s"] / report["common"]["dx_m"] > 0.1
+
+
+def test_phase_only_controls_and_coupled_regression():
+    report = json.loads((REFERENCE / "phase_only.json").read_text())
+    digest = hashlib.sha256((REFERENCE / "phase_only.csv.gz").read_bytes()).hexdigest()
+    assert digest == report["diagnostics_sha256"]
+    for name, expected in report["reference_sha256"].items():
+        assert hashlib.sha256((REFERENCE / name).read_bytes()).hexdigest() == expected
+
+    columns, cases = read_cases("phase_only.csv.gz")
+    benchmark_columns, benchmark = read_cases("dtu_benchmark.csv.gz", "mac_omp4_fields")
+    assert columns == benchmark_columns
+    np.testing.assert_array_equal(cases["coupled"], benchmark["mac_omp4_fields"])
+    slab = cases["slab"]
+    assert report["runs"]["slab"]["exit_code"] == 0
+    assert slab[-1, 0] == report["runs"]["slab"]["requested_steps"] == 4322
+    assert slab[:, 6].min() == pytest.approx(1.12610386)
+    assert np.isfinite(slab).all() and np.all(slab[:, [7, 8, 13]] == 0)
+    assert np.ptp(slab[:, 3]) == 0
+
+
+@pytest.mark.parametrize("name, penalty", [("sphere", "0"), ("sphere_005", "0.05")])
+def test_motionless_sphere_reproduces_the_low_density_shell(name, penalty):
+    report = json.loads((REFERENCE / "phase_only.json").read_text())
+    run = report["runs"][name]
+    comparison = report["comparison"][name]
+    args = dict(zip(run["arguments"][::2], run["arguments"][1::2]))
+    assert args["--PHASE_ONLY"] == "1" and args["--descriptors::ADDEND"] == penalty
+    columns, cases = read_cases("phase_only.csv.gz")
+    original_columns, original = read_cases(comparison["reference"])
+    assert columns == original_columns
+    sphere, stop = cases[name], cases[f"{name}_rejected"]
+    assert stop.shape == (1, len(columns)) and run["exit_code"] == 1
+    assert len(sphere) == run["samples"]
+    values = np.vstack((sphere, stop))
+    assert np.isfinite(values).all() and np.all(values[:, [7, 8, 13]] == 0)
+    assert np.all(values[:, 2] == 144**3) and np.all(values[:, 10] == 912)
+    np.testing.assert_array_equal(values[:, 0], np.arange(len(values)) * 12)
+    assert np.max(np.abs(values[:, 3] / values[0, 3] - 1)) < 1e-9
+    gas = report["common"]["rho_air_kg_m3"]
+    water = report["common"]["rho_water_kg_m3"]
+    np.testing.assert_allclose(values[:, 6], gas + (water - gas) * values[:, 4], rtol=0, atol=1e-10)
+    assert np.all(sphere[:, 6] > 0) and stop[0, 6] < 0
+    assert stop[0, 4] < report["zero_density_phi"] < sphere[-1, 4]
+    assert stop[0, 0] == run["rejected"]["step"] == comparison["phase_only_first_rejected_step"]
+    assert original["bubble_rejected"][0, 0] == comparison["coupled_first_rejected_step"]
+    assert stop[0, 0] - original["bubble_rejected"][0, 0] == report["common"]["sample_stride"]
+    delay_ms = 1000 * (stop[0, 1] - original["bubble_rejected"][0, 1])
+    assert delay_ms == pytest.approx(comparison["delay_ms"])
+    coupled = original["bubble"]
+    unchanged = [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
+    np.testing.assert_array_equal(sphere[0, unchanged], coupled[0, unchanged])
+    np.testing.assert_array_equal(sphere[:len(coupled), :3], coupled[:, :3])
+    row = sphere[sphere[:, 0] == comparison["snapshot_step"]][0]
+    field = comparison["phase_only_field"]
+    assert field["step"] == row[0] == 2292 and field["cells"] == 144**3
+    assert field["peak_anywhere_m_s"] == 0 and field["volume_relative_difference"] < 1e-6
+    assert field["min_phi"] == pytest.approx(row[4], rel=1e-6)
+    assert field["mean_core_kg_m3"] == pytest.approx(row[9])
+    shell = field["below_half_air_density"]
+    assert shell["in_core"] == 0 and 11 < shell["r_min_cells"] < shell["r_max_cells"] < 16
+    overlap = comparison["overlap"]
+    assert shell["cells"] == overlap["below_half_in_both"] + overlap["below_half_only_phase"]
+    assert overlap["below_half_in_both"] == shell["cells"] > 0

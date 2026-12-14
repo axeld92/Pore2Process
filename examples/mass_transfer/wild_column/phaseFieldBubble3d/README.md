@@ -14,6 +14,8 @@ The [DTU benchmark](DTU_BENCHMARK.md) repeats the 48-cell refinement case on a M
 
 The [native penalty test](PENALTY.md) delayed the first rejected sample from 7.996 to 8.246 ms. The low-density shell remained inside the bubble. The seven shared peaks in water speed agreed to three decimal places.
 
+**The [zero-velocity control](PHASE_ONLY.md) reproduced the density collapse at 8.038 ms.** Evolving only the Cahn–Hilliard lattice produced the same low-density shell while conserving the integrated gas volume. The flat control kept positive density through 15 ms.
+
 ## Original 1 ms test
 
 At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.
@@ -62,3 +64,5 @@ The [original reference record](reference/rest.json) contains the exact argument
 Each row records the step, physical time, cell count, integrated gas volume in cell units, extrema of φ, minimum physical density from the momentum lattice, maximum speed anywhere and maximum speed in liquid cells (φ > 0.99). Gas volume is the sum of 1 − φ times the cell volume. The density and velocity reductions use OpenLB functors. For a zero velocity field, the maximum functor returns its positive initialization value of about 2.23 × 10⁻³⁰⁸ m/s.
 
 The application appends the mean density within d/8 of the bubble centre, the number of sampled cells, both extrema of chemical potential in Pa and total kinetic energy in J. The flat mode uses a band of air in place of the central sphere. The original first nine columns are unchanged. The slab, phase relaxation, volume matching and pressure initialization options are off by default.
+
+With `--PHASE_ONLY 1` the momentum lattice and the coupling stay idle throughout the run. OpenLB applies the same mixture rule to the current phase field for the density diagnostics and checks that the phase velocity and source remain zero. With VTK enabled, `--LATTICE_VTK_ITER_T` optionally sets a positive interval for intermediate field exports. The default of zero preserves final output only.

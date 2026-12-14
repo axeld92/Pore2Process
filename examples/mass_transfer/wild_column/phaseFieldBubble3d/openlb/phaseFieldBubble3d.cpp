@@ -58,6 +58,7 @@ struct USE_RLB : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct MATCH_INITIAL_VOLUME : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct INITIALIZE_CAPILLARY_PRESSURE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct FLAT_INTERFACE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct PHASE_ONLY : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct INTERFACE_SHIFT : public descriptors::FIELD_BASE<1> {};
 struct PHASE_RELAXATION_STEPS : public descriptors::TYPED_FIELD_BASE<std::size_t, 1> {};
 struct RELAXATION_TIME_PF : public descriptors::FIELD_BASE<1> {};
@@ -261,7 +262,7 @@ void setInitialValues(MyCase& myCase)
   sLatticeCH.initialize();
 
   // Optional flat-interface control. Relax the phase field at rest before
-  // the first coupling. The timed part always advances both lattices.
+  // the first coupling of a two-lattice run.
   const auto steps = params.get<parameters::PHASE_RELAXATION_STEPS>();
   for (std::size_t iT = 0; iT < steps; ++iT) {
     updateChemicalPotential(myCase);
@@ -269,10 +270,14 @@ void setInitialValues(MyCase& myCase)
   }
 }
 
-void applyCoupling(MyCase& myCase)
+void updatePhaseAndCoupling(MyCase& myCase)
 {
   updateChemicalPotential(myCase);
-  myCase.getOperator("Coupling").apply();
+  // The coupling writes the external velocity and source of the phase lattice.
+  // Leave both at their prescribed zero values, including at step zero.
+  if (!myCase.getParameters().get<parameters::PHASE_ONLY>()) {
+    myCase.getOperator("Coupling").apply();
+  }
 }
 
 bool getResults(MyCase& myCase, std::size_t iT)
@@ -292,9 +297,6 @@ bool getResults(MyCase& myCase, std::size_t iT)
   SuperMin3D<T>         minPhi(phi, geometry, 1);
   SuperMax3D<T>         maxPhi(phi, geometry, 1);
 
-  SuperLatticeExternalScalarField3D<T, NSDESCRIPTOR, RHO> rho(sLatticeNS);
-  SuperMin3D<T>                                           minRho(rho, geometry, 1);
-
   // Sample a fixed central region as well as the lightest cell. The core
   // extends to one quarter of the nominal radius on the study grids.
   auto&                params   = myCase.getParameters();
@@ -308,42 +310,69 @@ bool getResults(MyCase& myCase, std::size_t iT)
   IndicatorF3D<T>&     core = params.get<parameters::FLAT_INTERFACE>() ? static_cast<IndicatorF3D<T>&>(band)
                                                                        : static_cast<IndicatorF3D<T>&>(sphere);
   SuperIndicatorFfromIndicatorF3D<T> coreCells(core, geometry);
-  SuperAverage3D<T>                  meanCoreRho(rho, coreCells);
-
-  SuperLatticePhysVelocity3D velocity(sLatticeNS, converter);
-  SuperEuklidNorm3D<T>       speed(velocity);
-  SuperMax3D<T>              maxSpeed(speed, geometry, 1);
-  SuperSum3D<T>              sumSpeed(speed, geometry, 1);
-
-  SuperIndicatorFieldThreshold3D<T, CHDESCRIPTOR, PHIWETTING> liquid(geometry, sLatticeCH, {1}, 0.99, "higher");
-  SuperMax3D<T>                                               maxLiquidSpeed(speed, liquid);
 
   SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, CHEM_POTENTIAL> mu(sLatticeCH);
   // SuperMax starts with a small positive value. Use the minimum of -mu for signed data.
-  SuperConst3D<T, T>                           minusOne(geometry, -1.);
-  SuperIdentity3D<T, T>                        negativeMu(minusOne * mu);
-  SuperMin3D<T>                                minMu(mu, geometry, 1);
-  SuperMin3D<T>                                minNegativeMu(negativeMu, geometry, 1);
-  SuperLatticeKineticEnergy3D<T, NSDESCRIPTOR> kinetic(sLatticeNS);
-  SuperIdentity3D<T, T>                        energyDensity(rho * kinetic);
-  SuperSum3D<T>                                sumEnergy(energyDensity, geometry, 1);
+  SuperConst3D<T, T>    minusOne(geometry, -1.);
+  SuperIdentity3D<T, T> negativeMu(minusOne * mu);
+  SuperMin3D<T>         minMu(mu, geometry, 1);
+  SuperMin3D<T>         minNegativeMu(negativeMu, geometry, 1);
 
   int input[4] {};
   T   energy[2] {}, muLow {}, negativeMuLow {};
-  sumEnergy(energy, input);
   minMu(&muLow, input);
   minNegativeMu(&negativeMuLow, input);
   const T pressureScale = converter.getConversionFactorPressure();
   T       sum[2] {}, totalSpeed[2] {}, coreRho[2] {};
   T       low {}, high {}, lowestRho {}, peak {}, liquidPeak {};
-  sumSpeed(totalSpeed, input);
   sumPhi(sum, input);
   minPhi(&low, input);
   maxPhi(&high, input);
-  minRho(&lowestRho, input);
-  meanCoreRho(coreRho, input);
-  maxSpeed(&peak, input);
-  maxLiquidSpeed(&liquidPeak, input);
+
+  if (params.get<parameters::PHASE_ONLY>()) {
+    SuperLatticePhysVelocity3D                                 velocity(sLatticeCH, sLatticeCH.getUnitConverter());
+    SuperEuklidNorm3D<T>                                       speed(velocity);
+    SuperSum3D<T>                                              sumSpeed(speed, geometry, 1);
+    SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, SOURCE> source(sLatticeCH);
+    SuperEuklidNorm3D<T>                                       absSource(source);
+    SuperSum3D<T>                                              sumSource(absSource, geometry, 1);
+    T                                                          totalSource[2] {};
+    sumSpeed(totalSpeed, input);
+    sumSource(totalSource, input);
+    if (totalSpeed[0] != 0. || totalSource[0] != 0. || totalSpeed[1] != sum[1] || totalSource[1] != sum[1]) {
+      clout << "Phase-only velocity or source check failed at step " << iT << std::endl;
+      return false;
+    }
+    // Both peak speeds and kinetic energy vanish when every speed is zero.
+    // RHO on the idle flow lattice is stale. Apply the coupling's affine
+    // mixture rule directly to the phase extrema and the core average.
+    SuperAverage3D<T> meanCorePhi(phi, coreCells);
+    meanCorePhi(coreRho, input);
+    StaticParametersD<T, CHDESCRIPTOR, MixtureRules::RHOS> mixture;
+    mixture.set<MixtureRules::RHOS>({params.get<parameters::RHO_VAPOR>() / params.get<parameters::RHO_LIQUID>(), 1.});
+    lowestRho  = util::min(MixtureRules().computeRho(low, mixture), MixtureRules().computeRho(high, mixture));
+    coreRho[0] = MixtureRules().computeRho(coreRho[0], mixture);
+  }
+  else {
+    SuperLatticeExternalScalarField3D<T, NSDESCRIPTOR, RHO>     rho(sLatticeNS);
+    SuperMin3D<T>                                               minRho(rho, geometry, 1);
+    SuperAverage3D<T>                                           meanCoreRho(rho, coreCells);
+    SuperLatticePhysVelocity3D                                  velocity(sLatticeNS, converter);
+    SuperEuklidNorm3D<T>                                        speed(velocity);
+    SuperMax3D<T>                                               maxSpeed(speed, geometry, 1);
+    SuperSum3D<T>                                               sumSpeed(speed, geometry, 1);
+    SuperIndicatorFieldThreshold3D<T, CHDESCRIPTOR, PHIWETTING> liquid(geometry, sLatticeCH, {1}, 0.99, "higher");
+    SuperMax3D<T>                                               maxLiquidSpeed(speed, liquid);
+    SuperLatticeKineticEnergy3D<T, NSDESCRIPTOR>                kinetic(sLatticeNS);
+    SuperIdentity3D<T, T>                                       energyDensity(rho * kinetic);
+    SuperSum3D<T>                                               sumEnergy(energyDensity, geometry, 1);
+    sumEnergy(energy, input);
+    sumSpeed(totalSpeed, input);
+    minRho(&lowestRho, input);
+    meanCoreRho(coreRho, input);
+    maxSpeed(&peak, input);
+    maxLiquidSpeed(&liquidPeak, input);
+  }
 
   // The second component of SuperSum3D is the number of included cells.
   const T gas = sum[1] - sum[0];
@@ -356,25 +385,6 @@ bool getResults(MyCase& myCase, std::size_t iT)
          std::isfinite(liquidPeak) && converter.getLatticeVelocity(peak) < 0.1;
 }
 
-void writeFinalFields(MyCase& myCase, std::size_t iT)
-{
-  using T = MyCase::value_t;
-
-  auto&                      sLatticeNS = myCase.getLattice(NavierStokes {});
-  auto&                      sLatticeCH = myCase.getLattice(Component1 {});
-  SuperLatticeDensity3D      phi(sLatticeCH);
-  SuperLatticePhysVelocity3D velocity(sLatticeNS, sLatticeNS.getUnitConverter());
-  phi.getName()      = "phi";
-  velocity.getName() = "velocity_m_s";
-
-  // Omit overlap cells so each physical location appears exactly once.
-  SuperVTMwriter3D<T> vtmWriter("phaseFieldBubble3d", 0);
-  vtmWriter.createMasterFile();
-  vtmWriter.addFunctor(phi);
-  vtmWriter.addFunctor(velocity);
-  vtmWriter.write(iT);
-}
-
 bool simulate(MyCase& myCase)
 {
   using T = MyCase::value_t;
@@ -385,37 +395,66 @@ bool simulate(MyCase& myCase)
   const auto&    converter  = sLatticeNS.getUnitConverter();
   auto&          params     = myCase.getParameters();
 
-  const std::size_t iTmax    = converter.getLatticeTime(params.get<parameters::MAX_PHYS_T>());
-  const std::size_t statIter = params.get<parameters::LATTICE_STAT_ITER_T>();
-  const bool        flat     = params.get<parameters::FLAT_INTERFACE>();
-  util::Timer<T>    timer(iTmax, myCase.getGeometry().getStatistics().getNvoxel());
+  const std::size_t iTmax     = converter.getLatticeTime(params.get<parameters::MAX_PHYS_T>());
+  const std::size_t statIter  = params.get<parameters::LATTICE_STAT_ITER_T>();
+  const bool        flat      = params.get<parameters::FLAT_INTERFACE>();
+  const bool        phaseOnly = params.get<parameters::PHASE_ONLY>();
+  const bool        vtk       = params.get<parameters::VTK_ENABLED>();
+  const std::size_t vtkIter   = params.get<parameters::LATTICE_VTK_ITER_T>();
+
+  // Omit overlap cells so each physical location appears exactly once.
+  SuperVTMwriter3D<T>        vtmWriter("phaseFieldBubble3d", 0);
+  SuperLatticeDensity3D      phi(sLatticeCH);
+  SuperLatticePhysVelocity3D velocityNS(sLatticeNS, converter);
+  SuperLatticePhysVelocity3D velocityCH(sLatticeCH, sLatticeCH.getUnitConverter());
+  if (vtk) {
+    phi.getName()        = "phi";
+    velocityNS.getName() = "velocity_m_s";
+    velocityCH.getName() = "velocity_m_s";
+    vtmWriter.createMasterFile();
+    vtmWriter.addFunctor(phi);
+    if (phaseOnly) {
+      vtmWriter.addFunctor(velocityCH);
+    }
+    else {
+      vtmWriter.addFunctor(velocityNS);
+    }
+  }
+
+  util::Timer<T> timer(iTmax, myCase.getGeometry().getStatistics().getNvoxel());
   timer.start();
 
   clout << "step time_s cells gas_cells min_phi max_phi min_density_kg_m3 max_speed_m_s max_liquid_speed_m_s"
         << " mean_core_density_kg_m3 core_cells min_mu_Pa max_mu_Pa kinetic_energy_J" << std::endl;
-  applyCoupling(myCase);
+  updatePhaseAndCoupling(myCase);
   if (!getResults(myCase, 0)) {
     return false;
   }
 
   for (std::size_t iT = 1; iT <= iTmax; ++iT) {
-    sLatticeNS.collideAndStream();
+    if (!phaseOnly) {
+      sLatticeNS.collideAndStream();
+    }
     sLatticeCH.collideAndStream();
-    applyCoupling(myCase);
+    updatePhaseAndCoupling(myCase);
 
-    if (iT % statIter == 0 || iT == iTmax || (flat && (iT & (iT - 1)) == 0) ||
-        !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
-      if (!getResults(myCase, iT) || !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
+    const bool finite = std::isfinite(phaseOnly ? sLatticeCH.getStatistics().getAverageEnergy()
+                                                : sLatticeNS.getStatistics().getAverageEnergy());
+    if (iT % statIter == 0 || iT == iTmax || (flat && (iT & (iT - 1)) == 0) || !finite) {
+      if (!getResults(myCase, iT) || !finite) {
         clout << "Density, finiteness or lattice speed check failed at step " << iT << std::endl;
         return false;
       }
+    }
+    if (vtk && vtkIter > 0 && iT % vtkIter == 0 && iT < iTmax) {
+      vtmWriter.write(iT);
     }
   }
 
   timer.stop();
   timer.printSummary();
-  if (params.get<parameters::VTK_ENABLED>()) {
-    writeFinalFields(myCase, iTmax);
+  if (vtk) {
+    vtmWriter.write(iTmax);
   }
   return true;
 }
@@ -433,7 +472,9 @@ int main(int argc, char* argv[])
     myCaseParameters.set<MATCH_INITIAL_VOLUME>(false);
     myCaseParameters.set<INITIALIZE_CAPILLARY_PRESSURE>(false);
     myCaseParameters.set<FLAT_INTERFACE>(false);
+    myCaseParameters.set<PHASE_ONLY>(false);
     myCaseParameters.set<VTK_ENABLED>(false);
+    myCaseParameters.set<LATTICE_VTK_ITER_T>(0);
     myCaseParameters.set<PHASE_RELAXATION_STEPS>(0);
     myCaseParameters.set<DOMAIN_EXTENT>({4., 128., 4.}); // slab grid in cells
     myCaseParameters.set<INTERFACE_SHIFT>(0.);           // slab offset in cells
@@ -455,9 +496,9 @@ int main(int argc, char* argv[])
   }
   myCaseParameters.fromCLI(argc, argv);
   if (myCaseParameters.get<parameters::PHASE_RELAXATION_STEPS>() > 0 &&
-      (!myCaseParameters.get<parameters::FLAT_INTERFACE>() ||
+      (myCaseParameters.get<parameters::PHASE_ONLY>() || !myCaseParameters.get<parameters::FLAT_INTERFACE>() ||
        myCaseParameters.get<parameters::INITIALIZE_CAPILLARY_PRESSURE>())) {
-    throw std::invalid_argument("Phase relaxation requires a flat slab with uniform starting pressure");
+    throw std::invalid_argument("Phase relaxation requires a coupled flat slab with uniform starting pressure");
   }
   if (myCaseParameters.get<parameters::FLAT_INTERFACE>()) {
     const auto nodes = myCaseParameters.get<parameters::DOMAIN_EXTENT>();
@@ -477,6 +518,7 @@ int main(int argc, char* argv[])
   }
   if (myCaseParameters.get<parameters::RESOLUTION>() < 1 || myCaseParameters.get<parameters::OVERLAP>() < 1 ||
       myCaseParameters.get<parameters::LATTICE_STAT_ITER_T>() < 1 ||
+      myCaseParameters.get<parameters::LATTICE_VTK_ITER_T>() < 0 ||
       myCaseParameters.get<parameters::PHYS_CHAR_LENGTH>() <= 0. ||
       myCaseParameters.get<parameters::RHO_LIQUID>() <= 0. || myCaseParameters.get<parameters::RHO_VAPOR>() <= 0. ||
       myCaseParameters.get<parameters::NU_LIQUID>() <= 0. || myCaseParameters.get<parameters::NU_VAPOR>() <= 0. ||

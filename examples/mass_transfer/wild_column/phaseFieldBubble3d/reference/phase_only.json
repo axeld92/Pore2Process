@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-14",
+  "openlb": "1.9r0",
+  "vendor_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+  "compiler": "GCC 15.2.0, -O3 -march=native -std=c++20, CPU_SISD, double",
+  "platform": "macOS arm64, OpenMP, OMP_DYNAMIC=FALSE, OMP_WAIT_POLICY=PASSIVE",
+  "source_sha256": {
+    "openlb/phaseFieldBubble3d.cpp": "cec4a93b819ac8b6534098d1d17c27957f87340577a9f1a6c3757e7c1e2da429",
+    "openlb/config.mk": "aa9e674195ab2eb11b12b01ad624a44f5839e15001962dccfc426f8c9b659f8c",
+    "openlb/Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce"
+  },
+  "diagnostics_sha256": "a98d3d0c0a1df7221e8e90c9fdb8948802555fb4947aca294632385a6e5ebeec",
+  "reference_sha256": {
+    "relaxation_50ms.csv.gz": "c28ec39eee7d04f534e0e71a8cfaa041dacd1109c7e8a4af12c4d53e28255d43",
+    "penalty_005.csv.gz": "d4fd39953371c3bd93dfd8f81b47f378b782d018be410e42a9aeb9568ec5e7fd",
+    "dtu_benchmark.csv.gz": "29e0969875fe9cab861506c9915fed6c7eb0378b3d15b3cdc7195a4f0a69c56a"
+  },
+  "common": {
+    "dx_m": 3.475249312068146e-05,
+    "dt_s": 3.47050510949e-06,
+    "rho_air_kg_m3": 1.138,
+    "rho_water_kg_m3": 993.3,
+    "surface_tension_N_m": 0.07005,
+    "sample_stride": 12
+  },
+  "zero_density_phi": -0.0011469901084701893,
+  "definitions": [
+    "The phase-only runs advance WellBalancedCahnHilliardBGKdynamics with chemical potential updates. Momentum and coupling stay off, including at initialization. Every diagnostic checks the sums of speed and absolute source over all material cells.",
+    "Density in the phase-only runs is the value assigned by the OpenLB LinearTauViscosity mixture rule to the evolving phase. The momentum lattice is idle. Gas volume is the integral of one minus phi without clipping.",
+    "Statistics exclude each rejected row. The first sampled nonpositive density is retained separately. Coupled comparisons use the earlier 16-rank runs at DTU and their step 2292 VTK exports.",
+    "The coupled regression uses four OpenMP threads. Its four rows reproduce all 14 fields of mac_omp4_fields in dtu_benchmark.csv.gz.",
+    "VTK checks use Float32 arrays for owned locations. Distances are in lattice spacings from the box centre. The core radius is six spacings. Half the air density corresponds to half the zero-density phase value."
+  ],
+  "runs": {
+    "sphere": {
+      "arguments": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0",
+        "--VTK_ENABLED",
+        "1",
+        "--LATTICE_VTK_ITER_T",
+        "2292"
+      ],
+      "threads": 6,
+      "exit_code": 1,
+      "log_sha256": "87dd1484b0f8df7d8f0833e7e3a478f63d394bb75c01bd6e3812c94457504916",
+      "requested_steps": 4322,
+      "samples": 193,
+      "last_step": 2304,
+      "end_time_s": 0.00799604377227,
+      "first_below_90pct_target_ms": 5.538926155,
+      "first_below_50pct_target_ms": 6.746661933,
+      "min_density_kg_m3": 0.0132929365754,
+      "min_phi": -0.00113359215876,
+      "final_min_density_kg_m3": 0.0132929365754,
+      "final_core_mean_kg_m3": 1.17706938479,
+      "final_mu_span_Pa": 205.8324629,
+      "max_abs_volume_change_pct": 4.144662391e-09,
+      "rejected": {
+        "step": 2316,
+        "time_s": 0.00803768983358,
+        "min_phi": -0.00115278095366,
+        "min_density_kg_m3": -0.00574545654235,
+        "peak_speed_m_s": 0.0
+      }
+    },
+    "sphere_005": {
+      "arguments": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0.05",
+        "--VTK_ENABLED",
+        "1",
+        "--LATTICE_VTK_ITER_T",
+        "2292"
+      ],
+      "threads": 6,
+      "exit_code": 1,
+      "log_sha256": "355ea6a9daab6ae97097d717f53d96bda52ef40257136c0367ee886950355d03",
+      "requested_steps": 4322,
+      "samples": 199,
+      "last_step": 2376,
+      "end_time_s": 0.00824592014015,
+      "first_below_90pct_target_ms": 5.538926155,
+      "first_below_50pct_target_ms": 6.871600117,
+      "min_density_kg_m3": 0.00578622044523,
+      "min_phi": -0.00114115817735,
+      "final_min_density_kg_m3": 0.00578622044523,
+      "final_core_mean_kg_m3": 1.18220950244,
+      "final_mu_span_Pa": 204.9843291,
+      "max_abs_volume_change_pct": 4.144662391e-09,
+      "rejected": {
+        "step": 2388,
+        "time_s": 0.00828756620147,
+        "min_phi": -0.00115829712362,
+        "min_density_kg_m3": -0.0112183907692,
+        "peak_speed_m_s": 0.0
+      }
+    },
+    "slab": {
+      "arguments": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 144 4]",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0"
+      ],
+      "threads": 1,
+      "exit_code": 0,
+      "log_sha256": "bc92f3a21b748e3a61d5554e57ba49561b975c0f050f4e7f8a4ac208845dbcf3",
+      "requested_steps": 4322,
+      "samples": 375,
+      "last_step": 4322,
+      "end_time_s": 0.0149995230832,
+      "first_below_90pct_target_ms": null,
+      "first_below_50pct_target_ms": null,
+      "min_density_kg_m3": 1.12610386,
+      "min_phi": -1.19901185516e-05,
+      "final_min_density_kg_m3": 1.12625274936,
+      "final_core_mean_kg_m3": 1.13813544866,
+      "final_mu_span_Pa": 5.751434754,
+      "max_abs_volume_change_pct": 0.0,
+      "rejected": null
+    },
+    "coupled": {
+      "arguments": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--VTK_ENABLED",
+        "1"
+      ],
+      "threads": 4,
+      "exit_code": 0,
+      "log_sha256": "3e98140648ab01686f009a8fbe485b0dba866fbfb451bfb5f42d7db59b7cced2",
+      "requested_steps": 36,
+      "samples": 4,
+      "last_step": 36,
+      "end_time_s": 0.000124938183942,
+      "first_below_90pct_target_ms": null,
+      "first_below_50pct_target_ms": null,
+      "min_density_kg_m3": 1.13824428907,
+      "min_phi": 2.46218936906e-07,
+      "final_min_density_kg_m3": 1.13824763644,
+      "final_core_mean_kg_m3": 1.14140926884,
+      "final_mu_span_Pa": 245.5887562,
+      "max_abs_volume_change_pct": 0.005076772048,
+      "rejected": null
+    }
+  },
+  "comparison": {
+    "sphere": {
+      "reference": "relaxation_50ms.csv.gz",
+      "shared_samples": 192,
+      "coupled_first_rejected_step": 2304,
+      "phase_only_first_rejected_step": 2316,
+      "delay_ms": 0.04164606131,
+      "snapshot_step": 2292,
+      "snapshot_time_s": 0.00795439771095,
+      "coupled_minimum_kg_m3": 0.0162243208562,
+      "phase_only_minimum_kg_m3": 0.0323256571916,
+      "phase_only_core_kg_m3": 1.17624072772,
+      "coupled_core_kg_m3": 1.17784350636,
+      "phase_only_volume_change_pct": 4.144662391e-09,
+      "coupled_volume_change_pct": 0.172995536,
+      "coupled_field": {
+        "precision": "Float32",
+        "step": 2292,
+        "cells": 2985984,
+        "blocks": 16,
+        "min_phi": -0.001130637596361339,
+        "min_phi_core": -1.197373876493657e-05,
+        "min_radius_cells": 13.95528574,
+        "volume_relative_difference": 2.453024783e-08,
+        "peak_liquid_m_s": 0.0005961720489,
+        "peak_anywhere_m_s": 0.004836585107,
+        "phi_negative": {
+          "cells": 12664,
+          "in_core": 56,
+          "r_min_cells": 0.8660254038,
+          "r_median_cells": 12.99038106,
+          "r_max_cells": 15.51612065
+        },
+        "phi_below_minus_0_001": {
+          "cells": 3528,
+          "in_core": 0,
+          "r_min_cells": 13.06713435,
+          "r_median_cells": 13.81122732,
+          "r_max_cells": 14.51723114
+        },
+        "below_half_air_density": {
+          "cells": 7888,
+          "in_core": 0,
+          "r_min_cells": 11.69401556,
+          "r_median_cells": 13.66565037,
+          "r_max_cells": 15.12448346
+        },
+        "below_90pct_air_density": {
+          "cells": 11496,
+          "in_core": 0,
+          "r_min_cells": 9.836157786,
+          "r_median_cells": 13.21930407,
+          "r_max_cells": 15.45153714
+        },
+        "mean_core_kg_m3": 1.177843506
+      },
+      "phase_only_field": {
+        "precision": "Float32",
+        "step": 2292,
+        "cells": 2985984,
+        "blocks": 1,
+        "min_phi": -0.0011144090676680207,
+        "min_phi_core": -1.2059629625582602e-05,
+        "min_radius_cells": 13.88344338,
+        "volume_relative_difference": 2.683529188e-08,
+        "peak_liquid_m_s": 0.0,
+        "peak_anywhere_m_s": 0.0,
+        "phi_negative": {
+          "cells": 12664,
+          "in_core": 56,
+          "r_min_cells": 0.8660254038,
+          "r_median_cells": 12.99038106,
+          "r_max_cells": 15.51612065
+        },
+        "phi_below_minus_0_001": {
+          "cells": 3384,
+          "in_core": 0,
+          "r_min_cells": 13.14343943,
+          "r_median_cells": 13.81122732,
+          "r_max_cells": 14.51723114
+        },
+        "below_half_air_density": {
+          "cells": 7624,
+          "in_core": 0,
+          "r_min_cells": 11.77921899,
+          "r_median_cells": 13.66565037,
+          "r_max_cells": 15.05822035
+        },
+        "below_90pct_air_density": {
+          "cells": 11376,
+          "in_core": 0,
+          "r_min_cells": 9.937303457,
+          "r_median_cells": 13.21930407,
+          "r_max_cells": 15.45153714
+        },
+        "mean_core_kg_m3": 1.176240728
+      },
+      "overlap": {
+        "below_half_in_both": 7624,
+        "below_half_only_coupled": 264,
+        "below_half_only_phase": 0
+      }
+    },
+    "sphere_005": {
+      "reference": "penalty_005.csv.gz",
+      "shared_samples": 198,
+      "coupled_first_rejected_step": 2376,
+      "phase_only_first_rejected_step": 2388,
+      "delay_ms": 0.04164606132,
+      "snapshot_step": 2292,
+      "snapshot_time_s": 0.00795439771095,
+      "coupled_minimum_kg_m3": 0.111734472645,
+      "phase_only_minimum_kg_m3": 0.125070982851,
+      "phase_only_core_kg_m3": 1.17746727012,
+      "coupled_core_kg_m3": 1.17895046648,
+      "phase_only_volume_change_pct": 4.144662391e-09,
+      "coupled_volume_change_pct": 0.1718435913,
+      "coupled_field": {
+        "precision": "Float32",
+        "step": 2292,
+        "cells": 2985984,
+        "blocks": 16,
+        "min_phi": -0.001034372951835394,
+        "min_phi_core": -7.4487529673206154e-06,
+        "min_radius_cells": 13.95528574,
+        "volume_relative_difference": 2.458633208e-08,
+        "peak_liquid_m_s": 0.0006039221171,
+        "peak_anywhere_m_s": 0.001514391812,
+        "phi_negative": {
+          "cells": 13216,
+          "in_core": 32,
+          "r_min_cells": 0.8660254038,
+          "r_median_cells": 12.91317157,
+          "r_max_cells": 15.51612065
+        },
+        "phi_below_minus_0_001": {
+          "cells": 2256,
+          "in_core": 0,
+          "r_min_cells": 13.51850583,
+          "r_median_cells": 13.88344338,
+          "r_max_cells": 14.30908802
+        },
+        "below_half_air_density": {
+          "cells": 7624,
+          "in_core": 0,
+          "r_min_cells": 11.77921899,
+          "r_median_cells": 13.66565037,
+          "r_max_cells": 15.05822035
+        },
+        "below_90pct_air_density": {
+          "cells": 11864,
+          "in_core": 0,
+          "r_min_cells": 9.526279442,
+          "r_median_cells": 13.14343943,
+          "r_max_cells": 15.45153714
+        },
+        "mean_core_kg_m3": 1.178950466
+      },
+      "phase_only_field": {
+        "precision": "Float32",
+        "step": 2292,
+        "cells": 2985984,
+        "blocks": 1,
+        "min_phi": -0.0010209310567006469,
+        "min_phi_core": -7.804716005921364e-06,
+        "min_radius_cells": 13.95528574,
+        "volume_relative_difference": 2.818765021e-08,
+        "peak_liquid_m_s": 0.0,
+        "peak_anywhere_m_s": 0.0,
+        "phi_negative": {
+          "cells": 13216,
+          "in_core": 32,
+          "r_min_cells": 0.8660254038,
+          "r_median_cells": 12.91317157,
+          "r_max_cells": 15.51612065
+        },
+        "phi_below_minus_0_001": {
+          "cells": 1440,
+          "in_core": 0,
+          "r_min_cells": 13.66565037,
+          "r_median_cells": 13.88344338,
+          "r_max_cells": 14.16862732
+        },
+        "below_half_air_density": {
+          "cells": 7528,
+          "in_core": 0,
+          "r_min_cells": 11.86381052,
+          "r_median_cells": 13.66565037,
+          "r_max_cells": 15.05822035
+        },
+        "below_90pct_air_density": {
+          "cells": 11760,
+          "in_core": 0,
+          "r_min_cells": 9.630680142,
+          "r_median_cells": 13.14343943,
+          "r_max_cells": 15.45153714
+        },
+        "mean_core_kg_m3": 1.17746727
+      },
+      "overlap": {
+        "below_half_in_both": 7528,
+        "below_half_only_coupled": 96,
+        "below_half_only_phase": 0
+      }
+    }
+  }
+}
