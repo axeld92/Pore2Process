@@ -8,6 +8,8 @@ The [5 ms refinement study](REFINEMENT.md) follows the liquid speed, density and
 
 The [flat-interface study](FLAT_INTERFACE.md) removes curvature and tests whether the starting phase profile drives the flow. It includes a separate 2D check against Ju et al. and a 3D air–water comparison with the same OpenLB application used for the bubble.
 
+The [DTU benchmark](DTU_BENCHMARK.md) repeats the 48-cell refinement case on a Mac and on a DTU compute node. It compares OpenMP and MPI timings, checks the bubble diagnostics over 5 ms and compares the fields across MPI partitions at step 36.
+
 ## Original 1 ms test
 
 At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.

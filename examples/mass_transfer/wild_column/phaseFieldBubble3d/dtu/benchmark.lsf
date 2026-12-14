@@ -1,0 +1,126 @@
+#!/bin/bash
+#BSUB -J olb-rest48
+#BSUB -q hpc
+#BSUB -n 16
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=1GB]"
+#BSUB -W 00:45
+#BSUB -o dtu-%J.out
+#BSUB -e dtu-%J.err
+
+# Submit from the case directory containing dtu/, openlb/ and the release archive.
+set -eo pipefail
+umask 077
+export LC_ALL=C
+if ! type module >/dev/null 2>&1; then
+  source /etc/profile.d/modules.sh
+fi
+# DTU filters the submitting shell's environment. Select the mode with bsub -J.
+case "$LSB_JOBNAME" in
+  olb-rest48)
+    mode=OMP
+    module load gcc/15.2.0-binutils-2.45
+    compiler=g++
+    ;;
+  olb-rest48-mpi|olb-check48-mpi)
+    mode=MPI
+    module load mpi/5.0.8-gcc-15.2.0-binutils-2.45
+    compiler=mpic++
+    ;;
+  *)
+    echo "Select olb-rest48, olb-rest48-mpi or olb-check48-mpi using bsub -J" >&2
+    exit 1
+    ;;
+esac
+set -u
+
+cd "${LS_SUBCWD:?Submit using bsub}"
+root=$PWD
+out="$root/runs/${LSB_JOBID:?}"
+mkdir -p "$root/runs"
+mkdir "$out"
+exec > "$out/progress.log" 2>&1
+date -u
+hostname
+lscpu | grep -E 'Architecture:|Model name:|Socket\(s\):|Core\(s\) per socket:|Thread\(s\) per core:'
+g++ --version | head -1
+echo "OpenLB mode $mode with $LSB_DJOB_NUMPROC slots"
+if [[ "$mode" == MPI ]]; then
+  mpirun --version
+fi
+echo 'e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e  olb-1.9r0.tgz' | sha256sum -c -
+sha256sum openlb/phaseFieldBubble3d.cpp openlb/Makefile dtu/config.mk dtu/benchmark.lsf
+
+# Build from a fresh copy. Keep the release archive untouched and compile
+# on the execution host so that -march=native matches the allocated CPU.
+build=$(mktemp -d "${TMPDIR:-$out}/bubble.XXXXXXXX")
+olb="$build/olb"
+app="$build/app"
+mkdir -p "$olb/examples" "$app"
+tar -xzf olb-1.9r0.tgz --strip-components=1 -C "$olb" \
+  olb-1.9r0/Makefile olb-1.9r0/rules.mk olb-1.9r0/default.single.mk \
+  olb-1.9r0/src olb-1.9r0/external
+cp dtu/config.mk "$olb/"
+cp dtu/config.mk openlb/Makefile openlb/phaseFieldBubble3d.cpp "$app/"
+echo "Building OpenLB and phaseFieldBubble3d"
+{
+  make -C "$olb/external" lib
+  make -C "$olb/external" -j4 zlib tinyxml2
+  flags=(GIT_VERSION=1.9r0 PARALLEL_MODE="$mode" CXX="$compiler")
+  make -C "$olb" -j4 "${flags[@]}" core
+  make -C "$app" -j2 "${flags[@]}" OLB_ROOT="$olb" onlysample
+} > "$out/build.log" 2>&1
+cp "$app/phaseFieldBubble3d" "$out/"
+date -u
+
+# Use a new process and output directory for each window.
+timing=()
+if [[ -x /usr/bin/time ]]; then
+  timing=(/usr/bin/time -v)
+fi
+export OMP_DYNAMIC=FALSE
+export OMP_DISPLAY_ENV=TRUE
+
+runBubble()
+{
+  local workers=$1
+  local duration=$2
+  local run="$out/${mode,,}${workers}_${duration}"
+  local launch=()
+  if [[ "$mode" == MPI ]]; then
+    export OMP_NUM_THREADS=1
+    launch=(mpirun -np "$workers")
+  else
+    export OMP_NUM_THREADS=$workers
+  fi
+  mkdir "$run"
+  cd "$run"
+  echo "Starting $mode with $workers workers for $duration s"
+  date -u
+  "${timing[@]}" "${launch[@]}" "$out/phaseFieldBubble3d" \
+    --RESOLUTION 48 --LATTICE_RELAXATION_TIME 0.506 \
+    --RELAXATION_TIME_PF 0.59 --LATTICE_STAT_ITER_T 12 \
+    --INTERFACE_WIDTH 6 --MAX_PHYS_T "$duration" \
+    --MATCH_INITIAL_VOLUME 1 --INITIALIZE_CAPILLARY_PRESSURE 1 \
+    --VTK_ENABLED "${3:-0}" \
+    > run.log 2> time.log
+  grep -F '[Timer] measured time (rt)' run.log
+}
+
+if [[ "$LSB_JOBNAME" == olb-check48-mpi ]]; then
+  # Compare owned cells before and after domain decomposition on the same CPU.
+  runBubble 1 0.000125 1
+  runBubble "$LSB_DJOB_NUMPROC" 0.000125 1
+elif [[ "$mode" == OMP ]]; then
+  for threads in 4 8; do
+    if ((threads < LSB_DJOB_NUMPROC)); then
+      runBubble "$threads" 0.0005
+    fi
+  done
+fi
+if [[ "$LSB_JOBNAME" != olb-check48-mpi ]]; then
+  runBubble "$LSB_DJOB_NUMPROC" 0.0005
+  runBubble "$LSB_DJOB_NUMPROC" 0.005
+fi
+date -u
+echo "All runs completed"

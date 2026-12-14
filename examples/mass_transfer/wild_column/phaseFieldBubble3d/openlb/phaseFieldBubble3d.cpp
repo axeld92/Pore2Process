@@ -356,6 +356,25 @@ bool getResults(MyCase& myCase, std::size_t iT)
          std::isfinite(liquidPeak) && converter.getLatticeVelocity(peak) < 0.1;
 }
 
+void writeFinalFields(MyCase& myCase, std::size_t iT)
+{
+  using T = MyCase::value_t;
+
+  auto&                      sLatticeNS = myCase.getLattice(NavierStokes {});
+  auto&                      sLatticeCH = myCase.getLattice(Component1 {});
+  SuperLatticeDensity3D      phi(sLatticeCH);
+  SuperLatticePhysVelocity3D velocity(sLatticeNS, sLatticeNS.getUnitConverter());
+  phi.getName()      = "phi";
+  velocity.getName() = "velocity_m_s";
+
+  // Omit overlap cells so each physical location appears exactly once.
+  SuperVTMwriter3D<T> vtmWriter("phaseFieldBubble3d", 0);
+  vtmWriter.createMasterFile();
+  vtmWriter.addFunctor(phi);
+  vtmWriter.addFunctor(velocity);
+  vtmWriter.write(iT);
+}
+
 bool simulate(MyCase& myCase)
 {
   using T = MyCase::value_t;
@@ -395,6 +414,9 @@ bool simulate(MyCase& myCase)
 
   timer.stop();
   timer.printSummary();
+  if (params.get<parameters::VTK_ENABLED>()) {
+    writeFinalFields(myCase, iTmax);
+  }
   return true;
 }
 
@@ -411,6 +433,7 @@ int main(int argc, char* argv[])
     myCaseParameters.set<MATCH_INITIAL_VOLUME>(false);
     myCaseParameters.set<INITIALIZE_CAPILLARY_PRESSURE>(false);
     myCaseParameters.set<FLAT_INTERFACE>(false);
+    myCaseParameters.set<VTK_ENABLED>(false);
     myCaseParameters.set<PHASE_RELAXATION_STEPS>(0);
     myCaseParameters.set<DOMAIN_EXTENT>({4., 128., 4.}); // slab grid in cells
     myCaseParameters.set<INTERFACE_SHIFT>(0.);           // slab offset in cells

@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-14",
+  "openlb": "1.9r0",
+  "vendor_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+  "code_for_timing": "a3ab44e",
+  "case_sha256_timing": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+  "case_sha256_fields": "2eebd9a8ab7eaef775e3f1039d7b3aaac6c7282b882c807400782dcf1726930d",
+  "compiler": "GCC 15.2.0, -O3 -march=native -std=c++20, CPU_SISD, double",
+  "mac": "Apple M3 Max, 14 CPU cores, 36 GiB, OpenMP with 4 threads",
+  "dtu": "DTU DCC hpc, single node, 2 x Intel Xeon Gold 6226R, 16 slots, OpenMP or Open MPI 5.0.8",
+  "settings": [
+    "--RESOLUTION",
+    "48",
+    "--LATTICE_RELAXATION_TIME",
+    "0.506",
+    "--RELAXATION_TIME_PF",
+    "0.59",
+    "--LATTICE_STAT_ITER_T",
+    "12",
+    "--INTERFACE_WIDTH",
+    "6",
+    "--MAX_PHYS_T",
+    "0.005",
+    "--MATCH_INITIAL_VOLUME",
+    "1",
+    "--INITIALIZE_CAPILLARY_PRESSURE",
+    "1"
+  ],
+  "notes": [
+    "Short cases use --MAX_PHYS_T 0.0005. Field checks use --MAX_PHYS_T 0.000125 --VTK_ENABLED 1.",
+    "OpenLB timer starts after initialization and includes diagnostics. Process elapsed time also includes initialization and, where applicable, field export. The Mac field check only recorded the OpenLB timer.",
+    "The first Mac run completed through the OpenLB timer. Its outer /usr/bin/time -l wrapper could not collect memory in the sandbox. The second Mac run repeated the case outside the sandbox.",
+    "The first MPI submission inherited the OpenMP default and was stopped during compilation. Only completed jobs contribute timings.",
+    "File hashes are the inputs on disk for each job. For the timed MPI run, mode=MPI was pinned in the queued copy. The final launcher uses the LSF job name instead.",
+    "Peaks use five groups of 24 samples, steps 12 to 1440. Volume drift is relative to step 0. All 122 samples including step 1441 enter the full-run comparisons.",
+    "Elapsed batch time is measured from UTC progress log stamps. LSF reports peak memory in MB. These job totals include multiple simulations and the build."
+  ],
+  "runs": {
+    "mac_omp4": {
+      "mode": "OMP",
+      "workers": 4,
+      "steps": 1441,
+      "samples": 122,
+      "openlb_elapsed_s": 628.248,
+      "process_elapsed_s": 636.9,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 0.0,
+        "mean_core_density_kg_m3": 0.0
+      },
+      "peak_liquid_mm_s": [
+        1.54706996,
+        1.75608746,
+        1.6934607,
+        1.49378687,
+        1.53863263
+      ],
+      "min_air_kg_m3": 1.13207388,
+      "gas_drift_peak_pct": 0.267619401,
+      "final_gas_cells": 57950.0622,
+      "final_mean_core_kg_m3": 1.14042425
+    },
+    "mac_omp4_repeat": {
+      "mode": "OMP",
+      "workers": 4,
+      "steps": 1441,
+      "samples": 122,
+      "openlb_elapsed_s": 625.662,
+      "process_elapsed_s": 633.93,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 0.0,
+        "mean_core_density_kg_m3": 0.0
+      },
+      "peak_liquid_mm_s": [
+        1.54706996,
+        1.75608746,
+        1.6934607,
+        1.49378687,
+        1.53863263
+      ],
+      "min_air_kg_m3": 1.13207388,
+      "gas_drift_peak_pct": 0.267619401,
+      "final_gas_cells": 57950.0622,
+      "final_mean_core_kg_m3": 1.14042425
+    },
+    "dtu_omp4_short": {
+      "mode": "OMP",
+      "workers": 4,
+      "steps": 144,
+      "samples": 13,
+      "openlb_elapsed_s": 117.912,
+      "process_elapsed_s": 133.61,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 4.44000007e-16,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 1.99991933e-15,
+        "mean_core_density_kg_m3": 0.0,
+        "max_mu_Pa": 1.454608e-11
+      }
+    },
+    "dtu_omp8_short": {
+      "mode": "OMP",
+      "workers": 8,
+      "steps": 144,
+      "samples": 13,
+      "openlb_elapsed_s": 80.425,
+      "process_elapsed_s": 95.82,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 4.44000007e-16,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 1.99991933e-15,
+        "mean_core_density_kg_m3": 0.0,
+        "max_mu_Pa": 1.454608e-11
+      }
+    },
+    "dtu_omp16_short": {
+      "mode": "OMP",
+      "workers": 16,
+      "steps": 144,
+      "samples": 13,
+      "openlb_elapsed_s": 62.979,
+      "process_elapsed_s": 78.21,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 4.44000007e-16,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 1.99991933e-15,
+        "mean_core_density_kg_m3": 0.0,
+        "max_mu_Pa": 1.454608e-11
+      }
+    },
+    "dtu_mpi16_short": {
+      "mode": "MPI",
+      "workers": 16,
+      "steps": 144,
+      "samples": 13,
+      "openlb_elapsed_s": 28.419,
+      "process_elapsed_s": 31.47,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 5.54999995e-16,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 2.00002775e-15,
+        "mean_core_density_kg_m3": 0.0,
+        "max_mu_Pa": 1.197254e-11
+      }
+    },
+    "dtu_omp16": {
+      "mode": "OMP",
+      "workers": 16,
+      "steps": 1441,
+      "samples": 122,
+      "openlb_elapsed_s": 615.228,
+      "process_elapsed_s": 630.46,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 1.55500003e-15,
+        "min_density_kg_m3": 1.00000008e-11,
+        "max_speed_m_s": 2.00004943e-14,
+        "max_liquid_speed_m_s": 1.00000303e-14,
+        "mean_core_density_kg_m3": 1.00000008e-11,
+        "max_mu_Pa": 3.3999914e-11,
+        "kinetic_energy_J": 1.00004844e-23
+      },
+      "peak_liquid_mm_s": [
+        1.54706996,
+        1.75608746,
+        1.6934607,
+        1.49378687,
+        1.53863263
+      ],
+      "min_air_kg_m3": 1.13207388,
+      "gas_drift_peak_pct": 0.267619401,
+      "final_gas_cells": 57950.0622,
+      "final_mean_core_kg_m3": 1.14042425
+    },
+    "dtu_mpi16": {
+      "mode": "MPI",
+      "workers": 16,
+      "steps": 1441,
+      "samples": 122,
+      "openlb_elapsed_s": 276.428,
+      "process_elapsed_s": 278.96,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 8.89999964e-16,
+        "min_density_kg_m3": 1.00000008e-11,
+        "max_speed_m_s": 2.00004943e-14,
+        "max_liquid_speed_m_s": 1.00000303e-14,
+        "mean_core_density_kg_m3": 1.00000008e-11,
+        "max_mu_Pa": 3.00000025e-11,
+        "kinetic_energy_J": 1.00000805e-23
+      },
+      "peak_liquid_mm_s": [
+        1.54706996,
+        1.75608746,
+        1.6934607,
+        1.49378687,
+        1.53863263
+      ],
+      "min_air_kg_m3": 1.13207388,
+      "gas_drift_peak_pct": 0.267619401,
+      "final_gas_cells": 57950.0622,
+      "final_mean_core_kg_m3": 1.14042425
+    },
+    "dtu_mpi1_fields": {
+      "mode": "MPI",
+      "workers": 1,
+      "steps": 36,
+      "samples": 4,
+      "openlb_elapsed_s": 90.186,
+      "process_elapsed_s": 114.6,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 2.21999977e-16,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 1.00006808e-15,
+        "mean_core_density_kg_m3": 0.0,
+        "max_mu_Pa": 3.4687e-12
+      }
+    },
+    "dtu_mpi16_fields": {
+      "mode": "MPI",
+      "workers": 16,
+      "steps": 36,
+      "samples": 4,
+      "openlb_elapsed_s": 7.636,
+      "process_elapsed_s": 10.71,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_phi": 2.23000005e-16,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 1.00006808e-15,
+        "mean_core_density_kg_m3": 0.0,
+        "max_mu_Pa": 5.0351e-12
+      }
+    },
+    "mac_omp4_fields": {
+      "mode": "OMP",
+      "workers": 4,
+      "steps": 36,
+      "samples": 4,
+      "openlb_elapsed_s": 18.965,
+      "process_elapsed_s": null,
+      "max_abs_difference_from_mac": {
+        "gas_cells": 0.0,
+        "min_density_kg_m3": 0.0,
+        "max_liquid_speed_m_s": 0.0,
+        "mean_core_density_kg_m3": 0.0
+      }
+    }
+  },
+  "field_check": {
+    "step": 36,
+    "precision": "Float32",
+    "cells": 2985984,
+    "cells_next_to_internal_faces": 203352,
+    "interface_cells_next_to_internal_faces": 12000,
+    "definition": "Both sides of faces where adjacent owned cells belong to different MPI blocks. Outer periodic faces excluded. Velocity error is the Euclidean norm of the vector difference.",
+    "one_vs_sixteen": {
+      "phase_max_error": 0.0,
+      "velocity_vector_max_error_m_s": 2.9103830456733704e-11,
+      "phase_max_error_internal_faces": 0.0,
+      "velocity_vector_max_error_internal_faces_m_s": 7.275957614183426e-12,
+      "phase_cells_different": 0,
+      "velocity_cells_different": 579266
+    },
+    "mac_vs_sixteen": {
+      "phase_max_error": 0.0,
+      "velocity_vector_max_error_m_s": 2.9103830456733704e-11,
+      "phase_max_error_internal_faces": 0.0,
+      "velocity_vector_max_error_internal_faces_m_s": 3.637978807091713e-12,
+      "phase_cells_different": 0,
+      "velocity_cells_different": 578565
+    }
+  },
+  "jobs": {
+    "openmp": {
+      "id": 30768002,
+      "build_and_setup_s": 83,
+      "batch_elapsed_s": 1021,
+      "file_sha256": {
+        "openlb/phaseFieldBubble3d.cpp": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+        "openlb/Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce",
+        "dtu/config.mk": "058833984b7e593419a0c50124692902f065ea5bf8406fc580e7c5263b5fe3e1",
+        "dtu/benchmark.lsf": "d20834375362bbe5539a08db7fd909eb125129dfc1cb904eb6f3feb1057e4881"
+      },
+      "lsf_max_memory_MB": 2097
+    },
+    "mpi": {
+      "id": 30768028,
+      "build_and_setup_s": 82,
+      "batch_elapsed_s": 393,
+      "file_sha256": {
+        "openlb/phaseFieldBubble3d.cpp": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+        "openlb/Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce",
+        "dtu/config.mk": "058833984b7e593419a0c50124692902f065ea5bf8406fc580e7c5263b5fe3e1",
+        "dtu/benchmark.lsf": "ed15a920c5dff797a2be440c6ab93c85903af1ba483fae27b75875c1e7220103"
+      },
+      "lsf_max_memory_MB": 4813
+    },
+    "field_check": {
+      "id": 30768038,
+      "build_and_setup_s": 78,
+      "batch_elapsed_s": 203,
+      "file_sha256": {
+        "openlb/phaseFieldBubble3d.cpp": "2eebd9a8ab7eaef775e3f1039d7b3aaac6c7282b882c807400782dcf1726930d",
+        "openlb/Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce",
+        "dtu/config.mk": "058833984b7e593419a0c50124692902f065ea5bf8406fc580e7c5263b5fe3e1",
+        "dtu/benchmark.lsf": "e675dc7091d53bb472cf20af4fdd5207735e0fc8a14ca1ff072f7a7e2fc1bec7"
+      },
+      "lsf_max_memory_MB": 2272
+    }
+  },
+  "diagnostics_sha256": "29e0969875fe9cab861506c9915fed6c7eb0378b3d15b3cdc7195a4f0a69c56a"
+}
