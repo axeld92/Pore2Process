@@ -12,6 +12,8 @@ The [DTU benchmark](DTU_BENCHMARK.md) repeats the 48-cell refinement case on a M
 
 **The [50 ms test](RELAXATION_50MS.md) stopped at 7.996 ms.** The lightest cell reached a negative density even though gas volume had stayed within 0.268% of its initial value. The separate flat-interface control completed 50 ms. This rules out using the current bubble settings for a longer rise or drag calculation.
 
+The [native penalty test](PENALTY.md) delayed the first rejected sample from 7.996 to 8.246 ms. The low-density shell remained inside the bubble. The seven shared peaks in water speed agreed to three decimal places.
+
 ## Original 1 ms test
 
 At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.

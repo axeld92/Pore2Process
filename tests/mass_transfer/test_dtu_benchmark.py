@@ -127,3 +127,59 @@ def test_long_bubble_run_preserves_the_stop_and_the_control():
     assert shell["cells"] == 3528 and shell["core_cells"] == 0
     assert 13 < shell["min_radius_in_cells"] < shell["max_radius_in_cells"] < 15
     assert shell["beside_internal_face"] < shell["cells"]
+
+
+def test_native_penalty_matches_initial_state_and_sampling():
+    report = json.loads((REFERENCE / "penalty_005.json").read_text())
+    columns, cases = read_cases("penalty_005.csv.gz")
+    original_columns, old = read_cases(report["comparison_file"])
+    assert original_columns == columns
+    for filename, key in (("penalty_005.csv.gz", "sha256_diagnostics"),
+                          (report["comparison_file"], "sha256_comparison")):
+        assert hashlib.sha256((REFERENCE / filename).read_bytes()).hexdigest() == report[key]
+    baseline = json.loads((REFERENCE / "relaxation_50ms.json").read_text())
+    assert report["sha256_inputs"] == baseline["source_sha256"]
+    for name in ("bubble", "flat"):
+        values = cases[name]
+        run = report[name]
+        original_args = baseline[name]["arguments"]
+        args = dict(zip(run["arguments"][::2], run["arguments"][1::2]))
+        assert args.pop("--descriptors::ADDEND") == "0.05"
+        expected = dict(zip(original_args[::2], original_args[1::2]))
+        expected["--MAX_PHYS_T"] = str(run["requested_seconds"])
+        assert args == expected
+        assert np.isfinite(values).all() and np.all(values[:, 6] > 0)
+        np.testing.assert_array_equal(values[0], old[name][0])
+        n = report["comparison"][name]["shared_samples"]
+        assert n == len(old[name])
+        np.testing.assert_array_equal(values[:n, :3], old[name][:, :3])
+        assert len(values) == run["samples"]
+        assert values[-1, 0] == run["step"]
+        assert values[:, 6].min() == pytest.approx(run["minimum_density_kg_m3"])
+        drift = 100 * np.max(np.abs(values[:, 3] / values[0, 3] - 1))
+        assert drift == pytest.approx(run["peak_abs_volume_change_pct"])
+        regular = values[(values[:, 0] > 0) & (values[:, 0] % 12 == 0)]
+        windows = regular[:len(regular) // 24 * 24, 8].reshape(-1, 24)
+        assert run["window_peak_water_mm_s"] == pytest.approx(1000 * windows.max(axis=1))
+
+    assert report["flat"]["exit_code"] == 0
+    assert cases["flat"][-1, 0] == 14407
+    field = report["verification"]
+    assert field["identical_samples"] == len(old["bubble"]) == 192
+    for tag, rows in (("baseline", old["bubble"]), ("penalty", cases["bubble"])):
+        snapshot = field[tag]
+        row = rows[rows[:, 0] == 2292][0]
+        assert snapshot["step"] == 2292 and snapshot["cells"] == 144**3
+        assert snapshot["min_phi"] == pytest.approx(row[4], rel=1e-6)
+        assert snapshot["peak_liquid_m_s"] == pytest.approx(row[8], rel=1e-6)
+        assert snapshot["volume_relative_difference"] < 1e-6
+    assert field["baseline"]["phi_below_minus_0_001"]["cells"] == 3528
+    assert 0 < field["penalty"]["below_half_air_density"]["cells"] < 7888
+    assert field["overlap"]["below_half_density_only_penalty"] == 0
+    assert report["bubble"]["exit_code"] == 1
+    rejected = cases["bubble_rejected"]
+    assert rejected.shape == (1, len(columns))
+    assert rejected[0, 0] == report["rejected"]["step"] == 2376
+    assert rejected[0, 0] - baseline["stop"]["step"] == 72
+    assert rejected[0, 6] < 0 < cases["bubble"][-1, 6]
+    assert rejected[0, 7] * report["common"]["dt_s"] / report["common"]["dx_m"] > 0.1

@@ -46,9 +46,9 @@ The [flat case](FLAT_INTERFACE.md) used the same grid spacing, time step, materi
 
 The flat case completed 50 ms with a minimum density of 1.1262 kg/m³ over the run and a peak water speed of 0.0325 mm/s in the last complete window. Each window uses 24 readings of the maximum speed in water (φ > 0.99), spaced 12 steps apart. Extra early samples in the flat case and incomplete windows are excluded from that comparison. Geometry and gas fraction also differ between the two cases, so curvature alone cannot be assigned the entire difference.
 
-## Next test
+## Follow-up test
 
-Keep gravity off and repeat the failing interval with OpenLB’s existing negative-φ penalty in `ChemPotentialPhaseFieldProcessor`. The [earlier sensitivity test](REFINEMENT.md#regularized-momentum-collision) used `--descriptors::ADDEND 0.05` on a different grid and collision model. Treat this as a numerical sensitivity test. Check the phase minimum, both density measurements, volume and water speed together before attempting drag or oxygen transfer. Reaching 50 ms with the wrong air density would still fail the rest test.
+The [follow-up with OpenLB’s negative-φ penalty](PENALTY.md) tested `--descriptors::ADDEND 0.05` under the same conditions. The shell persisted and the first rejected sample moved to 8.246 ms.
 
 ## Reproduction
 
