@@ -8,8 +8,14 @@ report = "REFINEMENT.md"
 prerequisites = []
 run_module = ""
 check_module = ""
-reference_files = ["reference/rest.json", "reference/refinement.json", "reference/refinement.csv.gz", "reference/refinement.png"]
-protocol_files = ["openlb/phaseFieldBubble3d.cpp", "openlb/config.mk", "openlb/Makefile"]
+reference_files = [
+    "reference/rest.json", "reference/refinement.json", "reference/refinement.csv.gz", "reference/refinement.png",
+    "reference/flat_interface.json", "reference/flat_interface.csv.gz", "reference/ju_flat.csv.gz", "reference/flat_interface.png",
+]
+protocol_files = [
+    "openlb/phaseFieldBubble3d.cpp", "openlb/config.mk", "openlb/Makefile",
+    "juFlat2d/juFlat2d.cpp", "juFlat2d/config.mk", "juFlat2d/Makefile", "FLAT_INTERFACE.md",
+]
 
 [validation]
 zero_surface_tension_control = "passed"
@@ -18,7 +24,9 @@ air_density = "mixed"
 volume_conservation = "mixed"
 numerical_stability = "mixed"
 stationary_bubble_under_refinement = "failed"
+ju_planar_benchmark = "mixed"
+flat_interface_relaxation = "conditional"
 drag = "not_assessed"
 gas_holdup = "not_assessed"
 oxygen_transport = "not_assessed"
-scope = "Gravity-free periodic 3D bubble using the high-feed water diameter from Wild et al. The test measures numerical motion and gas volume drift."
+scope = "Gravity-free periodic 3D bubble and flat air–water interface. Includes a 2D check of the stationary slab from Ju et al. Tracks spurious motion, chemical potential, density and gas volume."

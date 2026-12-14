@@ -23,7 +23,7 @@
  */
 
 /* phaseFieldBubble3d.cpp
- * Gravity-free air bubble in a periodic water box. Adapted from the OpenLB
+ * Gravity-free air bubble or planar water slab in a periodic box. Adapted from the OpenLB
  * contactAngle3d, flatInterfaceEOC2d and bubbleChannel2d examples.
  * The exact continuum velocity is zero. No terminal speed is supplied.
  */
@@ -57,6 +57,9 @@ struct USE_INTERFACE_TRT : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct USE_RLB : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct MATCH_INITIAL_VOLUME : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct INITIALIZE_CAPILLARY_PRESSURE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct FLAT_INTERFACE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct INTERFACE_SHIFT : public descriptors::FIELD_BASE<1> {};
+struct PHASE_RELAXATION_STEPS : public descriptors::TYPED_FIELD_BASE<std::size_t, 1> {};
 struct RELAXATION_TIME_PF : public descriptors::FIELD_BASE<1> {};
 
 } // namespace olb::parameters
@@ -65,10 +68,17 @@ Mesh<MyCase::value_t, MyCase::d> createMesh(MyCase::ParametersD& params)
 {
   using T = MyCase::value_t;
 
-  const T              diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
-  const T              dx       = diameter / params.get<parameters::RESOLUTION>();
-  const T              side     = params.get<parameters::DOMAIN_L>() * diameter;
-  IndicatorCuboid3D<T> cuboid({side - dx, side - dx, side - dx}, {0., 0., 0.});
+  const T      diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
+  const T      dx       = diameter / params.get<parameters::RESOLUTION>();
+  const T      side     = params.get<parameters::DOMAIN_L>() * diameter;
+  Vector<T, 3> extent {side - dx, side - dx, side - dx};
+  if (params.get<parameters::FLAT_INTERFACE>()) {
+    const auto nodes = params.get<parameters::DOMAIN_EXTENT>();
+    for (unsigned i = 0; i < MyCase::d; ++i) {
+      extent[i] = (nodes[i] - 1.) * dx;
+    }
+  }
+  IndicatorCuboid3D<T> cuboid(extent, {0., 0., 0.});
 
   Mesh<T, MyCase::d> mesh(cuboid, dx, singleton::mpi().getSize());
   mesh.setOverlap(params.get<parameters::OVERLAP>());
@@ -120,7 +130,7 @@ void prepareLattice(MyCase& myCase)
   else if (params.get<parameters::USE_INTERFACE_TRT>()) {
     dynamics::set<NSInterfaceDynamics>(sLatticeNS, geometry, 1);
     sLatticeNS.setParameter<collision::ITRT::TAU_MINUS>(params.get<collision::ITRT::TAU_MINUS>());
-    // Maximum gradient of the initial spherical tanh profile in lattice units.
+    // Maximum gradient of the initial tanh profile in lattice units.
     sLatticeNS.setParameter<collision::ITRT::MAXNABLARHO>((1. - rhoG / rhoL) /
                                                           params.get<parameters::INTERFACE_WIDTH>());
   }
@@ -197,7 +207,13 @@ void setInitialValues(MyCase& myCase)
     clout << std::setprecision(12) << "Initial half-height radius (m) = " << radius << std::endl;
   }
 
-  SphericalInterface3D<T>    phi({centre, centre, centre}, radius, width, 1., true);
+  // Ju et al., section 3.1. Two parallel interfaces bound the central liquid slab.
+  const bool              flat   = params.get<parameters::FLAT_INTERFACE>();
+  const T                 height = params.get<parameters::DOMAIN_EXTENT>()[1] * converter.getPhysDeltaX();
+  const T                 shift  = params.get<parameters::INTERFACE_SHIFT>() * converter.getPhysDeltaX();
+  SphericalInterface3D<T> sphere({centre, centre, centre}, radius, width, 1., true);
+  PlanarInterface3D<T>    slab({0., .5 * height + shift, 0.}, {0., .25 * height, 0.}, width, 1.);
+  AnalyticalF3D<T, T>& phi = flat ? static_cast<AnalyticalF3D<T, T>&>(slab) : static_cast<AnalyticalF3D<T, T>&>(sphere);
   AnalyticalConst3D<T, T>    zero(0.);
   AnalyticalConst3D<T, T>    one(1.);
   AnalyticalConst3D<T, T>    rest(0., 0., 0.);
@@ -226,8 +242,10 @@ void setInitialValues(MyCase& myCase)
     updateChemicalPotential(myCase);
     SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, CHEM_POTENTIAL> chemicalPotential(sLatticeCH);
     AnalyticalFfromSuperF3D<T, T>                                      mu(chemicalPotential, false, false);
-    LaplacePressure3D<T>    laplace({centre, centre, centre}, radius, width, params.get<parameters::SURFACE_TENSION>());
-    AnalyticalConst3D<T, T> pressureScale(converter.getConversionFactorPressure());
+    // A planar interface has zero Laplace jump. Keep the same pressure transformation.
+    LaplacePressure3D<T>       laplace({centre, centre, centre}, radius, width,
+                                       flat ? 0. : params.get<parameters::SURFACE_TENSION>());
+    AnalyticalConst3D<T, T>    pressureScale(converter.getConversionFactorPressure());
     AnalyticalIdentity3D<T, T> pressure(laplace - pressureScale * (phi * mu));
     AnalyticalIdentity3D<T, T> latticePressure(pressure / pressureScale);
     momenta::setIncompressiblePressure(sLatticeNS, bulk, pressure);
@@ -241,6 +259,14 @@ void setInitialValues(MyCase& myCase)
   }
   sLatticeNS.initialize();
   sLatticeCH.initialize();
+
+  // Optional flat-interface control. Relax the phase field at rest before
+  // the first coupling. The timed part always advances both lattices.
+  const auto steps = params.get<parameters::PHASE_RELAXATION_STEPS>();
+  for (std::size_t iT = 0; iT < steps; ++iT) {
+    updateChemicalPotential(myCase);
+    sLatticeCH.collideAndStream();
+  }
 }
 
 void applyCoupling(MyCase& myCase)
@@ -271,11 +297,16 @@ bool getResults(MyCase& myCase, std::size_t iT)
 
   // Sample a fixed central region as well as the lightest cell. The core
   // extends to one quarter of the nominal radius on the study grids.
-  auto&                              params   = myCase.getParameters();
-  const T                            diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
-  const T                            dx       = converter.getPhysDeltaX();
-  const T                            centre   = (params.get<parameters::DOMAIN_L>() * diameter - dx) / 2.;
-  IndicatorSphere3D<T>               core({centre, centre, centre}, util::max(diameter / 8., dx));
+  auto&                params   = myCase.getParameters();
+  const T              diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
+  const T              dx       = converter.getPhysDeltaX();
+  const T              centre   = (params.get<parameters::DOMAIN_L>() * diameter - dx) / 2.;
+  const auto           nodes    = params.get<parameters::DOMAIN_EXTENT>();
+  IndicatorSphere3D<T> sphere({centre, centre, centre}, util::max(diameter / 8., dx));
+  // In the periodic slab sample the bulk air from y = 0 through Ly/16.
+  IndicatorCuboid3D<T> band({nodes[0] * dx, nodes[1] * dx / 16., nodes[2] * dx}, {0., 0., 0.});
+  IndicatorF3D<T>&     core = params.get<parameters::FLAT_INTERFACE>() ? static_cast<IndicatorF3D<T>&>(band)
+                                                                       : static_cast<IndicatorF3D<T>&>(sphere);
   SuperIndicatorFfromIndicatorF3D<T> coreCells(core, geometry);
   SuperAverage3D<T>                  meanCoreRho(rho, coreCells);
 
@@ -287,9 +318,24 @@ bool getResults(MyCase& myCase, std::size_t iT)
   SuperIndicatorFieldThreshold3D<T, CHDESCRIPTOR, PHIWETTING> liquid(geometry, sLatticeCH, {1}, 0.99, "higher");
   SuperMax3D<T>                                               maxLiquidSpeed(speed, liquid);
 
+  SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, CHEM_POTENTIAL> mu(sLatticeCH);
+  // SuperMax starts with a small positive value. Use the minimum of -mu for signed data.
+  SuperConst3D<T, T>                           minusOne(geometry, -1.);
+  SuperIdentity3D<T, T>                        negativeMu(minusOne * mu);
+  SuperMin3D<T>                                minMu(mu, geometry, 1);
+  SuperMin3D<T>                                minNegativeMu(negativeMu, geometry, 1);
+  SuperLatticeKineticEnergy3D<T, NSDESCRIPTOR> kinetic(sLatticeNS);
+  SuperIdentity3D<T, T>                        energyDensity(rho * kinetic);
+  SuperSum3D<T>                                sumEnergy(energyDensity, geometry, 1);
+
   int input[4] {};
-  T   sum[2] {}, totalSpeed[2] {}, coreRho[2] {};
-  T   low {}, high {}, lowestRho {}, peak {}, liquidPeak {};
+  T   energy[2] {}, muLow {}, negativeMuLow {};
+  sumEnergy(energy, input);
+  minMu(&muLow, input);
+  minNegativeMu(&negativeMuLow, input);
+  const T pressureScale = converter.getConversionFactorPressure();
+  T       sum[2] {}, totalSpeed[2] {}, coreRho[2] {};
+  T       low {}, high {}, lowestRho {}, peak {}, liquidPeak {};
   sumSpeed(totalSpeed, input);
   sumPhi(sum, input);
   minPhi(&low, input);
@@ -303,8 +349,10 @@ bool getResults(MyCase& myCase, std::size_t iT)
   const T gas = sum[1] - sum[0];
   clout << std::setprecision(12) << iT << " " << converter.getPhysTime(iT) << " " << sum[1] << " " << gas << " " << low
         << " " << high << " " << converter.getPhysDensity(lowestRho) << " " << peak << " " << liquidPeak << " "
-        << converter.getPhysDensity(coreRho[0]) << " " << coreRho[1] << std::endl;
+        << converter.getPhysDensity(coreRho[0]) << " " << coreRho[1] << " " << muLow * pressureScale << " "
+        << -negativeMuLow * pressureScale << " " << energy[0] * pressureScale * dx * dx * dx << std::endl;
   return std::isfinite(gas) && std::isfinite(totalSpeed[0]) && std::isfinite(lowestRho) && lowestRho > 0. &&
+         std::isfinite(muLow) && std::isfinite(negativeMuLow) && std::isfinite(energy[0]) &&
          std::isfinite(liquidPeak) && converter.getLatticeVelocity(peak) < 0.1;
 }
 
@@ -320,11 +368,12 @@ bool simulate(MyCase& myCase)
 
   const std::size_t iTmax    = converter.getLatticeTime(params.get<parameters::MAX_PHYS_T>());
   const std::size_t statIter = params.get<parameters::LATTICE_STAT_ITER_T>();
+  const bool        flat     = params.get<parameters::FLAT_INTERFACE>();
   util::Timer<T>    timer(iTmax, myCase.getGeometry().getStatistics().getNvoxel());
   timer.start();
 
   clout << "step time_s cells gas_cells min_phi max_phi min_density_kg_m3 max_speed_m_s max_liquid_speed_m_s"
-        << " mean_core_density_kg_m3 core_cells" << std::endl;
+        << " mean_core_density_kg_m3 core_cells min_mu_Pa max_mu_Pa kinetic_energy_J" << std::endl;
   applyCoupling(myCase);
   if (!getResults(myCase, 0)) {
     return false;
@@ -335,7 +384,8 @@ bool simulate(MyCase& myCase)
     sLatticeCH.collideAndStream();
     applyCoupling(myCase);
 
-    if (iT % statIter == 0 || iT == iTmax || !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
+    if (iT % statIter == 0 || iT == iTmax || (flat && (iT & (iT - 1)) == 0) ||
+        !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
       if (!getResults(myCase, iT) || !std::isfinite(sLatticeNS.getStatistics().getAverageEnergy())) {
         clout << "Density, finiteness or lattice speed check failed at step " << iT << std::endl;
         return false;
@@ -360,6 +410,10 @@ int main(int argc, char* argv[])
     myCaseParameters.set<USE_RLB>(false);
     myCaseParameters.set<MATCH_INITIAL_VOLUME>(false);
     myCaseParameters.set<INITIALIZE_CAPILLARY_PRESSURE>(false);
+    myCaseParameters.set<FLAT_INTERFACE>(false);
+    myCaseParameters.set<PHASE_RELAXATION_STEPS>(0);
+    myCaseParameters.set<DOMAIN_EXTENT>({4., 128., 4.}); // slab grid in cells
+    myCaseParameters.set<INTERFACE_SHIFT>(0.);           // slab offset in cells
     myCaseParameters.set<collision::ITRT::TAU_MINUS>(1.);
     myCaseParameters.set<OVERLAP>(2);
     myCaseParameters.set<DOMAIN_L>(3.); // periodic box side in bubble diameters
@@ -377,6 +431,24 @@ int main(int argc, char* argv[])
     myCaseParameters.set<LATTICE_STAT_ITER_T>(24);
   }
   myCaseParameters.fromCLI(argc, argv);
+  if (myCaseParameters.get<parameters::PHASE_RELAXATION_STEPS>() > 0 &&
+      (!myCaseParameters.get<parameters::FLAT_INTERFACE>() ||
+       myCaseParameters.get<parameters::INITIALIZE_CAPILLARY_PRESSURE>())) {
+    throw std::invalid_argument("Phase relaxation requires a flat slab with uniform starting pressure");
+  }
+  if (myCaseParameters.get<parameters::FLAT_INTERFACE>()) {
+    const auto nodes = myCaseParameters.get<parameters::DOMAIN_EXTENT>();
+    for (unsigned i = 0; i < MyCase::d; ++i) {
+      if (nodes[i] < 2. || nodes[i] != std::floor(nodes[i])) {
+        throw std::invalid_argument("Specify integer slab dimensions of at least two cells");
+      }
+    }
+    if (myCaseParameters.get<parameters::MATCH_INITIAL_VOLUME>() ||
+        nodes[1] < 4. * myCaseParameters.get<parameters::INTERFACE_WIDTH>() ||
+        std::abs(myCaseParameters.get<parameters::INTERFACE_SHIFT>()) > .5) {
+      throw std::invalid_argument("Use a separated slab with no spherical volume match and at most half a cell shift");
+    }
+  }
   if (myCaseParameters.get<parameters::USE_RLB>() && myCaseParameters.get<parameters::USE_INTERFACE_TRT>()) {
     throw std::invalid_argument("Select either regularized or interface TRT dynamics");
   }

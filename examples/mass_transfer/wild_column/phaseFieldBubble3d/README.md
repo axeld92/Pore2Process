@@ -6,6 +6,8 @@ This test uses OpenLB 1.9r0 for both phases, surface tension, velocity and diagn
 
 The [5 ms refinement study](REFINEMENT.md) follows the liquid speed, density and gas volume on grids with up to 48 cells per diameter. It also tests starting at the target gas volume, initializing the pressure difference across the interface and using regularized momentum collision.
 
+The [flat-interface study](FLAT_INTERFACE.md) removes curvature and tests whether the starting phase profile drives the flow. It includes a separate 2D check against Ju et al. and a 3D air–water comparison with the same OpenLB application used for the bubble.
+
 ## Original 1 ms test
 
 At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.
@@ -53,4 +55,4 @@ The [original reference record](reference/rest.json) contains the exact argument
 
 Each row records the step, physical time, cell count, integrated gas volume in cell units, extrema of φ, minimum physical density from the momentum lattice, maximum speed anywhere and maximum speed in liquid cells (φ > 0.99). Gas volume is the sum of 1 − φ times the cell volume. The density and velocity reductions use OpenLB functors. For a zero velocity field, the maximum functor returns its positive initialization value of about 2.23 × 10⁻³⁰⁸ m/s.
 
-The current application appends the mean density within d/8 of the box centre and the number of sampled cells. The first nine columns still reproduce the original default run. Both new initialization options are off by default.
+The application appends the mean density within d/8 of the bubble centre, the number of sampled cells, both extrema of chemical potential in Pa and total kinetic energy in J. The flat mode uses a band of air in place of the central sphere. The original first nine columns are unchanged. The slab, phase relaxation, volume matching and pressure initialization options are off by default.

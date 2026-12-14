@@ -1,0 +1,1825 @@
+{
+  "version": "OpenLB 1.9r0",
+  "platform": "CPU_SISD",
+  "threads": 1,
+  "compiler": "g++-15 (Homebrew GCC 15.2.0) 15.2.0",
+  "vendor": {
+    "archive_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+    "original_files_checked": 2070,
+    "preexisting_vendor_config_ignored": true
+  },
+  "paper": "https://arxiv.org/pdf/2311.10827#page=8",
+  "section": "3.1, Eq. 3.1, Figs. 1 and 2",
+  "source_sha256": {
+    "openlb/Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce",
+    "openlb/config.mk": "aa9e674195ab2eb11b12b01ad624a44f5839e15001962dccfc426f8c9b659f8c",
+    "openlb/phaseFieldBubble3d.cpp": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+    "juFlat2d/Makefile": "fcb8be619a27399260d696159f0f6a9fef80c563a472de645d0e82b2b056290a",
+    "juFlat2d/config.mk": "aa9e674195ab2eb11b12b01ad624a44f5839e15001962dccfc426f8c9b659f8c",
+    "juFlat2d/juFlat2d.cpp": "55724695e4c298bd5cb80713d021171a81eab8649129acaf3515f8d7d66dce22"
+  },
+  "notes": [
+    "Replay options use explicit effective dimensions. The full 2D run used the default [32 128] because the unbracketed extent argument was ignored.",
+    "Quantities from the 2D application are in lattice units. Energy is total over the actual mesh.",
+    "Early builds preceded the optional phase preparation loop in 3D and the signed maximum correction in 2D. All full 2D samples straddle zero. The extended strips use the corrected maximum.",
+    "All extrema use the saved diagnostic times before compacting the CSV. Speed windows use the cadence in the field name. No time zero or partial intervals enter the five windows.",
+    "The 3D CSV includes every row for short cases with at most 500 samples. For longer cases it includes endpoints, extrema, powers of two, approximately 100 evenly spaced rows, and the peak liquid speed in each 50 ms interval for runs of at least 0.5 s."
+  ],
+  "juFlat2d": {
+    "full_10": {
+      "options": [
+        "--DOMAIN_EXTENT",
+        "[32 128]",
+        "--RHO_LIQUID",
+        "10",
+        "--MAX_LATTICE_T",
+        "1000000",
+        "--LATTICE_STAT_ITER_T",
+        "10000"
+      ],
+      "exit_code": 0,
+      "samples": 121,
+      "last_step": 1000000,
+      "compiled_case_sha256": "e887a9aa93901f1f8706d262c5026f223aeb1350e72be59cf71168b3df2fc134",
+      "mu_span_start_end": [
+        0.0005722601034,
+        2.071459857e-09
+      ],
+      "speed_start_end": [
+        1.300591144e-05,
+        2.500565285e-14
+      ],
+      "energy_start_end": [
+        5.282335661e-08,
+        3.031746983e-24
+      ],
+      "min_density": 0.9996724808,
+      "max_abs_liquid_change_pct": 9.344420898e-05
+    },
+    "strip_10": {
+      "options": [
+        "--DOMAIN_EXTENT",
+        "[2 128]",
+        "--RHO_LIQUID",
+        "10",
+        "--MAX_LATTICE_T",
+        "10000000",
+        "--LATTICE_STAT_ITER_T",
+        "10000"
+      ],
+      "exit_code": 0,
+      "samples": 1025,
+      "last_step": 10000000,
+      "compiled_case_sha256": "55724695e4c298bd5cb80713d021171a81eab8649129acaf3515f8d7d66dce22",
+      "late_peak_speed_last_million": 3.016063548e-14,
+      "mu_span_start_end": [
+        0.0005722601034,
+        4.440455543e-12
+      ],
+      "speed_start_end": [
+        1.300591144e-05,
+        1.503721895e-14
+      ],
+      "energy_start_end": [
+        3.301459788e-09,
+        4.686848987e-26
+      ],
+      "min_density": 0.9993125513,
+      "max_abs_liquid_change_pct": 9.344420859e-05
+    },
+    "full_1000": {
+      "options": [
+        "--DOMAIN_EXTENT",
+        "[32 128]",
+        "--RHO_LIQUID",
+        "1000",
+        "--MAX_LATTICE_T",
+        "1000000",
+        "--LATTICE_STAT_ITER_T",
+        "10000"
+      ],
+      "exit_code": 0,
+      "samples": 121,
+      "last_step": 1000000,
+      "compiled_case_sha256": "e887a9aa93901f1f8706d262c5026f223aeb1350e72be59cf71168b3df2fc134",
+      "mu_span_start_end": [
+        0.0005722601034,
+        2.071459517e-09
+      ],
+      "speed_start_end": [
+        1.429221038e-07,
+        6.76775971e-16
+      ],
+      "energy_start_end": [
+        5.72263853e-10,
+        3.361347719e-26
+      ],
+      "min_density": 0.9636366288,
+      "max_abs_liquid_change_pct": 1.244043946e-06
+    },
+    "strip_1000": {
+      "options": [
+        "--DOMAIN_EXTENT",
+        "[2 128]",
+        "--RHO_LIQUID",
+        "1000",
+        "--MAX_LATTICE_T",
+        "10000000",
+        "--LATTICE_STAT_ITER_T",
+        "10000"
+      ],
+      "exit_code": 0,
+      "samples": 1025,
+      "last_step": 10000000,
+      "compiled_case_sha256": "55724695e4c298bd5cb80713d021171a81eab8649129acaf3515f8d7d66dce22",
+      "late_peak_speed_last_million": 1.934048678e-06,
+      "mu_span_start_end": [
+        0.0005722601034,
+        7.402730264e-07
+      ],
+      "speed_start_end": [
+        1.429221038e-07,
+        5.743209207e-07
+      ],
+      "energy_start_end": [
+        3.576649081e-11,
+        1.793083023e-08
+      ],
+      "min_density": 0.9636366288,
+      "max_abs_liquid_change_pct": 2.365303984e-05
+    }
+  },
+  "phaseFieldBubble3d": {
+    "flat_3s": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "120",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "3",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]"
+      ],
+      "exit_code": 0,
+      "samples": 7225,
+      "last_step": 864427,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        0.01109773956
+      ],
+      "min_density_kg_m3": 1.126156192,
+      "air_sample_kg_m3_range": [
+        1.136782512,
+        1.159253716
+      ],
+      "air_sample_kg_m3_end": 1.138663248,
+      "max_abs_gas_change_pct": 0.0006487420139,
+      "max_abs_gas_error_pct": 0.0006487420139,
+      "kinetic_energy_J_start_end": [
+        5.399474959e-16,
+        6.949442777e-24
+      ],
+      "end_s": 2.99999832,
+      "peak_liquid_mm_s_last_10pct": 0.0008093684275,
+      "retained_rows": 186
+    },
+    "flat_500ms": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "24",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.5",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]"
+      ],
+      "exit_code": 0,
+      "samples": 6022,
+      "last_step": 144071,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        0.3041850874
+      ],
+      "min_density_kg_m3": 1.126155731,
+      "air_sample_kg_m3_range": [
+        1.13678238,
+        1.159253717
+      ],
+      "air_sample_kg_m3_end": 1.156083637,
+      "max_abs_gas_change_pct": 0.0006789496528,
+      "max_abs_gas_error_pct": 0.0006789496528,
+      "kinetic_energy_J_start_end": [
+        5.399474959e-16,
+        1.4806797e-19
+      ],
+      "end_s": 0.4999991416,
+      "peak_liquid_mm_s_last_10pct": 0.008407665666,
+      "retained_rows": 135
+    },
+    "flat_every_step": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "1",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 144 4]"
+      ],
+      "exit_code": 0,
+      "samples": 1442,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.60613375
+      ],
+      "min_density_kg_m3": 1.13792297,
+      "air_sample_kg_m3_range": [
+        1.138002429,
+        1.138007289
+      ],
+      "air_sample_kg_m3_end": 1.138006844,
+      "max_abs_gas_change_pct": 0.0009494027778,
+      "max_abs_gas_error_pct": 0.0009494027778,
+      "kinetic_energy_J_start_end": [
+        2.159789984e-15,
+        7.866039712e-17
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.14693607,
+      "peak_liquid_mm_s_5_windows": [
+        0.9742817331,
+        0.2499934585,
+        0.1923653628,
+        0.1697979414,
+        0.1645555136
+      ],
+      "samples_per_window": 288,
+      "retained_rows": 121
+    },
+    "flat_long_32": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.504",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "8",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 96 2]"
+      ],
+      "exit_code": 0,
+      "samples": 2406,
+      "last_step": 19209,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        46.18988172,
+        1.713451541
+      ],
+      "min_density_kg_m3": 1.126148108,
+      "air_sample_kg_m3_range": [
+        1.13054383,
+        1.141572601
+      ],
+      "air_sample_kg_m3_end": 1.141572601,
+      "max_abs_gas_change_pct": 0.0009732390625,
+      "max_abs_gas_error_pct": 0.0009732390625,
+      "kinetic_energy_J_start_end": [
+        8.099212452e-16,
+        2.692066434e-18
+      ],
+      "end_s": 0.09999739897,
+      "peak_liquid_mm_s_last_10pct": 0.02790332104,
+      "retained_rows": 126
+    },
+    "flat_long_40": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.505",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "10",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 120 2]"
+      ],
+      "exit_code": 0,
+      "samples": 2418,
+      "last_step": 24012,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        57.73735214,
+        1.373090636
+      ],
+      "min_density_kg_m3": 1.12612282,
+      "air_sample_kg_m3_range": [
+        1.134891323,
+        1.140182306
+      ],
+      "air_sample_kg_m3_end": 1.140182306,
+      "max_abs_gas_change_pct": 0.00096634875,
+      "max_abs_gas_error_pct": 0.00096634875,
+      "kinetic_energy_J_start_end": [
+        6.479369951e-16,
+        7.752765865e-19
+      ],
+      "end_s": 0.1000005224,
+      "peak_liquid_mm_s_last_10pct": 0.01498657049,
+      "retained_rows": 124
+    },
+    "flat_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 96 4]"
+      ],
+      "exit_code": 0,
+      "samples": 127,
+      "last_step": 3842,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        46.18988172,
+        14.56807967
+      ],
+      "min_density_kg_m3": 1.138111653,
+      "air_sample_kg_m3_range": [
+        1.139693478,
+        1.139773596
+      ],
+      "air_sample_kg_m3_end": 1.139693478,
+      "max_abs_gas_change_pct": 9.884713541e-05,
+      "max_abs_gas_error_pct": 9.884713541e-05,
+      "kinetic_energy_J_start_end": [
+        2.024803113e-16,
+        3.322975037e-17
+      ],
+      "end_s": 0.005000130237,
+      "peak_liquid_mm_s_last_10pct": 0.07667724315,
+      "peak_liquid_mm_s_5_windows": [
+        0.1933553836,
+        0.1485663428,
+        0.08125045398,
+        0.06971469254,
+        0.07684055714
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 127
+    },
+    "flat_n40_w6": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50125",
+        "--LATTICE_STAT_ITER_T",
+        "40",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 120 4]"
+      ],
+      "exit_code": 0,
+      "samples": 135,
+      "last_step": 4802,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        57.73735214,
+        14.8465085
+      ],
+      "min_density_kg_m3": 1.138002045,
+      "air_sample_kg_m3_range": [
+        1.13805444,
+        1.138058036
+      ],
+      "air_sample_kg_m3_end": 1.138056314,
+      "max_abs_gas_change_pct": 8.850385416e-05,
+      "max_abs_gas_error_pct": 8.850385416e-05,
+      "kinetic_energy_J_start_end": [
+        1.619842488e-16,
+        1.94812622e-17
+      ],
+      "end_s": 0.004999609661,
+      "peak_liquid_mm_s_last_10pct": 0.06619651033,
+      "peak_liquid_mm_s_5_windows": [
+        0.2667937776,
+        0.1305824826,
+        0.08529808009,
+        0.07934666062,
+        0.08171163613
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 135
+    },
+    "flat_ny128": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 128 4]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.60471284
+      ],
+      "min_density_kg_m3": 1.137922961,
+      "air_sample_kg_m3_range": [
+        1.137989856,
+        1.138030436
+      ],
+      "air_sample_kg_m3_end": 1.137989856,
+      "max_abs_gas_change_pct": 0.001071900391,
+      "max_abs_gas_error_pct": 0.001071900391,
+      "kinetic_energy_J_start_end": [
+        2.159789984e-15,
+        6.055850108e-17
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.1551624947,
+      "peak_liquid_mm_s_5_windows": [
+        0.8630896919,
+        0.2451900587,
+        0.1826485428,
+        0.1725384349,
+        0.1551624947
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_ny288": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 288 4]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.61372429
+      ],
+      "min_density_kg_m3": 1.137922972,
+      "air_sample_kg_m3_range": [
+        1.138,
+        1.138
+      ],
+      "air_sample_kg_m3_end": 1.138,
+      "max_abs_gas_change_pct": 0.0003876631944,
+      "max_abs_gas_error_pct": 0.0003876631944,
+      "kinetic_energy_J_start_end": [
+        2.159789984e-15,
+        5.594851313e-17
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.1365054828,
+      "peak_liquid_mm_s_5_windows": [
+        0.6312106998,
+        0.2685463005,
+        0.1927183201,
+        0.1794154158,
+        0.1365054828
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_p0": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 144 4]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.58904592
+      ],
+      "min_density_kg_m3": 1.137921791,
+      "air_sample_kg_m3_range": [
+        1.138002424,
+        1.138007319
+      ],
+      "air_sample_kg_m3_end": 1.138006842,
+      "max_abs_gas_change_pct": 0.001710282118,
+      "max_abs_gas_error_pct": 0.001710282118,
+      "kinetic_energy_J_start_end": [
+        2.159789984e-15,
+        3.164905992e-16
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.2567355629,
+      "peak_liquid_mm_s_5_windows": [
+        1.651231913,
+        0.3816689525,
+        0.3555646031,
+        0.2906889654,
+        0.2567355629
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_press_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 96 4]"
+      ],
+      "exit_code": 0,
+      "samples": 127,
+      "last_step": 3842,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        46.18988172,
+        14.56748806
+      ],
+      "min_density_kg_m3": 1.138111653,
+      "air_sample_kg_m3_range": [
+        1.139693522,
+        1.13977357
+      ],
+      "air_sample_kg_m3_end": 1.139693522,
+      "max_abs_gas_change_pct": 5.546093751e-05,
+      "max_abs_gas_error_pct": 5.546093751e-05,
+      "kinetic_energy_J_start_end": [
+        2.024803113e-16,
+        1.046779719e-17
+      ],
+      "end_s": 0.005000130237,
+      "peak_liquid_mm_s_last_10pct": 0.04144332218,
+      "peak_liquid_mm_s_5_windows": [
+        0.1132915551,
+        0.05639144201,
+        0.04421320248,
+        0.03922224485,
+        0.04144332218
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 127
+    },
+    "flat_press_n32_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.504",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "8",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 96 4]"
+      ],
+      "exit_code": 0,
+      "samples": 124,
+      "last_step": 960,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        46.18988172,
+        14.31670564
+      ],
+      "min_density_kg_m3": 1.138111653,
+      "air_sample_kg_m3_range": [
+        1.139666691,
+        1.139778069
+      ],
+      "air_sample_kg_m3_end": 1.139666691,
+      "max_abs_gas_change_pct": 0.0009732389323,
+      "max_abs_gas_error_pct": 0.0009732389323,
+      "kinetic_energy_J_start_end": [
+        3.239684981e-15,
+        3.182031073e-16
+      ],
+      "end_s": 0.004997527358,
+      "peak_liquid_mm_s_last_10pct": 0.1204864547,
+      "peak_liquid_mm_s_5_windows": [
+        0.5456886319,
+        0.2211275709,
+        0.196623939,
+        0.1960982383,
+        0.1331824195
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 124
+    },
+    "flat_press_n40_w6": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50125",
+        "--LATTICE_STAT_ITER_T",
+        "40",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 120 4]"
+      ],
+      "exit_code": 0,
+      "samples": 135,
+      "last_step": 4802,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        57.73735214,
+        14.84802006
+      ],
+      "min_density_kg_m3": 1.138002045,
+      "air_sample_kg_m3_range": [
+        1.138054441,
+        1.138058033
+      ],
+      "air_sample_kg_m3_end": 1.138056315,
+      "max_abs_gas_change_pct": 4.975760417e-05,
+      "max_abs_gas_error_pct": 4.975760417e-05,
+      "kinetic_energy_J_start_end": [
+        1.619842488e-16,
+        5.372820189e-18
+      ],
+      "end_s": 0.004999609661,
+      "peak_liquid_mm_s_last_10pct": 0.03661524345,
+      "peak_liquid_mm_s_5_windows": [
+        0.1427491253,
+        0.06594224274,
+        0.0446877436,
+        0.04302414131,
+        0.04131520547
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 135
+    },
+    "flat_press_n40_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.505",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "10",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 120 4]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1201,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        57.73735214,
+        14.57195187
+      ],
+      "min_density_kg_m3": 1.138002045,
+      "air_sample_kg_m3_range": [
+        1.138053207,
+        1.138061146
+      ],
+      "air_sample_kg_m3_end": 1.138058678,
+      "max_abs_gas_change_pct": 0.0009663488542,
+      "max_abs_gas_error_pct": 0.0009663488542,
+      "kinetic_energy_J_start_end": [
+        2.591747981e-15,
+        3.74851417e-17
+      ],
+      "end_s": 0.005001691964,
+      "peak_liquid_mm_s_last_10pct": 0.1411422588,
+      "peak_liquid_mm_s_5_windows": [
+        0.5607115924,
+        0.2296606776,
+        0.178679878,
+        0.1561634021,
+        0.1534303898
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_press_n48_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 144 4]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.60613375
+      ],
+      "min_density_kg_m3": 1.13792297,
+      "air_sample_kg_m3_range": [
+        1.13800243,
+        1.138007288
+      ],
+      "air_sample_kg_m3_end": 1.138006844,
+      "max_abs_gas_change_pct": 0.0009413550347,
+      "max_abs_gas_error_pct": 0.0009413550347,
+      "kinetic_energy_J_start_end": [
+        2.159789984e-15,
+        7.866039712e-17
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.1438191949,
+      "peak_liquid_mm_s_5_windows": [
+        0.6049325178,
+        0.2060339348,
+        0.1781758801,
+        0.1585350789,
+        0.1438191949
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_rlb5_100ms": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.5015625",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "5",
+        "--MAX_PHYS_T",
+        "0.1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 120 2]"
+      ],
+      "exit_code": 0,
+      "samples": 2408,
+      "last_step": 76838,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        102.9327001,
+        1.069436288
+      ],
+      "min_density_kg_m3": 1.118666119,
+      "air_sample_kg_m3_range": [
+        1.136324105,
+        1.152411906
+      ],
+      "air_sample_kg_m3_end": 1.152411906,
+      "max_abs_gas_change_pct": 0.0001110995833,
+      "max_abs_gas_error_pct": 0.0001110995833,
+      "kinetic_energy_J_start_end": [
+        1.801799513e-16,
+        2.297555045e-22
+      ],
+      "end_s": 0.1000000019,
+      "peak_liquid_mm_s_last_10pct": 0.0004513457397,
+      "retained_rows": 123
+    },
+    "flat_rlb_100ms": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "4",
+        "--MAX_PHYS_T",
+        "0.1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 96 2]"
+      ],
+      "exit_code": 0,
+      "samples": 2408,
+      "last_step": 76838,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        153.7993072,
+        1.685370818
+      ],
+      "min_density_kg_m3": 1.099846923,
+      "air_sample_kg_m3_range": [
+        1.135240377,
+        1.16198138
+      ],
+      "air_sample_kg_m3_end": 1.16198138,
+      "max_abs_gas_change_pct": 8.882604166e-05,
+      "max_abs_gas_error_pct": 8.882604166e-05,
+      "kinetic_energy_J_start_end": [
+        4.592086831e-16,
+        8.080559103e-24
+      ],
+      "end_s": 0.1000000019,
+      "peak_liquid_mm_s_last_10pct": 0.0001232316974,
+      "retained_rows": 123
+    },
+    "flat_rlb_n32_w4": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "4",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 96 4]"
+      ],
+      "exit_code": 0,
+      "samples": 127,
+      "last_step": 3842,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        153.7993072,
+        24.86570268
+      ],
+      "min_density_kg_m3": 1.122079917,
+      "air_sample_kg_m3_range": [
+        1.137983988,
+        1.138010165
+      ],
+      "air_sample_kg_m3_end": 1.137983988,
+      "max_abs_gas_change_pct": 8.882578124e-05,
+      "max_abs_gas_error_pct": 8.882578124e-05,
+      "kinetic_energy_J_start_end": [
+        1.836834733e-15,
+        7.960496264e-19
+      ],
+      "end_s": 0.005000130237,
+      "peak_liquid_mm_s_last_10pct": 0.007901666679,
+      "peak_liquid_mm_s_5_windows": [
+        0.2308030585,
+        0.02316891775,
+        0.0159419757,
+        0.01000872458,
+        0.007901666679
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 127
+    },
+    "flat_rlb_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 96 4]"
+      ],
+      "exit_code": 0,
+      "samples": 127,
+      "last_step": 3842,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        46.18988172,
+        14.56626682
+      ],
+      "min_density_kg_m3": 1.138111653,
+      "air_sample_kg_m3_range": [
+        1.139693531,
+        1.139773576
+      ],
+      "air_sample_kg_m3_end": 1.139693531,
+      "max_abs_gas_change_pct": 5.072096354e-05,
+      "max_abs_gas_error_pct": 5.072096354e-05,
+      "kinetic_energy_J_start_end": [
+        2.024803113e-16,
+        5.760138019e-19
+      ],
+      "end_s": 0.005000130237,
+      "peak_liquid_mm_s_last_10pct": 0.005974618837,
+      "peak_liquid_mm_s_5_windows": [
+        0.07708286725,
+        0.0187781922,
+        0.01060081618,
+        0.006835652006,
+        0.006596379298
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 127
+    },
+    "flat_rlb_n40_w5": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.5015625",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "5",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 120 4]"
+      ],
+      "exit_code": 0,
+      "samples": 127,
+      "last_step": 3842,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        102.9327001,
+        16.1155068
+      ],
+      "min_density_kg_m3": 1.137863028,
+      "air_sample_kg_m3_range": [
+        1.137999278,
+        1.138006514
+      ],
+      "air_sample_kg_m3_end": 1.137999278,
+      "max_abs_gas_change_pct": 0.0001110994792,
+      "max_abs_gas_error_pct": 0.0001110994792,
+      "kinetic_energy_J_start_end": [
+        7.207198052e-16,
+        6.044207465e-19
+      ],
+      "end_s": 0.005000130237,
+      "peak_liquid_mm_s_last_10pct": 0.008878345653,
+      "peak_liquid_mm_s_5_windows": [
+        0.2114285912,
+        0.03708376909,
+        0.0192428691,
+        0.01136103796,
+        0.009557315944
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 127
+    },
+    "flat_shift": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 144 4]",
+        "--INTERFACE_SHIFT",
+        "0.5"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        71.30070301,
+        12.62479171
+      ],
+      "min_density_kg_m3": 1.137919458,
+      "air_sample_kg_m3_range": [
+        1.138001581,
+        1.138006275
+      ],
+      "air_sample_kg_m3_end": 1.138006275,
+      "max_abs_gas_change_pct": 0.0009413619792,
+      "max_abs_gas_error_pct": 0.0009413619792,
+      "kinetic_energy_J_start_end": [
+        2.159867413e-15,
+        7.866091109e-17
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.1447625309,
+      "peak_liquid_mm_s_5_windows": [
+        0.6390936814,
+        0.205845966,
+        0.178228616,
+        0.1585431073,
+        0.1447625309
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_thin": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.60613375
+      ],
+      "min_density_kg_m3": 1.13792297,
+      "air_sample_kg_m3_range": [
+        1.13800243,
+        1.138007288
+      ],
+      "air_sample_kg_m3_end": 1.138006844,
+      "max_abs_gas_change_pct": 0.0009413552083,
+      "max_abs_gas_error_pct": 0.0009413552083,
+      "kinetic_energy_J_start_end": [
+        5.399474959e-16,
+        1.966509928e-17
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.1438191949,
+      "peak_liquid_mm_s_5_windows": [
+        0.6049325178,
+        0.2060339348,
+        0.1781758801,
+        0.1585350789,
+        0.1438191949
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "flat_wide": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[8 144 8]"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        12.60613375
+      ],
+      "min_density_kg_m3": 1.13792297,
+      "air_sample_kg_m3_range": [
+        1.13800243,
+        1.138007288
+      ],
+      "air_sample_kg_m3_end": 1.138006844,
+      "max_abs_gas_change_pct": 0.0009413554688,
+      "max_abs_gas_error_pct": 0.0009413554688,
+      "kinetic_energy_J_start_end": [
+        8.639159935e-15,
+        3.146415885e-16
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 0.1438191949,
+      "peak_liquid_mm_s_5_windows": [
+        0.6049325178,
+        0.2060339348,
+        0.1781758801,
+        0.1585350789,
+        0.1438191949
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    },
+    "p0_500ms": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "24",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.5",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]"
+      ],
+      "exit_code": 0,
+      "samples": 6022,
+      "last_step": 144071,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        0.3039923757
+      ],
+      "min_density_kg_m3": 1.126173603,
+      "air_sample_kg_m3_range": [
+        1.136788102,
+        1.159406247
+      ],
+      "air_sample_kg_m3_end": 1.156198212,
+      "max_abs_gas_change_pct": 0.001215085069,
+      "max_abs_gas_error_pct": 0.001215085069,
+      "kinetic_energy_J_start_end": [
+        5.399474959e-16,
+        2.021364868e-19
+      ],
+      "end_s": 0.4999991416,
+      "peak_liquid_mm_s_last_10pct": 0.009576189959,
+      "retained_rows": 134
+    },
+    "rest_0": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.05",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--PHASE_RELAXATION_STEPS",
+        "0"
+      ],
+      "exit_code": 0,
+      "samples": 1216,
+      "last_step": 14407,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        69.28482257,
+        1.910256633
+      ],
+      "min_density_kg_m3": 1.126173561,
+      "air_sample_kg_m3_range": [
+        1.136788095,
+        1.138184973
+      ],
+      "air_sample_kg_m3_end": 1.136851025,
+      "max_abs_gas_change_pct": 0.001710281944,
+      "max_abs_gas_error_pct": 0.001710281944,
+      "kinetic_energy_J_start_end": [
+        5.399474959e-16,
+        3.561215563e-18
+      ],
+      "end_s": 0.04999956711,
+      "peak_liquid_mm_s_last_10pct": 0.05132712549,
+      "peak_liquid_mm_s_24_step_first_50ms": 1.469037559,
+      "peak_liquid_mm_s_24_step_final_5_of_50ms": 0.05132712549,
+      "retained_rows": 123
+    },
+    "rest_1440": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.05",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--PHASE_RELAXATION_STEPS",
+        "1440"
+      ],
+      "exit_code": 0,
+      "samples": 1216,
+      "last_step": 14407,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        12.64766453,
+        1.735916673
+      ],
+      "min_density_kg_m3": 1.126125766,
+      "air_sample_kg_m3_range": [
+        1.136787357,
+        1.138185733
+      ],
+      "air_sample_kg_m3_end": 1.137088941,
+      "max_abs_gas_change_pct": 0.001467126042,
+      "max_abs_gas_error_pct": 0.001467126042,
+      "kinetic_energy_J_start_end": [
+        1.011180272e-17,
+        9.777514786e-18
+      ],
+      "end_s": 0.04999956711,
+      "peak_liquid_mm_s_last_10pct": 0.07302007309,
+      "peak_liquid_mm_s_24_step_first_50ms": 0.4435336118,
+      "peak_liquid_mm_s_24_step_final_5_of_50ms": 0.07302007309,
+      "retained_rows": 119
+    },
+    "rest_14400": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.05",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--PHASE_RELAXATION_STEPS",
+        "14400"
+      ],
+      "exit_code": 0,
+      "samples": 1216,
+      "last_step": 14407,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        1.908943626,
+        0.9316834078
+      ],
+      "min_density_kg_m3": 1.136371745,
+      "air_sample_kg_m3_range": [
+        1.136848828,
+        1.143903965
+      ],
+      "air_sample_kg_m3_end": 1.143903965,
+      "max_abs_gas_change_pct": 0.0006760965278,
+      "max_abs_gas_error_pct": 0.0006760975694,
+      "kinetic_energy_J_start_end": [
+        9.32528725e-20,
+        8.449839995e-18
+      ],
+      "end_s": 0.04999956711,
+      "peak_liquid_mm_s_last_10pct": 0.05759403821,
+      "peak_liquid_mm_s_24_step_first_50ms": 0.1212968311,
+      "peak_liquid_mm_s_24_step_final_5_of_50ms": 0.05759403821,
+      "retained_rows": 116
+    },
+    "rest_144000": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.05",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--PHASE_RELAXATION_STEPS",
+        "144000"
+      ],
+      "exit_code": 0,
+      "samples": 1216,
+      "last_step": 14407,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        0.304067453,
+        0.2865121452
+      ],
+      "min_density_kg_m3": 1.153090705,
+      "air_sample_kg_m3_range": [
+        1.15512699,
+        1.156204944
+      ],
+      "air_sample_kg_m3_end": 1.15512699,
+      "max_abs_gas_change_pct": 0.0001994802083,
+      "max_abs_gas_error_pct": 0.0001994909722,
+      "kinetic_energy_J_start_end": [
+        3.467454015e-22,
+        1.259518922e-18
+      ],
+      "end_s": 0.04999956711,
+      "peak_liquid_mm_s_last_10pct": 0.01998775074,
+      "peak_liquid_mm_s_24_step_first_50ms": 0.02073577477,
+      "peak_liquid_mm_s_24_step_final_5_of_50ms": 0.0199869593,
+      "retained_rows": 117
+    },
+    "rest_3456000": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.05",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--PHASE_RELAXATION_STEPS",
+        "3456000"
+      ],
+      "exit_code": 0,
+      "samples": 1216,
+      "last_step": 14407,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        1.018461749e-06,
+        1.002666124e-06
+      ],
+      "min_density_kg_m3": 1.138000112,
+      "air_sample_kg_m3_range": [
+        1.138004038,
+        1.138004041
+      ],
+      "air_sample_kg_m3_end": 1.138004038,
+      "max_abs_gas_change_pct": 2.083333506e-09,
+      "max_abs_gas_error_pct": 2.388888865e-07,
+      "kinetic_energy_J_start_end": [
+        1.36093585e-32,
+        4.762476434e-29
+      ],
+      "end_s": 0.04999956711,
+      "peak_liquid_mm_s_last_10pct": 1.223306211e-07,
+      "peak_liquid_mm_s_24_step_first_50ms": 1.299140468e-07,
+      "peak_liquid_mm_s_24_step_final_5_of_50ms": 1.221703251e-07,
+      "retained_rows": 122
+    },
+    "rest_864000": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "24",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.5",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "0",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--PHASE_RELAXATION_STEPS",
+        "864000"
+      ],
+      "exit_code": 0,
+      "samples": 6022,
+      "last_step": 144071,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        0.01110996769,
+        0.00570973778
+      ],
+      "min_density_kg_m3": 1.138338809,
+      "air_sample_kg_m3_range": [
+        1.138344411,
+        1.138666411
+      ],
+      "air_sample_kg_m3_end": 1.138344411,
+      "max_abs_gas_change_pct": 7.126736112e-06,
+      "max_abs_gas_error_pct": 7.190277795e-06,
+      "kinetic_energy_J_start_end": [
+        4.463034846e-25,
+        5.091557936e-22
+      ],
+      "end_s": 0.4999991416,
+      "peak_liquid_mm_s_last_10pct": 0.00046843262,
+      "peak_liquid_mm_s_24_step_first_50ms": 0.0007492917373,
+      "peak_liquid_mm_s_24_step_final_5_of_50ms": 0.0007145985431,
+      "retained_rows": 130
+    },
+    "shift_3s": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "120",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "3",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[2 144 2]",
+        "--INTERFACE_SHIFT",
+        "0.5"
+      ],
+      "exit_code": 0,
+      "samples": 7225,
+      "last_step": 864427,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        71.30070301,
+        0.01109519732
+      ],
+      "min_density_kg_m3": 1.126203588,
+      "air_sample_kg_m3_range": [
+        1.136846003,
+        1.15924672
+      ],
+      "air_sample_kg_m3_end": 1.138664827,
+      "max_abs_gas_change_pct": 0.0006487479167,
+      "max_abs_gas_error_pct": 0.0006487479167,
+      "kinetic_energy_J_start_end": [
+        5.399668533e-16,
+        6.774726509e-24
+      ],
+      "end_s": 2.99999832,
+      "peak_liquid_mm_s_last_10pct": 0.0008039670032,
+      "retained_rows": 186
+    },
+    "sphere_n32": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.504",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "8",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "exit_code": 0,
+      "samples": 121,
+      "last_step": 960,
+      "compiled_case_sha256": "7ac7b9b9d7fa6c2e7d50fcbd13e43a76257384d4eb010820041765839ce0a1ca",
+      "mu_span_Pa_start_end": [
+        252.5541123,
+        227.6434234
+      ],
+      "min_density_kg_m3": 1.157122599,
+      "air_sample_kg_m3_range": [
+        1.288827731,
+        1.412009654
+      ],
+      "air_sample_kg_m3_end": 1.288827731,
+      "max_abs_gas_change_pct": 0.1550651842,
+      "kinetic_energy_J_start_end": [
+        7.680401577e-12,
+        1.891762263e-12
+      ],
+      "end_s": 0.004997527358,
+      "peak_liquid_mm_s_last_10pct": 1.051945932,
+      "peak_liquid_mm_s_5_windows": [
+        1.184052423,
+        1.247412307,
+        1.249532096,
+        1.305960454,
+        1.051945932
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 121
+    },
+    "zero_sigma": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 144 4]",
+        "--SURFACE_TENSION",
+        "0"
+      ],
+      "exit_code": 0,
+      "samples": 133,
+      "last_step": 1441,
+      "compiled_case_sha256": "66c0ee29dcc32526dedd4fa8436508ab64d82ada8f6144807d8803ba4ce680d5",
+      "mu_span_Pa_start_end": [
+        0.0,
+        0.0
+      ],
+      "min_density_kg_m3": 1.138000037,
+      "air_sample_kg_m3_range": [
+        1.138003102,
+        1.138003102
+      ],
+      "air_sample_kg_m3_end": 1.138003102,
+      "max_abs_gas_change_pct": 0.0,
+      "max_abs_gas_error_pct": 0.0,
+      "kinetic_energy_J_start_end": [
+        0.0,
+        0.0
+      ],
+      "end_s": 0.005000997863,
+      "peak_liquid_mm_s_last_10pct": 2.225073859e-305,
+      "peak_liquid_mm_s_5_windows": [
+        2.225073859e-305,
+        2.225073859e-305,
+        2.225073859e-305,
+        2.225073859e-305,
+        2.225073859e-305
+      ],
+      "samples_per_window": 24,
+      "retained_rows": 133
+    }
+  },
+  "checks": {
+    "full_strip_10_matching_samples": 121,
+    "full_strip_1000_matching_samples": 121,
+    "flat_replays_identical": 18,
+    "sphere_n32_first_nine_columns_matched": 121,
+    "sphere_n32_latest_build_all_columns_matched": 4,
+    "flat_thin_matching_samples": 133,
+    "flat_wide_matching_samples": 133
+  }
+}
