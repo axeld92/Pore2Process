@@ -2,6 +2,8 @@
 
 **Use 16 MPI ranks on one DTU node for the next longer bubble test.** On 14 December 2026 the 5 ms simulation took 4 min 36 s on DTU with MPI and about 10 min 27 s on the Mac with four OpenMP threads. The choice of computer made no meaningful difference to the artificial liquid motion. The bubble still failed the [test for decay to rest](REFINEMENT.md).
 
+The [longer run](RELAXATION_50MS.md) reproduced every shared sample through step 1,440 and stopped at step 2,304 when the minimum density became negative.
+
 ## What we timed
 
 Each run started from the same gravity-free sphere as `press_n48_w6_dt4` in the [refinement study](REFINEMENT.md). The periodic cube had 144³ cells, 48 cells per nominal diameter and a six-cell transition between air and water. OpenLB 1.9r0 advanced two D3Q19 lattices, with interface TRT for momentum and the well-balanced Cahn–Hilliard model for the phase field. The initial gas volume matched the sphere and the pressure included the capillary jump. The [case description](README.md#physical-and-numerical-inputs) gives the source of the 1.67 mm diameter and the assumed 37 °C properties.

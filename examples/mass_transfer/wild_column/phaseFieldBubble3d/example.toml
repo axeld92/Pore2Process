@@ -12,11 +12,14 @@ reference_files = [
     "reference/rest.json", "reference/refinement.json", "reference/refinement.csv.gz", "reference/refinement.png",
     "reference/flat_interface.json", "reference/flat_interface.csv.gz", "reference/ju_flat.csv.gz", "reference/flat_interface.png",
     "reference/dtu_benchmark.json", "reference/dtu_benchmark.csv.gz",
+    "reference/relaxation_50ms.json", "reference/relaxation_50ms.csv.gz", "reference/relaxation_50ms.png",
+    "reference/phase_2292.png",
 ]
 protocol_files = [
     "openlb/phaseFieldBubble3d.cpp", "openlb/config.mk", "openlb/Makefile",
     "juFlat2d/juFlat2d.cpp", "juFlat2d/config.mk", "juFlat2d/Makefile", "FLAT_INTERFACE.md",
     "dtu/benchmark.lsf", "dtu/config.mk", "DTU_BENCHMARK.md",
+    "RELAXATION_50MS.md",
 ]
 
 [validation]
@@ -29,6 +32,8 @@ stationary_bubble_under_refinement = "failed"
 ju_planar_benchmark = "mixed"
 flat_interface_relaxation = "conditional"
 stationary_bubble_parallel_reproduction = "passed"
+stationary_bubble_50ms = "failed"
+flat_control_50ms_completion = "passed"
 drag = "not_assessed"
 gas_holdup = "not_assessed"
 oxygen_transport = "not_assessed"

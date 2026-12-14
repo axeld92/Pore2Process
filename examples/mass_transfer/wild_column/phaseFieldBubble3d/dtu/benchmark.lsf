@@ -22,13 +22,13 @@ case "$LSB_JOBNAME" in
     module load gcc/15.2.0-binutils-2.45
     compiler=g++
     ;;
-  olb-rest48-mpi|olb-check48-mpi)
+  olb-rest48-mpi|olb-check48-mpi|olb-rest48-50ms-mpi)
     mode=MPI
     module load mpi/5.0.8-gcc-15.2.0-binutils-2.45
     compiler=mpic++
     ;;
   *)
-    echo "Select olb-rest48, olb-rest48-mpi or olb-check48-mpi using bsub -J" >&2
+    echo "Select olb-rest48, olb-rest48-mpi, olb-check48-mpi or olb-rest48-50ms-mpi using bsub -J" >&2
     exit 1
     ;;
 esac
@@ -107,18 +107,21 @@ runBubble()
   grep -F '[Timer] measured time (rt)' run.log
 }
 
-if [[ "$LSB_JOBNAME" == olb-check48-mpi ]]; then
+if [[ "$LSB_JOBNAME" == olb-rest48-50ms-mpi ]]; then
+  # Submit with -W 01:30. Keep both lattices evolving for the full 50 ms.
+  runBubble "$LSB_DJOB_NUMPROC" 0.05 1
+elif [[ "$LSB_JOBNAME" == olb-check48-mpi ]]; then
   # Compare owned cells before and after domain decomposition on the same CPU.
   runBubble 1 0.000125 1
   runBubble "$LSB_DJOB_NUMPROC" 0.000125 1
-elif [[ "$mode" == OMP ]]; then
-  for threads in 4 8; do
-    if ((threads < LSB_DJOB_NUMPROC)); then
-      runBubble "$threads" 0.0005
-    fi
-  done
-fi
-if [[ "$LSB_JOBNAME" != olb-check48-mpi ]]; then
+else
+  if [[ "$mode" == OMP ]]; then
+    for threads in 4 8; do
+      if ((threads < LSB_DJOB_NUMPROC)); then
+        runBubble "$threads" 0.0005
+      fi
+    done
+  fi
   runBubble "$LSB_DJOB_NUMPROC" 0.0005
   runBubble "$LSB_DJOB_NUMPROC" 0.005
 fi

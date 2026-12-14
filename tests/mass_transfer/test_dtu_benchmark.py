@@ -76,3 +76,54 @@ def test_dtu_field_comparison_includes_partition_faces():
         assert 0 <= errors["phase_max_error_internal_faces"] <= errors["phase_max_error"] < 1e-6
         face_error = errors["velocity_vector_max_error_internal_faces_m_s"]
         assert 0 <= face_error <= errors["velocity_vector_max_error_m_s"] < 1e-8
+
+
+def test_long_bubble_run_preserves_the_stop_and_the_control():
+    report = json.loads((REFERENCE / "relaxation_50ms.json").read_text())
+    digest = hashlib.sha256((REFERENCE / "relaxation_50ms.csv.gz").read_bytes()).hexdigest()
+    assert digest == report["diagnostics_sha256"]
+    columns, cases = read_cases("relaxation_50ms.csv.gz")
+    assert set(cases) == {"bubble", "bubble_rejected", "flat"}
+    sphere, failed, slab = cases["bubble"], cases["bubble_rejected"], cases["flat"]
+    assert sphere.shape == (192, 14) and failed.shape == (1, 14)
+    np.testing.assert_array_equal(sphere[:, 0], np.arange(0, 2293, 12))
+    assert failed[0, 0] == report["stop"]["step"] == 2304
+    assert report["bubble"]["exit_status"] == 1
+    assert report["flat"]["exit_status"] == 0
+    assert slab[-1, 0] == report["bubble"]["requested_steps"] == 14407
+    assert slab[-1, 1] == pytest.approx(0.05, abs=2e-6)
+    for case, source, reference, shared in (
+        ("bubble", "dtu_benchmark.csv.gz", "dtu_mpi16", 121),
+        ("flat", "flat_interface.csv.gz", "flat_press_n48_w6_dt4", 132),
+    ):
+        other_columns, old = read_cases(source, reference)
+        assert columns == other_columns
+        values = cases[case]
+        assert np.isfinite(values).all() and np.all(values[:, 6] > 0)
+        steps, i, j = np.intersect1d(values[:, 0], old[reference][:, 0], return_indices=True)
+        assert len(steps) == report[case]["shared_with_5ms"] == shared
+        np.testing.assert_array_equal(values[i], old[reference][j])
+        # Compare only complete windows on the regular cadence.
+        regular = values[(values[:, 0] > 0) & (values[:, 0] % 12 == 0)]
+        windows = regular[:len(regular) // 24 * 24, 8].reshape(-1, 24)
+        assert report[case]["peak_liquid_mm_s"] == pytest.approx(1000 * windows.max(axis=1))
+        drift = 100 * np.max(np.abs(values[:, 3] / values[0, 3] - 1))
+        assert report[case]["max_abs_volume_change_pct"] == pytest.approx(drift)
+        assert report[case]["mu_range_final_Pa"] == pytest.approx(values[-1, 12] - values[-1, 11])
+
+    threshold = report["stop"]["zero_density_phi"]
+    assert failed[0, 4] < threshold < sphere[-1, 4]
+    assert failed[0, 6] == report["stop"]["min_density_kg_m3"] < 0
+    conversion = report["common"]["dt_s"] / report["common"]["dx_m"]
+    limit = report["stop"]["speed_limit_lattice"]
+    assert sphere[:, 7].max() * conversion < limit < failed[0, 7] * conversion
+    assert report["verification"]["identical_samples"] == len(sphere)
+    snapshot = report["verification"]["final_vtk_check"]
+    assert snapshot["cells"] == 144**3 and snapshot["step"] == sphere[-1, 0]
+    assert snapshot["min_phi"] == pytest.approx(sphere[-1, 4], rel=1e-6)
+    assert snapshot["peak_liquid_speed_m_s"] == pytest.approx(sphere[-1, 8], rel=1e-6)
+    assert snapshot["volume_relative_difference"] < 1e-6
+    shell = snapshot["phi_below_minus_0_001"]
+    assert shell["cells"] == 3528 and shell["core_cells"] == 0
+    assert 13 < shell["min_radius_in_cells"] < shell["max_radius_in_cells"] < 15
+    assert shell["beside_internal_face"] < shell["cells"]
