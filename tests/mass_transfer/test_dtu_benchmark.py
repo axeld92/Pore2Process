@@ -247,3 +247,78 @@ def test_motionless_sphere_reproduces_the_low_density_shell(name, penalty):
     overlap = comparison["overlap"]
     assert shell["cells"] == overlap["below_half_in_both"] + overlap["below_half_only_phase"]
     assert overlap["below_half_in_both"] == shell["cells"] > 0
+
+
+def test_refined_phase_only_grid_matches_mobility_and_observation_times():
+    report = json.loads((REFERENCE / "phase_refinement.json").read_text())
+    previous = json.loads((REFERENCE / "phase_only.json").read_text())
+    assert report["source_sha256"] == previous["source_sha256"]
+    for name, key in (("phase_refinement.csv.gz", "diagnostics_sha256"),
+                      (report["reference_file"], "reference_sha256")):
+        assert hashlib.sha256((REFERENCE / name).read_bytes()).hexdigest() == report[key]
+
+    columns, cases = read_cases("phase_refinement.csv.gz")
+    old_columns, old = read_cases(report["reference_file"], report["reference_case"])
+    assert columns == old_columns
+    original = old[report["reference_case"]]
+    common = report["common"]
+    dt = common["dt_s"]
+    old_dt = previous["common"]["dt_s"]
+    assert common["dx_m"] * 72 == pytest.approx(previous["common"]["dx_m"] * 48)
+    assert dt * 27 == pytest.approx(old_dt * 12)
+    assert (common["phase_relaxation_time"] - 0.5) * dt == pytest.approx((0.59 - 0.5) * old_dt)
+    for name, run in report["runs"].items():
+        vals = cases[name]
+        args = dict(zip(run["arguments"][::2], run["arguments"][1::2]))
+        assert args["--PHASE_ONLY"] == "1" and args["--descriptors::ADDEND"] == "0"
+        assert int(args["--RESOLUTION"]) == 72 and int(args["--LATTICE_STAT_ITER_T"]) == 27
+        assert float(args["--RELAXATION_TIME_PF"]) == common["phase_relaxation_time"]
+        assert float(args["--INTERFACE_WIDTH"]) == run["width_cells"] == int(name[-1])
+        assert run["width_um"] == pytest.approx(run["width_cells"] * common["dx_m"] * 1e6)
+        assert len(vals) == run["samples"] and np.all(vals[:, 6] > 0)
+        assert np.isfinite(vals).all() and np.all(vals[:, [7, 8, 13]] == 0)
+        np.testing.assert_allclose(vals[:, 1], vals[:, 0] * dt, rtol=1e-10)
+        assert np.max(np.abs(vals[:, 3] / vals[0, 3] - 1)) < 1e-9
+        if name.startswith("slab"):
+            assert run["exit_code"] == 0 and vals[-1, 0] == run["requested_steps"] == 9725
+            assert np.all(vals[:, 2] == 4 * 216 * 4)
+            assert vals[:, 6].min() > 0.98 * common["rho_air_kg_m3"]
+        else:
+            assert np.all(vals[:, 2] == 216**3) and np.all(vals[:, 10] == 3112)
+            np.testing.assert_array_equal(vals[:, 0], np.arange(len(vals)) * 27)
+            n = min(len(vals), len(original))
+            np.testing.assert_allclose(vals[:n, 1], original[:n, 1], rtol=0, atol=2e-13)
+            assert vals[0, 3] == pytest.approx(np.pi / 6 * 72**3, rel=1e-7)
+
+
+@pytest.mark.parametrize("name", ["w6", "w9"])
+def test_refined_motionless_sphere_density_and_field_checks(name):
+    report = json.loads((REFERENCE / "phase_refinement.json").read_text())
+    cols, cases = read_cases("phase_refinement.csv.gz")
+    run, common = report["runs"][name], report["common"]
+    rows, rejected = cases[name], cases[name + "_rejected"]
+    assert run["exit_code"] == 1 and rejected.shape == (1, len(cols))
+    assert rejected[0, 0] == {"w6": 2565, "w9": 5103}[name]
+    assert rejected[0, 1] == pytest.approx(rejected[0, 0] * common["dt_s"])
+    assert rejected[0, 0] == run["rejected"]["step"] == rows[-1, 0] + common["sample_stride"]
+    assert rejected[0, 4] <= common["zero_density_phi"] < rows[-1, 4]
+    assert rejected[0, 6] < 0 < rows[-1, 6] and np.all(rejected[:, [7, 8, 13]] == 0)
+    gas, water = common["rho_air_kg_m3"], common["rho_water_kg_m3"]
+    vals = np.vstack((rows, rejected))
+    np.testing.assert_allclose(vals[:, 6], gas + (water - gas) * vals[:, 4], rtol=0, atol=1e-10)
+    assert np.all(rows[:, 9] > 0.95 * gas)
+    for pct in (90, 50):
+        first = rows[rows[:, 6] < pct * gas / 100][0]
+        assert first[1] * 1000 == pytest.approx(run[f"first_below_{pct}pct_ms"])
+
+    checks = run["field_checks"]
+    assert [f["step"] for f in checks] == list(range(648, int(rows[-1, 0]) + 1, 648))
+    for field in checks:
+        row = rows[rows[:, 0] == field["step"]][0]
+        assert field["cells"] == 216**3 and field["nonzero_velocity_components"] == 0
+        assert field["volume_relative_error"] < 1e-6
+        assert field["min_phi"] == pytest.approx(row[4], rel=1e-6, abs=1e-14)
+        assert field["core_density_kg_m3"] == pytest.approx(row[9])
+    shell = checks[-1]["below_90pct_air_density"]
+    assert shell["cells"] > 0 and shell["inside_core"] == 0
+    assert 9 < shell["r_min_cells"] < shell["r_max_cells"] < 36

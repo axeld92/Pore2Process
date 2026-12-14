@@ -1,0 +1,535 @@
+{
+  "date": "2026-12-14",
+  "source_commit": "7af9ea8",
+  "openlb": "1.9r0",
+  "vendor_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+  "compiler": "GCC 15.2.0, -O3 -march=native -std=c++20, CPU_SISD, double",
+  "platform": "macOS arm64, OpenMP, OMP_DYNAMIC=FALSE, OMP_WAIT_POLICY=PASSIVE",
+  "source_sha256": {
+    "openlb/phaseFieldBubble3d.cpp": "cec4a93b819ac8b6534098d1d17c27957f87340577a9f1a6c3757e7c1e2da429",
+    "openlb/config.mk": "aa9e674195ab2eb11b12b01ad624a44f5839e15001962dccfc426f8c9b659f8c",
+    "openlb/Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce"
+  },
+  "diagnostics_sha256": "7494b03e2251acfe618b4713222955c014f534c844ccbda763bf8b51b18623e1",
+  "reference_sha256": "a98d3d0c0a1df7221e8e90c9fdb8948802555fb4947aca294632385a6e5ebeec",
+  "reference_file": "phase_only.csv.gz",
+  "reference_case": "sphere",
+  "common": {
+    "diameter_m": 0.00166811966979271,
+    "nominal_volume_uL": 2.430413856,
+    "dx_m": 2.3168328747120972e-05,
+    "dt_s": 1.5424467153295185e-06,
+    "phase_relaxation_time": 0.7025,
+    "liquid_relaxation_time": 0.506,
+    "sample_stride": 27,
+    "sample_interval_s": 4.1646061313897e-05,
+    "phase_mobility_scale_s": 3.123454598542275e-07,
+    "rho_air_kg_m3": 1.138,
+    "rho_water_kg_m3": 993.3,
+    "surface_tension_N_m": 0.07005,
+    "zero_density_phi": -0.0011469901084701893
+  },
+  "definitions": [
+    "Gravity-free OpenLB Cahn-Hilliard evolution at zero velocity. The momentum lattice and coupling are idle. The whole-domain sums of speed and absolute source are both checked against zero at every reading.",
+    "Reported density is the value implied by the OpenLB linear mixture rule on the current phase. Sphere volume is the integral of one minus phi with no clipping. Initial gas volume is matched once.",
+    "The time step changes by 4/9. The product of the time step with the excess of the phase relaxation time above one half is held fixed. The 27-step interval aligns with 12 steps on the original grid.",
+    "The last positive sample and first nonpositive sample bracket loss of positive density. Rejected rows are archived separately. Summaries and column comparisons exclude rejected rows.",
+    "The reference case uses 48 cells across the diameter and six across the interface. The physical width matches the nine-cell refined case. Both refined runs have 72 cells per diameter in a box three diameters wide.",
+    "For snapshots every 648 steps, Float32 OpenLB VTK fields cover the entire box. Radius is relative to the box center. The sphere core is within nine cell spacings. Slab controls use an air band and additional readings at powers of two.",
+    "Paired quantities in the comparison section are ordered as in the section name. Time differences are the second minus the first."
+  ],
+  "runs": {
+    "w6": {
+      "arguments": [
+        "--RESOLUTION",
+        "72",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.7025",
+        "--LATTICE_STAT_ITER_T",
+        "27",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0",
+        "--VTK_ENABLED",
+        "1",
+        "--LATTICE_VTK_ITER_T",
+        "648"
+      ],
+      "threads": 6,
+      "exit_code": 1,
+      "log_sha256": "602470d93649a440e9e1e3bd74dc36ff47a190784fa1cafbabdff3e6573599f5",
+      "resolution": 72,
+      "width_cells": 6,
+      "width_um": 139.0099725,
+      "cells": 10077696,
+      "requested_steps": 9725,
+      "samples": 95,
+      "last_positive_step": 2538,
+      "last_time_s": 0.00391472976351,
+      "first_below_90pct_ms": 2.332179434,
+      "first_below_50pct_ms": 3.123454599,
+      "min_density_kg_m3": 0.00167327247054,
+      "last_min_density_kg_m3": 0.00167327247054,
+      "last_mean_core_kg_m3": 1.13698518303,
+      "max_abs_volume_change_pct": 3.070121934e-09,
+      "min_phi": -0.00114530361728,
+      "last_mu_span_Pa": 196.7222053,
+      "rejected": {
+        "step": 2565,
+        "time_s": 0.00395637582482,
+        "min_phi": -0.00117476343425,
+        "min_density_kg_m3": -0.0275556384484,
+        "peak_speed_m_s": 0.0
+      },
+      "initial_volume_uL": 2.430413838,
+      "initial_volume_error_pct": -7.693276127e-07,
+      "initial_half_height_radius_m": 0.000829296088189,
+      "field_checks": [
+        {
+          "step": 648,
+          "time_s": 0.000999505471534,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -7.459911799401198e-09,
+          "min_density_kg_m3": 1.13799259856,
+          "core_density_kg_m3": 1.138002332,
+          "volume_relative_error": 3.95014188e-09,
+          "radius_at_min_phi_cells": 6.68954408,
+          "radius_at_min_phi_mm": 0.1549855564,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 1296,
+          "time_s": 0.00199901094307,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -5.028140321883257e-07,
+          "min_density_kg_m3": 1.137501127,
+          "core_density_kg_m3": 1.138015716,
+          "volume_relative_error": 9.292762893e-09,
+          "radius_at_min_phi_cells": 12.27802916,
+          "radius_at_min_phi_mm": 0.2844614159,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 1944,
+          "time_s": 0.0029985164146,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -0.0005077081150375307,
+          "min_density_kg_m3": 0.634271325603,
+          "core_density_kg_m3": 1.137741203,
+          "volume_relative_error": 2.081441575e-09,
+          "radius_at_min_phi_cells": 25.03497553,
+          "radius_at_min_phi_mm": 0.5800185434,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 35128,
+            "inside_core": 0,
+            "r_min_cells": 21.69677395,
+            "r_max_cells": 26.47168298
+          }
+        }
+      ]
+    },
+    "w9": {
+      "arguments": [
+        "--RESOLUTION",
+        "72",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.7025",
+        "--LATTICE_STAT_ITER_T",
+        "27",
+        "--INTERFACE_WIDTH",
+        "9",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0",
+        "--VTK_ENABLED",
+        "1",
+        "--LATTICE_VTK_ITER_T",
+        "648"
+      ],
+      "threads": 7,
+      "exit_code": 1,
+      "log_sha256": "be35e98af0d0cb260a8fac44201cf62eccf32946d36347f672ec72f716d139bb",
+      "resolution": 72,
+      "width_cells": 9,
+      "width_um": 208.5149587,
+      "cells": 10077696,
+      "requested_steps": 9725,
+      "samples": 189,
+      "last_positive_step": 5076,
+      "last_time_s": 0.00782945952701,
+      "first_below_90pct_ms": 5.580572216,
+      "first_below_50pct_ms": 6.66336981,
+      "min_density_kg_m3": 0.00817380198356,
+      "last_min_density_kg_m3": 0.00817380198356,
+      "last_mean_core_kg_m3": 1.1735166178,
+      "max_abs_volume_change_pct": 7.675304836e-09,
+      "min_phi": -0.00113875173411,
+      "last_mu_span_Pa": 208.0853094,
+      "rejected": {
+        "step": 5103,
+        "time_s": 0.00787110558833,
+        "min_phi": -0.00115916693576,
+        "min_density_kg_m3": -0.0120813853195,
+        "peak_speed_m_s": 0.0
+      },
+      "initial_volume_uL": 2.430413868,
+      "initial_volume_error_pct": 4.883976112e-07,
+      "initial_half_height_radius_m": 0.000823341891379,
+      "field_checks": [
+        {
+          "step": 648,
+          "time_s": 0.000999505471534,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": 8.982176069594061e-08,
+          "min_density_kg_m3": 1.13808911774,
+          "core_density_kg_m3": 1.140888958,
+          "volume_relative_error": 2.017627954e-08,
+          "radius_at_min_phi_cells": 0.8660254038,
+          "radius_at_min_phi_mm": 0.02006436126,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 1296,
+          "time_s": 0.00199901094307,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -5.264849534114546e-08,
+          "min_density_kg_m3": 1.13794776416,
+          "core_density_kg_m3": 1.140067435,
+          "volume_relative_error": 2.031658142e-08,
+          "radius_at_min_phi_cells": 0.8660254038,
+          "radius_at_min_phi_mm": 0.02006436126,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 1944,
+          "time_s": 0.0029985164146,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -2.2021085044343636e-07,
+          "min_density_kg_m3": 1.13778151516,
+          "core_density_kg_m3": 1.138257028,
+          "volume_relative_error": 1.825290996e-08,
+          "radius_at_min_phi_cells": 6.68954408,
+          "radius_at_min_phi_mm": 0.1549855564,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 2592,
+          "time_s": 0.00399802188613,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -3.5843013392877765e-06,
+          "min_density_kg_m3": 1.13444379252,
+          "core_density_kg_m3": 1.135966105,
+          "volume_relative_error": 9.966922176e-09,
+          "radius_at_min_phi_cells": 6.538348415,
+          "radius_at_min_phi_mm": 0.1514826055,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 3240,
+          "time_s": 0.00499752735767,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -7.00184864399489e-06,
+          "min_density_kg_m3": 1.13105303174,
+          "core_density_kg_m3": 1.136557133,
+          "volume_relative_error": 2.765128004e-08,
+          "radius_at_min_phi_cells": 4.974937186,
+          "radius_at_min_phi_mm": 0.1152609802,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          }
+        },
+        {
+          "step": 3888,
+          "time_s": 0.0059970328292,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -0.00029259108123369515,
+          "min_density_kg_m3": 0.847702258429,
+          "core_density_kg_m3": 1.14322167,
+          "volume_relative_error": 2.068810501e-08,
+          "radius_at_min_phi_cells": 20.2669682,
+          "radius_at_min_phi_mm": 0.469551782,
+          "below_half_air_density": {
+            "cells": 0,
+            "inside_core": 0,
+            "r_min_cells": null,
+            "r_max_cells": null
+          },
+          "below_90pct_air_density": {
+            "cells": 18840,
+            "inside_core": 0,
+            "r_min_cells": 17.85357107,
+            "r_max_cells": 21.65063509
+          }
+        },
+        {
+          "step": 4536,
+          "time_s": 0.00699653830073,
+          "cells": 10077696,
+          "peak_velocity_m_s": 0,
+          "nonzero_velocity_components": 0,
+          "min_phi": -0.0007378652808256447,
+          "min_density_kg_m3": 0.405918094678,
+          "core_density_kg_m3": 1.157089335,
+          "volume_relative_error": 5.989932528e-08,
+          "radius_at_min_phi_cells": 20.75451758,
+          "radius_at_min_phi_mm": 0.4808474863,
+          "below_half_air_density": {
+            "cells": 14824,
+            "inside_core": 0,
+            "r_min_cells": 19.150718,
+            "r_max_cells": 21.92601195
+          },
+          "below_90pct_air_density": {
+            "cells": 31952,
+            "inside_core": 0,
+            "r_min_cells": 16.20956508,
+            "r_max_cells": 22.77608395
+          }
+        }
+      ]
+    },
+    "slab6": {
+      "arguments": [
+        "--RESOLUTION",
+        "72",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.7025",
+        "--LATTICE_STAT_ITER_T",
+        "27",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 216 4]",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0"
+      ],
+      "threads": 1,
+      "exit_code": 0,
+      "log_sha256": "93fd94680e675d0ebd6d263682c406115e3be325805af0ff8650d2ebe57998ab",
+      "resolution": 72,
+      "width_cells": 6,
+      "width_um": 139.0099725,
+      "cells": 3456,
+      "requested_steps": 9725,
+      "samples": 376,
+      "last_positive_step": 9725,
+      "last_time_s": 0.0150002943066,
+      "first_below_90pct_ms": null,
+      "first_below_50pct_ms": null,
+      "min_density_kg_m3": 1.12628283471,
+      "last_min_density_kg_m3": 1.13642159071,
+      "last_mean_core_kg_m3": 1.13801127277,
+      "max_abs_volume_change_pct": 5.786926494e-10,
+      "min_phi": -1.18097299493e-05,
+      "last_mu_span_Pa": 2.832931445,
+      "rejected": null
+    },
+    "slab9": {
+      "arguments": [
+        "--RESOLUTION",
+        "72",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.7025",
+        "--LATTICE_STAT_ITER_T",
+        "27",
+        "--INTERFACE_WIDTH",
+        "9",
+        "--MAX_PHYS_T",
+        "0.015",
+        "--FLAT_INTERFACE",
+        "1",
+        "--DOMAIN_EXTENT",
+        "[4 216 4]",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--PHASE_ONLY",
+        "1",
+        "--descriptors::ADDEND",
+        "0"
+      ],
+      "threads": 1,
+      "exit_code": 0,
+      "log_sha256": "e7aaef2685a13ca2d15dce5a40d3c1caef2ecac1e00f7e8f2dc404d73768e879",
+      "resolution": 72,
+      "width_cells": 9,
+      "width_um": 208.5149587,
+      "cells": 3456,
+      "requested_steps": 9725,
+      "samples": 376,
+      "last_positive_step": 9725,
+      "last_time_s": 0.0150002943066,
+      "first_below_90pct_ms": null,
+      "first_below_50pct_ms": null,
+      "min_density_kg_m3": 1.13496741581,
+      "last_min_density_kg_m3": 1.13496741581,
+      "last_mean_core_kg_m3": 1.13804461725,
+      "max_abs_volume_change_pct": 5.786926494e-10,
+      "min_phi": -3.05654136068e-06,
+      "last_mu_span_Pa": 2.581181687,
+      "rejected": null
+    }
+  },
+  "comparison": {
+    "fixed_physical_width_N48_N72": {
+      "shared_samples": 189,
+      "end_time_s": 0.00782945952701,
+      "last_min_density_kg_m3": [
+        0.0893846260807,
+        0.00817380198356
+      ],
+      "last_mean_core_kg_m3": [
+        1.17379385713,
+        1.1735166178
+      ],
+      "largest_min_density_difference_kg_m3": 0.0812108241,
+      "largest_core_mean_difference_kg_m3": 0.00387049257,
+      "rejected_time_difference_ms": -0.1665842452
+    },
+    "fixed_grid_W6_W9": {
+      "shared_samples": 95,
+      "end_time_s": 0.00391472976351,
+      "last_min_density_kg_m3": [
+        0.00167327247054,
+        1.13472498635
+      ],
+      "last_mean_core_kg_m3": [
+        1.13698518303,
+        1.13610107689
+      ],
+      "largest_min_density_difference_kg_m3": 1.133051714,
+      "largest_core_mean_difference_kg_m3": 0.00356325137,
+      "rejected_time_difference_ms": 3.914729764
+    }
+  }
+}

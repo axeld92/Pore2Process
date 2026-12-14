@@ -16,6 +16,8 @@ The [native penalty test](PENALTY.md) delayed the first rejected sample from 7.9
 
 **The [zero-velocity control](PHASE_ONLY.md) reproduced the density collapse at 8.038 ms.** Evolving only the Cahn–Hilliard lattice produced the same low-density shell while conserving the integrated gas volume. The flat control kept positive density through 15 ms.
 
+The [72-cell refinement](PHASE_REFINEMENT.md) also failed at zero velocity. Keeping the physical interface thickness fixed gave a first negative density at 7.871 ms. Thinning the interface by one third on the same grid moved it to 3.956 ms.
+
 ## Original 1 ms test
 
 At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.

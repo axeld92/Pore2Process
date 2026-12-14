@@ -34,9 +34,9 @@ Every one of the 7,624 low-density cells in the motionless bubble also fell belo
 
 In both cases the first rejected reading moved by just one sampling interval of 12 steps (0.04165 ms). The precise crossing time lies between readings. The [penalty](PENALTY.md) delayed the loss of positive density by 0.250 ms with either flow setting. It left 7,528 low-density cells in the motionless sphere at 7.954 ms.
 
-## What to test next
+## Follow-up on a finer grid
 
-The momentum solver is unnecessary for this failure to occur. The comparison leaves open how much comes from the initial curved profile, the phase model or its discretization. The next useful check is to refine the motionless sphere from 48 to 72 cells across the diameter. At 72 cells, a nine-cell interface preserves the original physical width. A six-cell interface makes it one third thinner. Match physical phase mobility and compare minimum density, the shell and gas volume at equal physical times before reintroducing flow. The present setup is unsuitable for predicting drag, holdup or oxygen transfer.
+The [72-cell test](PHASE_REFINEMENT.md) repeated the motionless sphere at matched phase mobility. The density collapsed at both interface widths. Preserving the physical width changed the failure time by about 2%, while thinning the interface by one third nearly halved it. The present setup is unsuitable for predicting drag, holdup or oxygen transfer.
 
 ## How we held velocity at zero
 
