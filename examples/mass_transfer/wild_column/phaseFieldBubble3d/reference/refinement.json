@@ -1,0 +1,961 @@
+{
+  "version": "OpenLB 1.9r0",
+  "platform": "CPU_SISD",
+  "vendor": {
+    "archive_sha256": "e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e",
+    "original_files_checked": 2070,
+    "preexisting_vendor_config_ignored": true
+  },
+  "compiler": "g++-15 (Homebrew GCC 15.2.0) 15.2.0",
+  "source_sha256": {
+    "Makefile": "d16e1786695430d6c6ff42260640a26180affde7dcc76ccdbff36fc7d80793ce",
+    "config.mk": "aa9e674195ab2eb11b12b01ad624a44f5839e15001962dccfc426f8c9b659f8c",
+    "phaseFieldBubble3d.cpp": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8"
+  },
+  "diameter_m": 0.00166811966979271,
+  "target_volume_microlitre": 2.4304138564577014,
+  "target_air_density_kg_m3": 1.138,
+  "target_duration_s": 0.005,
+  "window_samples": 24,
+  "runs": {
+    "n24_w6": {
+      "options": [
+        "--RESOLUTION",
+        "24",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50075",
+        "--LATTICE_STAT_ITER_T",
+        "24",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005"
+      ],
+      "threads": 1,
+      "exit_code": 0,
+      "step_us": 1.735252555,
+      "initial_midpoint_radius_mm": 0.8340598349,
+      "last_time_ms": 4.99926261,
+      "sample_count": 122,
+      "compiled_case_sha256": "2c4194f92ed6ac4e6ebf32037479e0cd3684373a180f12ac3976084a41adead1",
+      "initial_volume_error_pct": 15.42164474,
+      "max_absolute_drift_pct": 0.3583468,
+      "last_valid_drift_pct": -0.0881695,
+      "min_phi": 0.000249486411,
+      "min_density_range_kg_m3": [
+        1.385530936,
+        1.749425553
+      ],
+      "liquid_peak_mm_s": [
+        7.835803,
+        7.887183,
+        7.507536,
+        6.961236,
+        7.079195
+      ],
+      "rms_liquid_max_mm_s": [
+        5.357761,
+        5.273466,
+        5.217585,
+        5.006528,
+        4.832263
+      ],
+      "max_abs_error_from_nominal_volume_pct": 15.4216447,
+      "last_min_density_kg_m3": 1.38553093638,
+      "first_sample_below_air_density_ms": null
+    },
+    "n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005"
+      ],
+      "threads": 1,
+      "exit_code": 1,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8340598349,
+      "last_time_ms": 1.79078064,
+      "sample_count": 44,
+      "compiled_case_sha256": "2c4194f92ed6ac4e6ebf32037479e0cd3684373a180f12ac3976084a41adead1",
+      "initial_volume_error_pct": 8.6744685,
+      "max_absolute_drift_pct": 0.6228777,
+      "last_valid_drift_pct": -0.5289098,
+      "min_phi": 1.9714445e-05,
+      "min_density_range_kg_m3": [
+        1.157559923,
+        1.180240799
+      ],
+      "liquid_peak_mm_s": [
+        11.811607
+      ],
+      "rms_liquid_max_mm_s": [
+        8.386494
+      ],
+      "max_abs_error_from_nominal_volume_pct": 8.6744685,
+      "last_min_density_kg_m3": 1.15755992339,
+      "first_sample_below_air_density_ms": null
+    },
+    "n40_w6": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50125",
+        "--LATTICE_STAT_ITER_T",
+        "40",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005"
+      ],
+      "threads": 9,
+      "exit_code": 1,
+      "step_us": 1.041151533,
+      "initial_midpoint_radius_mm": 0.8340598349,
+      "last_time_ms": 4.20625219,
+      "sample_count": 102,
+      "compiled_case_sha256": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8",
+      "initial_volume_error_pct": 5.55165289,
+      "max_absolute_drift_pct": 0.7557279,
+      "last_valid_drift_pct": -0.1945179,
+      "min_phi": -5.582115e-06,
+      "min_density_range_kg_m3": [
+        1.132461637,
+        1.140934305
+      ],
+      "core_cells": 552,
+      "core_density_range_kg_m3": [
+        1.151790188,
+        1.162423881
+      ],
+      "liquid_peak_mm_s": [
+        15.027169,
+        14.305164,
+        14.816614,
+        35.492393
+      ],
+      "rms_liquid_max_mm_s": [
+        10.496885,
+        10.065785,
+        9.556368,
+        19.03949
+      ],
+      "max_abs_error_from_nominal_volume_pct": 5.5516529,
+      "last_min_density_kg_m3": 1.13248280024,
+      "first_sample_below_air_density_ms": 2.4154716
+    },
+    "match_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1"
+      ],
+      "threads": 5,
+      "exit_code": 1,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 1.87407276,
+      "sample_count": 46,
+      "compiled_case_sha256": "cca52d6f1378061cd174304ab2673f8f73fbb29b7c7f579aa02d1c3c25f4d88d",
+      "initial_volume_error_pct": 8.2e-07,
+      "max_absolute_drift_pct": 0.6540925,
+      "last_valid_drift_pct": -0.3359823,
+      "min_phi": 2.9758656e-05,
+      "min_density_range_kg_m3": [
+        1.167525407,
+        1.195525873
+      ],
+      "liquid_peak_mm_s": [
+        12.114392
+      ],
+      "rms_liquid_max_mm_s": [
+        8.50209
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.6540917,
+      "last_min_density_kg_m3": 1.16752540716,
+      "first_sample_below_air_density_ms": null
+    },
+    "press_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 4,
+      "exit_code": 1,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 1.87407276,
+      "sample_count": 46,
+      "compiled_case_sha256": "1b7f7d61496f4daf24968816b90d847cf6aff403ac101b6a5f1478f43db0035b",
+      "initial_volume_error_pct": 8.2e-07,
+      "max_absolute_drift_pct": 0.0787475,
+      "last_valid_drift_pct": 0.0787475,
+      "min_phi": 2.8690713e-05,
+      "min_density_range_kg_m3": [
+        1.166465836,
+        1.195437195
+      ],
+      "liquid_peak_mm_s": [
+        0.555369
+      ],
+      "rms_liquid_max_mm_s": [
+        0.316521
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.0787483,
+      "last_min_density_kg_m3": 1.16646583558,
+      "first_sample_below_air_density_ms": null
+    },
+    "press_n40_w6": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50125",
+        "--LATTICE_STAT_ITER_T",
+        "40",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 5,
+      "exit_code": 1,
+      "step_us": 1.041151533,
+      "initial_midpoint_radius_mm": 0.8186269264,
+      "last_time_ms": 4.74765099,
+      "sample_count": 115,
+      "compiled_case_sha256": "1b7f7d61496f4daf24968816b90d847cf6aff403ac101b6a5f1478f43db0035b",
+      "initial_volume_error_pct": -1.3e-07,
+      "max_absolute_drift_pct": 0.0514642,
+      "last_valid_drift_pct": 0.0514642,
+      "min_phi": -7.550804e-06,
+      "min_density_range_kg_m3": [
+        1.13050838,
+        1.141753865
+      ],
+      "liquid_peak_mm_s": [
+        0.404672,
+        0.41181,
+        0.384564,
+        1.51268
+      ],
+      "rms_liquid_max_mm_s": [
+        0.292731,
+        0.278346,
+        0.265007,
+        0.603703
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.0514641,
+      "last_min_density_kg_m3": 1.13055246898,
+      "first_sample_below_air_density_ms": 2.4571176
+    },
+    "press_n32_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.504",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "8",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 2,
+      "exit_code": 0,
+      "step_us": 5.205757664,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 4.99752736,
+      "sample_count": 121,
+      "compiled_case_sha256": "1b7f7d61496f4daf24968816b90d847cf6aff403ac101b6a5f1478f43db0035b",
+      "initial_volume_error_pct": 8.2e-07,
+      "max_absolute_drift_pct": 0.1550652,
+      "last_valid_drift_pct": 0.1022842,
+      "min_phi": 1.9273666e-05,
+      "min_density_range_kg_m3": [
+        1.157122599,
+        1.205200875
+      ],
+      "liquid_peak_mm_s": [
+        1.184052,
+        1.247412,
+        1.249532,
+        1.30596,
+        1.051946
+      ],
+      "rms_liquid_max_mm_s": [
+        0.855586,
+        0.890803,
+        0.850465,
+        0.899442,
+        0.798949
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.155066,
+      "last_min_density_kg_m3": 1.1587673079,
+      "first_sample_below_air_density_ms": null
+    },
+    "press_n40_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.505",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "10",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 5,
+      "exit_code": 0,
+      "step_us": 4.164606131,
+      "initial_midpoint_radius_mm": 0.8186269264,
+      "last_time_ms": 5.00169196,
+      "sample_count": 122,
+      "compiled_case_sha256": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8",
+      "initial_volume_error_pct": -1.3e-07,
+      "max_absolute_drift_pct": 0.2317118,
+      "last_valid_drift_pct": 0.100966,
+      "min_phi": -9.690207e-06,
+      "min_density_range_kg_m3": [
+        1.128385745,
+        1.144913717
+      ],
+      "core_cells": 552,
+      "core_density_range_kg_m3": [
+        1.157061758,
+        1.172199328
+      ],
+      "liquid_peak_mm_s": [
+        1.474347,
+        1.499826,
+        1.370119,
+        1.301184,
+        1.203617
+      ],
+      "rms_liquid_max_mm_s": [
+        1.041657,
+        1.090116,
+        0.926078,
+        0.938159,
+        0.880487
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.2317116,
+      "last_min_density_kg_m3": 1.12838574484,
+      "first_sample_below_air_density_ms": 2.4571176
+    },
+    "press_n48_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "48",
+        "--LATTICE_RELAXATION_TIME",
+        "0.506",
+        "--RELAXATION_TIME_PF",
+        "0.59",
+        "--LATTICE_STAT_ITER_T",
+        "12",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 4,
+      "exit_code": 0,
+      "step_us": 3.470505109,
+      "initial_midpoint_radius_mm": 0.8233418914,
+      "last_time_ms": 5.00099786,
+      "sample_count": 122,
+      "compiled_case_sha256": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8",
+      "initial_volume_error_pct": 4.9e-07,
+      "max_absolute_drift_pct": 0.2676194,
+      "last_valid_drift_pct": 0.0763759,
+      "min_phi": -5.97294e-06,
+      "min_density_range_kg_m3": [
+        1.132073876,
+        1.138687415
+      ],
+      "core_cells": 912,
+      "core_density_range_kg_m3": [
+        1.137940639,
+        1.142042937
+      ],
+      "liquid_peak_mm_s": [
+        1.54707,
+        1.756087,
+        1.693461,
+        1.493787,
+        1.538633
+      ],
+      "rms_liquid_max_mm_s": [
+        1.157412,
+        1.268529,
+        1.081156,
+        1.07942,
+        1.000528
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.2676199,
+      "last_min_density_kg_m3": 1.13207387571,
+      "first_sample_below_air_density_ms": 1.2077358
+    },
+    "rlb_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0"
+      ],
+      "threads": 2,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 5.00013024,
+      "sample_count": 122,
+      "compiled_case_sha256": "8d29268d84d12699ce752823839f1d2bb7a4d82cb5bcf16df04c83e7ed62280b",
+      "initial_volume_error_pct": 8.2e-07,
+      "max_absolute_drift_pct": 0.0115446,
+      "last_valid_drift_pct": 0.0068808,
+      "min_phi": 1.6796501e-05,
+      "min_density_range_kg_m3": [
+        1.15466485,
+        1.19544808
+      ],
+      "liquid_peak_mm_s": [
+        0.236462,
+        0.250618,
+        0.224732,
+        0.22536,
+        0.229652
+      ],
+      "rms_liquid_max_mm_s": [
+        0.178739,
+        0.168539,
+        0.160403,
+        0.156972,
+        0.156059
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.0115454,
+      "last_min_density_kg_m3": 1.156271611,
+      "first_sample_below_air_density_ms": null
+    },
+    "rlb_n32_w4": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "4",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0"
+      ],
+      "threads": 4,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8233418914,
+      "last_time_ms": 5.00013024,
+      "sample_count": 122,
+      "compiled_case_sha256": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8",
+      "initial_volume_error_pct": 5e-07,
+      "max_absolute_drift_pct": 0.0530577,
+      "last_valid_drift_pct": 0.030907,
+      "min_phi": -0.000383640654,
+      "min_density_range_kg_m3": [
+        0.757366322,
+        1.138431901
+      ],
+      "core_cells": 280,
+      "core_density_range_kg_m3": [
+        1.138441151,
+        1.159901721
+      ],
+      "liquid_peak_mm_s": [
+        1.078503,
+        1.119939,
+        1.126827,
+        1.025367,
+        0.956184
+      ],
+      "rms_liquid_max_mm_s": [
+        0.735954,
+        0.836537,
+        0.761793,
+        0.7262,
+        0.6794
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.0530582,
+      "last_min_density_kg_m3": 0.757366321712,
+      "first_sample_below_air_density_ms": 1.5409043
+    },
+    "rlb_n40_w5": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.5015625",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "5",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0"
+      ],
+      "threads": 8,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8233418914,
+      "last_time_ms": 5.00013024,
+      "sample_count": 122,
+      "compiled_case_sha256": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8",
+      "initial_volume_error_pct": 4.9e-07,
+      "max_absolute_drift_pct": 0.04907,
+      "last_valid_drift_pct": 0.001052,
+      "min_phi": -0.000373785765,
+      "min_density_range_kg_m3": [
+        0.767143968,
+        1.138305647
+      ],
+      "core_cells": 552,
+      "core_density_range_kg_m3": [
+        1.139020097,
+        1.154158658
+      ],
+      "liquid_peak_mm_s": [
+        0.865978,
+        0.82303,
+        0.796023,
+        0.77422,
+        0.707986
+      ],
+      "rms_liquid_max_mm_s": [
+        0.573741,
+        0.56872,
+        0.525186,
+        0.527338,
+        0.513906
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.0490705,
+      "last_min_density_kg_m3": 0.767143968296,
+      "first_sample_below_air_density_ms": 1.7074885
+    },
+    "rlb_n32_w4_penalty": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "4",
+        "--MAX_PHYS_T",
+        "0.005",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--descriptors::ADDEND",
+        "0.05"
+      ],
+      "threads": 7,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8233418914,
+      "last_time_ms": 5.00013024,
+      "sample_count": 122,
+      "compiled_case_sha256": "dd76e066041a643387fd62addd68a48b7ad3cc4023dc6d703fac99d7c4bfbbe8",
+      "initial_volume_error_pct": 5e-07,
+      "max_absolute_drift_pct": 0.0530577,
+      "last_valid_drift_pct": 0.0308439,
+      "min_phi": -0.000179632859,
+      "min_density_range_kg_m3": [
+        0.959775103,
+        1.138431901
+      ],
+      "core_cells": 280,
+      "core_density_range_kg_m3": [
+        1.111433779,
+        1.152478664
+      ],
+      "liquid_peak_mm_s": [
+        1.078503,
+        1.119939,
+        1.126827,
+        1.02538,
+        0.956315
+      ],
+      "rms_liquid_max_mm_s": [
+        0.735954,
+        0.836537,
+        0.761793,
+        0.726201,
+        0.679493
+      ],
+      "max_abs_error_from_nominal_volume_pct": 0.0530582,
+      "last_min_density_kg_m3": 0.959775102886,
+      "first_sample_below_air_density_ms": 1.5409043
+    }
+  },
+  "checks": {
+    "serial_n40_prefix": {
+      "reason": "Duplicate single-thread pre-extension run stopped once the parallel run had advanced further with identical samples.",
+      "compiled_case_sha256": "2c4194f92ed6ac4e6ebf32037479e0cd3684373a180f12ac3976084a41adead1",
+      "compared_columns": 9,
+      "samples": 48,
+      "max_difference": 0.0,
+      "through_ms": 1.95736488175
+    },
+    "default": {
+      "options": [],
+      "threads": 1,
+      "exit_code": 0,
+      "step_us": 1.735252555,
+      "initial_midpoint_radius_mm": 0.8340598349,
+      "last_time_ms": 0.99950547,
+      "sample_count": 25,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 136,
+      "initial_core_density_kg_m3": 2.88471763065
+    },
+    "zero_itrt": {
+      "options": [
+        "--RESOLUTION",
+        "16",
+        "--LATTICE_RELAXATION_TIME",
+        "0.5005",
+        "--INTERFACE_WIDTH",
+        "4",
+        "--LATTICE_STAT_ITER_T",
+        "16",
+        "--SURFACE_TENSION",
+        "0",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 1,
+      "exit_code": 0,
+      "step_us": 2.602878832,
+      "initial_midpoint_radius_mm": 0.7912236435,
+      "last_time_ms": 0.99950547,
+      "sample_count": 25,
+      "peak_speed_m_s": 2.22507385851e-308,
+      "peak_relative_drift": 0.0,
+      "core_cells": 32,
+      "initial_core_density_kg_m3": 3.40736279259
+    },
+    "zero_rlb": {
+      "options": [
+        "--RESOLUTION",
+        "16",
+        "--LATTICE_RELAXATION_TIME",
+        "0.5005",
+        "--INTERFACE_WIDTH",
+        "4",
+        "--LATTICE_STAT_ITER_T",
+        "16",
+        "--SURFACE_TENSION",
+        "0",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0",
+        "--USE_RLB",
+        "1"
+      ],
+      "threads": 1,
+      "exit_code": 0,
+      "step_us": 2.602878832,
+      "initial_midpoint_radius_mm": 0.7912236435,
+      "last_time_ms": 0.99950547,
+      "sample_count": 25,
+      "peak_speed_m_s": 2.22507385851e-308,
+      "peak_relative_drift": 0.0,
+      "core_cells": 32,
+      "initial_core_density_kg_m3": 3.40736279259
+    },
+    "n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8340598349,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 280,
+      "initial_core_density_kg_m3": 1.3344707499
+    },
+    "n40_w6": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50125",
+        "--LATTICE_STAT_ITER_T",
+        "40",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 1.041151533,
+      "initial_midpoint_radius_mm": 0.8340598349,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 11,
+      "core_cells": 552,
+      "initial_core_density_kg_m3": 1.16242388133
+    },
+    "match_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125",
+        "--MATCH_INITIAL_VOLUME",
+        "1"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 280,
+      "initial_core_density_kg_m3": 1.40540565263
+    },
+    "press_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 280,
+      "initial_core_density_kg_m3": 1.40540565263
+    },
+    "press_n40_w6": {
+      "options": [
+        "--RESOLUTION",
+        "40",
+        "--LATTICE_RELAXATION_TIME",
+        "0.50125",
+        "--LATTICE_STAT_ITER_T",
+        "40",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 1.041151533,
+      "initial_midpoint_radius_mm": 0.8186269264,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 552,
+      "initial_core_density_kg_m3": 1.16925765005
+    },
+    "press_n32_w6_dt4": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.504",
+        "--RELAXATION_TIME_PF",
+        "0.575",
+        "--LATTICE_STAT_ITER_T",
+        "8",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 5.205757664,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 280,
+      "initial_core_density_kg_m3": 1.40540565263
+    },
+    "rlb_n32_w6": {
+      "options": [
+        "--RESOLUTION",
+        "32",
+        "--LATTICE_RELAXATION_TIME",
+        "0.501",
+        "--LATTICE_STAT_ITER_T",
+        "32",
+        "--INTERFACE_WIDTH",
+        "6",
+        "--MAX_PHYS_T",
+        "0.000125",
+        "--MATCH_INITIAL_VOLUME",
+        "1",
+        "--INITIALIZE_CAPILLARY_PRESSURE",
+        "1",
+        "--USE_RLB",
+        "1",
+        "--USE_INTERFACE_TRT",
+        "0"
+      ],
+      "threads": 3,
+      "exit_code": 0,
+      "step_us": 1.301439416,
+      "initial_midpoint_radius_mm": 0.8099499871,
+      "last_time_ms": 0.12493818,
+      "sample_count": 4,
+      "largest_absolute_difference": 0.0,
+      "compared_columns": 9,
+      "core_cells": 280,
+      "initial_core_density_kg_m3": 1.40540565263
+    }
+  },
+  "samples_file": "refinement.csv.gz",
+  "samples_sha256": "e7cc33900df18e6af3b5fe0da857bf038107eb00cdfa2cc440269c1fd0b344a1"
+}

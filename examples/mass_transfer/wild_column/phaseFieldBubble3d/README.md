@@ -4,7 +4,9 @@
 
 This test uses OpenLB 1.9r0 for both phases, surface tension, velocity and diagnostics. It takes no drag, rise speed, flow field or holdup from the [earlier hybrid study](../free_rise/REPORT.md). It does not calculate drag, column holdup or oxygen transfer.
 
-## What happened
+The [5 ms refinement study](REFINEMENT.md) follows the liquid speed, density and gas volume on grids with up to 48 cells per diameter. It also tests starting at the target gas volume, initializing the pressure difference across the interface and using regularized momentum collision.
+
+## Original 1 ms test
 
 At the target surface tension of 0.07005 N/m the table shows the time of the first failed **sample** or completion of the requested 1 ms. The actual final time rounds to 0.9995 ms. TRT and interface TRT are two stock OpenLB momentum collision models.
 
@@ -21,8 +23,6 @@ At 24 cells and width 4 the minimum density is close to the specified air densit
 The default case uses interface TRT at 24 cells with width 6. This keeps the same physical interface width as 16 cells with width 4, about 0.417 mm. The highest sampled liquid speed reaches **7.84 mm/s** and ends at **1.25 mm/s**. The integrated gas volume falls by **0.36%**. Initially the diffuse gas volume already exceeds that of a sharp sphere of the nominal diameter by **15.4%**. This initial size bias is separate from the subsequent drift.
 
 Both 16-cell controls with surface tension removed remain still to numerical precision. Halving the time step at 16 cells with width 4 does not restore stability. At 24 cells with width 4, varying the interface TRT relaxation time from 1 to 0.6 or 1.6 also fails. These checks implicate the coupled interface calculation. They do not isolate a specific operator or establish a limitation of OpenLB.
-
-The next useful test is to refine the grid at a fixed, resolved interface width in cells, follow the bubble for longer and check for both a realistic air core and diminishing liquid motion. A single quiet final sample would be insufficient.
 
 ## Physical and numerical inputs
 
@@ -49,6 +49,8 @@ export OMP_NUM_THREADS=1
 "$build_dir/phaseFieldBubble3d" --RESOLUTION 16 --LATTICE_RELAXATION_TIME 0.5005 --LATTICE_STAT_ITER_T 16 --INTERFACE_WIDTH 4 --SURFACE_TENSION 0 > control.log
 ```
 
-The [reference record](reference/rest.json) contains the exact argument lists, build hashes, exit codes and sampled outputs for all 16 runs. Append any run’s `options` to the same executable. An empty list uses the defaults. The application returns 1 if a diagnostic detects a nonfinite state, nonpositive density or peak lattice speed at least 0.1. Nine runs triggered a stop. A normal exit means only that the case ran to the end.
+The [original reference record](reference/rest.json) contains the exact argument lists, build hashes, exit codes and sampled outputs for the 16 runs made at commit `3cba5fc`. Append any run’s `options` to the same executable. An empty list uses the defaults. The application returns 1 if a diagnostic detects a nonfinite state, nonpositive density or peak lattice speed at least 0.1. Nine runs triggered a stop. A normal exit means only that the case ran to the end.
 
 Each row records the step, physical time, cell count, integrated gas volume in cell units, extrema of φ, minimum physical density from the momentum lattice, maximum speed anywhere and maximum speed in liquid cells (φ > 0.99). Gas volume is the sum of 1 − φ times the cell volume. The density and velocity reductions use OpenLB functors. For a zero velocity field, the maximum functor returns its positive initialization value of about 2.23 × 10⁻³⁰⁸ m/s.
+
+The current application appends the mean density within d/8 of the box centre and the number of sampled cells. The first nine columns still reproduce the original default run. Both new initialization options are off by default.

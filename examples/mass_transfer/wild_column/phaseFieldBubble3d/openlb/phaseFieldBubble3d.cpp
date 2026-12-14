@@ -44,15 +44,19 @@ using MyCase =
          Lattice<double, D3Q19<FORCE, SOURCE, SOURCE_OLD, PHIWETTING, VELOCITY, OLD_PHIU, STATISTIC, CHEM_POTENTIAL,
                                BOUNDARY>>>;
 
-using NSBulkDynamics      = MultiPhaseIncompressibleTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
-using NSInterfaceDynamics = MultiPhaseIncompressibleInterfaceTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
-using CHBulkDynamics      = WellBalancedCahnHilliardBGKdynamics<MyCase::value_t, MyCase::descriptor_t_of<Component1>>;
-using MixtureRules        = LinearTauViscosity;
-using Coupling            = WellBalancedCahnHilliardPostProcessor<MixtureRules>;
+using NSBulkDynamics        = MultiPhaseIncompressibleTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
+using NSInterfaceDynamics   = MultiPhaseIncompressibleInterfaceTRTdynamics<MyCase::value_t, MyCase::descriptor_t>;
+using NSRegularizedDynamics = MultiPhaseIncompressibleRLBdynamics<MyCase::value_t, MyCase::descriptor_t>;
+using CHBulkDynamics        = WellBalancedCahnHilliardBGKdynamics<MyCase::value_t, MyCase::descriptor_t_of<Component1>>;
+using MixtureRules          = LinearTauViscosity;
+using Coupling              = WellBalancedCahnHilliardPostProcessor<MixtureRules>;
 
 namespace olb::parameters {
 
 struct USE_INTERFACE_TRT : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct USE_RLB : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct MATCH_INITIAL_VOLUME : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
+struct INITIALIZE_CAPILLARY_PRESSURE : public descriptors::TYPED_FIELD_BASE<bool, 1> {};
 struct RELAXATION_TIME_PF : public descriptors::FIELD_BASE<1> {};
 
 } // namespace olb::parameters
@@ -110,7 +114,10 @@ void prepareLattice(MyCase& myCase)
   const T sigma = converter.computeLatticeSurfaceTension(params.get<parameters::SURFACE_TENSION>());
   clout << "Lattice surface tension = " << sigma << ", tau liquid = " << tauL << ", tau gas = " << tauG << std::endl;
 
-  if (params.get<parameters::USE_INTERFACE_TRT>()) {
+  if (params.get<parameters::USE_RLB>()) {
+    dynamics::set<NSRegularizedDynamics>(sLatticeNS, geometry, 1);
+  }
+  else if (params.get<parameters::USE_INTERFACE_TRT>()) {
     dynamics::set<NSInterfaceDynamics>(sLatticeNS, geometry, 1);
     sLatticeNS.setParameter<collision::ITRT::TAU_MINUS>(params.get<collision::ITRT::TAU_MINUS>());
     // Maximum gradient of the initial spherical tanh profile in lattice units.
@@ -144,9 +151,19 @@ void prepareLattice(MyCase& myCase)
   communicator.exchangeRequests();
 }
 
+void updateChemicalPotential(MyCase& myCase)
+{
+  auto& sLatticeCH = myCase.getLattice(Component1 {});
+  sLatticeCH.executePostProcessors(stage::PreCoupling());
+  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
+  sLatticeCH.executePostProcessors(stage::ChemPotCalc());
+  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
+}
+
 void setInitialValues(MyCase& myCase)
 {
-  using T = MyCase::value_t;
+  using T            = MyCase::value_t;
+  using CHDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
 
   auto&       params     = myCase.getParameters();
   auto&       sLatticeNS = myCase.getLattice(NavierStokes {});
@@ -158,7 +175,29 @@ void setInitialValues(MyCase& myCase)
   const T centre   = (params.get<parameters::DOMAIN_L>() * diameter - converter.getPhysDeltaX()) / 2.;
   const T width    = params.get<parameters::INTERFACE_WIDTH>() * converter.getPhysDeltaX();
 
-  SphericalInterface3D<T>    phi({centre, centre, centre}, diameter / 2., width, 1., true);
+  // For a diffuse sphere the half-height radius and the volume-equivalent
+  // radius differ. Match the integral once, before initializing either lattice.
+  T radius = diameter / 2.;
+  if (params.get<parameters::MATCH_INITIAL_VOLUME>()) {
+    const T                target = M_PI / 6. * util::pow(diameter / converter.getPhysDeltaX(), 3);
+    util::BisectStepper<T> search(radius);
+    for (unsigned i = 0; !search.hasConverged(1.e-8); ++i) {
+      if (radius <= 0. || radius > diameter || i >= 48) {
+        throw std::runtime_error("Unable to match the initial gas volume at this interface width");
+      }
+      SphericalInterface3D<T>                         trial({centre, centre, centre}, radius, width, 1., true);
+      SuperLatticeFfromAnalyticalF3D<T, CHDESCRIPTOR> liquid(trial, sLatticeCH);
+      SuperSum3D<T>                                   sumPhi(liquid, myCase.getGeometry(), 1);
+      T                                               sum[2] {};
+      int                                             input[4] {};
+      sumPhi(sum, input);
+      radius = search.getVal(sum[1] - sum[0] < target);
+    }
+    OstreamManager clout(std::cout, "setInitialValues");
+    clout << std::setprecision(12) << "Initial half-height radius (m) = " << radius << std::endl;
+  }
+
+  SphericalInterface3D<T>    phi({centre, centre, centre}, radius, width, 1., true);
   AnalyticalConst3D<T, T>    zero(0.);
   AnalyticalConst3D<T, T>    one(1.);
   AnalyticalConst3D<T, T>    rest(0., 0., 0.);
@@ -177,24 +216,36 @@ void setInitialValues(MyCase& myCase)
   fields::set<SOURCE>(sLatticeCH, bulk, zero);
   fields::set<SOURCE_OLD>(sLatticeCH, bulk, zero);
 
-  // Zero initial hydrodynamic pressure as in the well-balanced example.
-  momenta::setIncompressiblePressure(sLatticeNS, bulk, zero);
-  momenta::setVelocity(sLatticeNS, bulk, rest);
-  sLatticeNS.iniEquilibrium(bulk, zero, rest);
   momenta::setOrderParameter(sLatticeCH, bulk, phi);
   momenta::setVelocity(sLatticeCH, bulk, rest);
   sLatticeCH.iniEquilibrium(bulk, phi, rest);
+
+  if (params.get<parameters::INITIALIZE_CAPILLARY_PRESSURE>()) {
+    // The well-balanced force is -phi grad(mu). Transform the Laplace
+    // profile for mu grad(phi) by subtracting phi mu in pressure units.
+    updateChemicalPotential(myCase);
+    SuperLatticeExternalScalarField3D<T, CHDESCRIPTOR, CHEM_POTENTIAL> chemicalPotential(sLatticeCH);
+    AnalyticalFfromSuperF3D<T, T>                                      mu(chemicalPotential, false, false);
+    LaplacePressure3D<T>    laplace({centre, centre, centre}, radius, width, params.get<parameters::SURFACE_TENSION>());
+    AnalyticalConst3D<T, T> pressureScale(converter.getConversionFactorPressure());
+    AnalyticalIdentity3D<T, T> pressure(laplace - pressureScale * (phi * mu));
+    AnalyticalIdentity3D<T, T> latticePressure(pressure / pressureScale);
+    momenta::setIncompressiblePressure(sLatticeNS, bulk, pressure);
+    momenta::setVelocity(sLatticeNS, bulk, rest);
+    sLatticeNS.iniEquilibrium(bulk, latticePressure, rest);
+  }
+  else {
+    momenta::setIncompressiblePressure(sLatticeNS, bulk, zero);
+    momenta::setVelocity(sLatticeNS, bulk, rest);
+    sLatticeNS.iniEquilibrium(bulk, zero, rest);
+  }
   sLatticeNS.initialize();
   sLatticeCH.initialize();
 }
 
 void applyCoupling(MyCase& myCase)
 {
-  auto& sLatticeCH = myCase.getLattice(Component1 {});
-  sLatticeCH.executePostProcessors(stage::PreCoupling());
-  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
-  sLatticeCH.executePostProcessors(stage::ChemPotCalc());
-  sLatticeCH.getCommunicator(stage::PreCoupling()).communicate();
+  updateChemicalPotential(myCase);
   myCase.getOperator("Coupling").apply();
 }
 
@@ -218,6 +269,16 @@ bool getResults(MyCase& myCase, std::size_t iT)
   SuperLatticeExternalScalarField3D<T, NSDESCRIPTOR, RHO> rho(sLatticeNS);
   SuperMin3D<T>                                           minRho(rho, geometry, 1);
 
+  // Sample a fixed central region as well as the lightest cell. The core
+  // extends to one quarter of the nominal radius on the study grids.
+  auto&                              params   = myCase.getParameters();
+  const T                            diameter = params.get<parameters::PHYS_CHAR_LENGTH>();
+  const T                            dx       = converter.getPhysDeltaX();
+  const T                            centre   = (params.get<parameters::DOMAIN_L>() * diameter - dx) / 2.;
+  IndicatorSphere3D<T>               core({centre, centre, centre}, util::max(diameter / 8., dx));
+  SuperIndicatorFfromIndicatorF3D<T> coreCells(core, geometry);
+  SuperAverage3D<T>                  meanCoreRho(rho, coreCells);
+
   SuperLatticePhysVelocity3D velocity(sLatticeNS, converter);
   SuperEuklidNorm3D<T>       speed(velocity);
   SuperMax3D<T>              maxSpeed(speed, geometry, 1);
@@ -227,20 +288,22 @@ bool getResults(MyCase& myCase, std::size_t iT)
   SuperMax3D<T>                                               maxLiquidSpeed(speed, liquid);
 
   int input[4] {};
-  T   sum[2] {}, totalSpeed[2] {};
+  T   sum[2] {}, totalSpeed[2] {}, coreRho[2] {};
   T   low {}, high {}, lowestRho {}, peak {}, liquidPeak {};
   sumSpeed(totalSpeed, input);
   sumPhi(sum, input);
   minPhi(&low, input);
   maxPhi(&high, input);
   minRho(&lowestRho, input);
+  meanCoreRho(coreRho, input);
   maxSpeed(&peak, input);
   maxLiquidSpeed(&liquidPeak, input);
 
   // The second component of SuperSum3D is the number of included cells.
   const T gas = sum[1] - sum[0];
   clout << std::setprecision(12) << iT << " " << converter.getPhysTime(iT) << " " << sum[1] << " " << gas << " " << low
-        << " " << high << " " << converter.getPhysDensity(lowestRho) << " " << peak << " " << liquidPeak << std::endl;
+        << " " << high << " " << converter.getPhysDensity(lowestRho) << " " << peak << " " << liquidPeak << " "
+        << converter.getPhysDensity(coreRho[0]) << " " << coreRho[1] << std::endl;
   return std::isfinite(gas) && std::isfinite(totalSpeed[0]) && std::isfinite(lowestRho) && lowestRho > 0. &&
          std::isfinite(liquidPeak) && converter.getLatticeVelocity(peak) < 0.1;
 }
@@ -261,7 +324,7 @@ bool simulate(MyCase& myCase)
   timer.start();
 
   clout << "step time_s cells gas_cells min_phi max_phi min_density_kg_m3 max_speed_m_s max_liquid_speed_m_s"
-        << std::endl;
+        << " mean_core_density_kg_m3 core_cells" << std::endl;
   applyCoupling(myCase);
   if (!getResults(myCase, 0)) {
     return false;
@@ -294,6 +357,9 @@ int main(int argc, char* argv[])
     using namespace olb::parameters;
     myCaseParameters.set<RESOLUTION>(24);
     myCaseParameters.set<USE_INTERFACE_TRT>(true);
+    myCaseParameters.set<USE_RLB>(false);
+    myCaseParameters.set<MATCH_INITIAL_VOLUME>(false);
+    myCaseParameters.set<INITIALIZE_CAPILLARY_PRESSURE>(false);
     myCaseParameters.set<collision::ITRT::TAU_MINUS>(1.);
     myCaseParameters.set<OVERLAP>(2);
     myCaseParameters.set<DOMAIN_L>(3.); // periodic box side in bubble diameters
@@ -311,6 +377,9 @@ int main(int argc, char* argv[])
     myCaseParameters.set<LATTICE_STAT_ITER_T>(24);
   }
   myCaseParameters.fromCLI(argc, argv);
+  if (myCaseParameters.get<parameters::USE_RLB>() && myCaseParameters.get<parameters::USE_INTERFACE_TRT>()) {
+    throw std::invalid_argument("Select either regularized or interface TRT dynamics");
+  }
   if (myCaseParameters.get<parameters::RESOLUTION>() < 1 || myCaseParameters.get<parameters::OVERLAP>() < 1 ||
       myCaseParameters.get<parameters::LATTICE_STAT_ITER_T>() < 1 ||
       myCaseParameters.get<parameters::PHYS_CHAR_LENGTH>() <= 0. ||
