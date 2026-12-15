@@ -1,6 +1,8 @@
 # Can OpenLB keep an air bubble still in water?
 
-**[Conservative Allen–Cahn](ALLEN_CAHN.md) kept the air density near its target through 15 ms.** The coupled bubble ended 0.18% larger by its enclosed volume. Water speed still reached 1.21 mm/s in the last millisecond.
+**[Conservative Allen–Cahn kept the air density and integrated gas volume stable for 50 ms](ALLEN_CAHN_50MS.md).** Refinement from 48 to 72 cells across the bubble reduced peak artificial water speed over the final 5 ms from 0.414 to 0.186 mm/s. The pressure jump on the finer grid averaged 1.06% below the Laplace reference during this interval. Residual currents remained.
+
+The [initial 15 ms study](ALLEN_CAHN.md) compares the two phase models with and without flow. It also checks the effect of surface tension and the startup transient.
 
 With gravity off, a spherical bubble at equilibrium should leave the water still. The initial diffuse interface can take time to relax. To trust a rising-bubble calculation we need the artificial motion to decay, the gas volume to settle and the result to hold on finer grids.
 

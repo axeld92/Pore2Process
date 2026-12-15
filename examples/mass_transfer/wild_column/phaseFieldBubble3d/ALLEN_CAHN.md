@@ -44,7 +44,7 @@ Mean kinetic energy fell by 85% between the first and last millisecond, from 19.
 
 Water speed refers to cells with φ > 0.99. Kinetic energy includes both phases. The pressure jump averaged **165.01 Pa** over the 15 windows, with readings between 147.57 and 178.97 Pa. The pressure was initialized to the Laplace value, so agreement at step zero only verifies initialization. The reference 2σ/R is 170.16 Pa for the starting half-height radius of 0.82334 mm. Using the nominal volume-equivalent diameter instead gives 167.97 Pa.
 
-The next useful check is a 50 ms coupled run at the same resolution. Track the speed and pressure over successive time windows and save more interface snapshots to check the volume. A 72-cell run with nine cells across the interface would then test spatial sensitivity at the same physical interface width. The present result applies to this periodic sphere and leaves the earlier electrochemical wetting choice unchanged.
+The [50 ms follow-up](ALLEN_CAHN_50MS.md) repeated the coupled run and refined it to 72 cells across the bubble. The finer grid reduced the remaining artificial currents and pressure error at the same physical interface width. The present result applies to this periodic sphere and leaves the earlier electrochemical wetting choice unchanged.
 
 ## Controls and limits
 
