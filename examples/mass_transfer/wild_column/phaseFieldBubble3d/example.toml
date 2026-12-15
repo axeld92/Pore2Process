@@ -1,6 +1,6 @@
 schema_version = 1
 id = "mass_transfer/wild_column/phaseFieldBubble3d"
-title = "Stationary air bubble in water using OpenLB phase-field dynamics"
+title = "Stationary and rising air bubbles in water using OpenLB phase-field dynamics"
 area = "mass_transfer"
 status = "in_progress"
 readme = "README.md"
@@ -9,6 +9,7 @@ prerequisites = []
 run_module = ""
 check_module = ""
 reference_files = [
+    "reference/rise_initial.csv.gz", "reference/rise_initial.json",
     "reference/rest.json", "reference/refinement.json", "reference/refinement.csv.gz", "reference/refinement.png",
     "reference/flat_interface.json", "reference/flat_interface.csv.gz", "reference/ju_flat.csv.gz", "reference/flat_interface.png",
     "reference/dtu_benchmark.json", "reference/dtu_benchmark.csv.gz",
@@ -21,6 +22,7 @@ reference_files = [
     "reference/phase_refinement.json", "reference/phase_refinement.csv.gz", "reference/phase_refinement.png",
 ]
 protocol_files = [
+    "RISE.md", "dtu/rise.lsf", "dtu/rise_surface.py",
     "openlb/phaseFieldBubble3d.cpp", "openlb/config.mk", "openlb/Makefile",
     "juFlat2d/juFlat2d.cpp", "juFlat2d/config.mk", "juFlat2d/Makefile", "FLAT_INTERFACE.md",
     "dtu/benchmark.lsf", "dtu/config.mk", "DTU_BENCHMARK.md",
@@ -54,4 +56,4 @@ allen_cahn_48_and_72_laplace_pressure_50ms = "conditional"
 drag = "not_assessed"
 gas_holdup = "not_assessed"
 oxygen_transport = "not_assessed"
-scope = "Gravity-free periodic 3D bubble and flat air–water interface. Includes a 2D check of the stationary slab from Ju et al. Tracks spurious motion, chemical potential, density and gas volume."
+scope = "Periodic gravity-driven bubble alongside a gravity-free periodic 3D bubble and flat air–water interface. Includes a 2D check of the stationary slab from Ju et al. Tracks spurious motion, chemical potential, density and gas volume."

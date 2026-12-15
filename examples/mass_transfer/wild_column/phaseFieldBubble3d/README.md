@@ -1,4 +1,8 @@
-# Can OpenLB keep an air bubble still in water?
+# Air bubbles in water with OpenLB
+
+**[Gravity-on study](RISE.md)** compares the rising bubble at 48 and 72 cells per diameter. The 48-cell bubble was still accelerating at 50 ms.
+
+## Can OpenLB keep an air bubble still in water?
 
 **[Conservative Allen–Cahn kept the air density and integrated gas volume stable for 50 ms](ALLEN_CAHN_50MS.md).** Refinement from 48 to 72 cells across the bubble reduced peak artificial water speed over the final 5 ms from 0.414 to 0.186 mm/s. The pressure jump on the finer grid averaged 1.06% below the Laplace reference during this interval. Residual currents remained.
 

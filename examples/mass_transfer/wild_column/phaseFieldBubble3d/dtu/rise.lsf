@@ -1,0 +1,103 @@
+#!/bin/bash
+#BSUB -J olb-rise48
+#BSUB -q hpc
+#BSUB -n 32
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=1GB]"
+#BSUB -W 02:00
+#BSUB -o dtu-%J.out
+#BSUB -e dtu-%J.err
+
+# Submit from the case directory containing dtu/, openlb/ and the release archive.
+set -eo pipefail
+umask 077
+export LC_ALL=C
+if ! type module >/dev/null 2>&1; then
+  source /etc/profile.d/modules.sh
+fi
+module load mpi/5.0.8-gcc-15.2.0-binutils-2.45
+mode=MPI
+compiler=mpic++
+case "$LSB_JOBNAME" in
+  olb-rise48) n=48; width=6; interval=12; vtk=576 ;;
+  olb-rise72) n=72; width=9; interval=27; vtk=1296 ;;
+  *) echo "Choose olb-rise48 or olb-rise72 with bsub -J" >&2; exit 1 ;;
+esac
+set -u
+
+cd "${LS_SUBCWD:?Submit using bsub}"
+root=$PWD
+out="$root/runs/${LSB_JOBID:?}"
+mkdir -p "$root/runs"
+mkdir "$out"
+exec > "$out/progress.log" 2>&1
+date -u
+hostname
+lscpu | grep -E 'Architecture:|Model name:|Socket\(s\):|Core\(s\) per socket:|Thread\(s\) per core:'
+g++ --version | head -1
+echo "OpenLB mode $mode with $LSB_DJOB_NUMPROC slots"
+if [[ "$mode" == MPI ]]; then
+  mpirun --version
+fi
+echo 'e4d2421b50643482036917c4416145f7d6b495492f3afac64e048212361c8b3e  olb-1.9r0.tgz' | sha256sum -c -
+sha256sum openlb/phaseFieldBubble3d.cpp openlb/Makefile dtu/config.mk dtu/rise.lsf
+
+# Build from a fresh copy. Keep the release archive untouched and compile
+# on the execution host so that -march=native matches the allocated CPU.
+build=$(mktemp -d "${TMPDIR:-$out}/bubble.XXXXXXXX")
+olb="$build/olb"
+app="$build/app"
+mkdir -p "$olb/examples" "$app"
+tar -xzf olb-1.9r0.tgz --strip-components=1 -C "$olb" \
+  olb-1.9r0/Makefile olb-1.9r0/rules.mk olb-1.9r0/default.single.mk \
+  olb-1.9r0/src olb-1.9r0/external
+cp dtu/config.mk "$olb/"
+cp dtu/config.mk openlb/Makefile openlb/phaseFieldBubble3d.cpp "$app/"
+echo "Building OpenLB and phaseFieldBubble3d"
+{
+  make -C "$olb/external" lib
+  make -C "$olb/external" -j4 zlib tinyxml2
+  flags=(GIT_VERSION=1.9r0 PARALLEL_MODE="$mode" CXX="$compiler")
+  make -C "$olb" -j4 "${flags[@]}" core
+  make -C "$app" -j2 "${flags[@]}" OLB_ROOT="$olb" onlysample
+} > "$out/build.log" 2>&1
+cp "$app/phaseFieldBubble3d" "$out/"
+date -u
+
+# Use a new process and output directory for each window.
+timing=()
+if [[ -x /usr/bin/time ]]; then
+  timing=(/usr/bin/time -v)
+fi
+export OMP_DYNAMIC=FALSE
+export OMP_NUM_THREADS=1
+
+runBubble()
+{
+  local run=$1 duration=$2 gravity=$3 write=$4 rc=0
+  local args=(
+    --RESOLUTION "$n" --LATTICE_RELAXATION_TIME 0.506
+    --RELAXATION_TIME_PF 0.59 --LATTICE_STAT_ITER_T "$interval"
+    --INTERFACE_WIDTH "$width" --MAX_PHYS_T "$duration"
+    --MATCH_INITIAL_VOLUME 1 --INITIALIZE_CAPILLARY_PRESSURE 1
+    --PHASE_ONLY 0 --USE_ALLEN_CAHN 1 --USE_LIANG_SINGLE 0
+    --descriptors::ADDEND 0 --GRAVITY "[0 0 $gravity]" --PHYS_START_T 0.005
+    --VTK_ENABLED "$write" --LATTICE_VTK_ITER_T "$vtk"
+  )
+  mkdir "$out/$run"
+  cd "$out/$run"
+  printf '%s\n' "${args[@]}" > args.txt
+  date -u
+  echo "Starting $run with $LSB_DJOB_NUMPROC ranks"
+  "${timing[@]}" mpirun -np "$LSB_DJOB_NUMPROC" "$out/phaseFieldBubble3d" "${args[@]}" \
+    > run.log 2> time.log || rc=$?
+  echo "$rc" > exit.txt
+  tail -5 run.log
+  date -u
+  return "$rc"
+}
+
+if ((n == 48)); then
+  runBubble rest 0.000125 0 0
+fi
+runBubble "n$n" 0.05 -9.81 1

@@ -23,9 +23,9 @@
  */
 
 /* phaseFieldBubble3d.cpp
- * Gravity-free air bubble or planar water slab in a periodic box. Adapted from the OpenLB
+ * Stationary or buoyancy-driven air bubble, or planar water slab, in a periodic box. Adapted from the OpenLB
  * contactAngle3d, flatInterfaceEOC2d and bubbleChannel2d examples.
- * The exact continuum velocity is zero. No terminal speed is supplied.
+ * No terminal speed or drag law is supplied.
  */
 
 #include <olb.h>
@@ -67,6 +67,34 @@ struct PHASE_RELAXATION_STEPS : public descriptors::TYPED_FIELD_BASE<std::size_t
 struct RELAXATION_TIME_PF : public descriptors::FIELD_BASE<1> {};
 
 } // namespace olb::parameters
+
+namespace olb {
+
+// The periodic pressure gradient supports the mean weight. LiangPostProcessor
+// reads EXTERNAL_FORCE as an acceleration and adds the capillary force itself.
+struct PeriodicBuoyancy {
+  static constexpr OperatorScope scope = OperatorScope::PerCellWithParameters;
+  struct MEAN_RHO : public descriptors::FIELD_BASE<1> {};
+  using parameters = meta::list<LinearTauViscosity::RHOS, MEAN_RHO, olb::parameters::GRAVITY>;
+
+  int getPriority() const { return 0; }
+
+  template <typename CELL, typename PARAMETERS>
+  void apply(CELL& cells, PARAMETERS& parameters) any_platform
+  {
+    using V = typename CELL::template value_t<names::NavierStokes>::value_t;
+
+    auto&      cellNS  = cells.template get<names::NavierStokes>();
+    auto&      cellPF  = cells.template get<names::Component1>();
+    const V    phi     = cellPF.template getFieldComponent<descriptors::STATISTIC>(0);
+    const V    rho     = LinearTauViscosity().computeRho(phi, parameters);
+    const V    meanRho = parameters.template get<MEAN_RHO>();
+    const auto gravity = parameters.template get<olb::parameters::GRAVITY>();
+    cellNS.template setField<descriptors::EXTERNAL_FORCE>(gravity * ((rho - meanRho) / rho));
+  }
+};
+
+} // namespace olb
 
 Mesh<MyCase::value_t, MyCase::d> createMesh(MyCase::ParametersD& params)
 {
@@ -296,9 +324,8 @@ void setInitialValues(MyCase& myCase)
   }
 }
 
-void updatePhaseAndCoupling(MyCase& myCase)
+void applyPhaseCoupling(MyCase& myCase)
 {
-  updatePhaseField(myCase);
   // Allen-Cahn needs the normal-dependent flux even at zero velocity.
   auto& params = myCase.getParameters();
   if (params.get<parameters::USE_LIANG_SINGLE>()) {
@@ -307,6 +334,64 @@ void updatePhaseAndCoupling(MyCase& myCase)
   else if (params.get<parameters::USE_ALLEN_CAHN>() || !params.get<parameters::PHASE_ONLY>()) {
     myCase.getOperator("Coupling").apply();
   }
+}
+
+// The two phase-weighted means remain defined when the interface crosses
+// the periodic boundary. A fixed central probe would sample the wake.
+bool getRiseResults(MyCase& myCase, std::size_t iT, MyCase::value_t gravity)
+{
+  using T            = MyCase::value_t;
+  using NSDESCRIPTOR = MyCase::descriptor_t_of<NavierStokes>;
+  using PFDESCRIPTOR = MyCase::descriptor_t_of<Component1>;
+
+  auto&       sLatticeNS = myCase.getLattice(NavierStokes {});
+  auto&       sLatticePF = myCase.getLattice(Component1 {});
+  auto&       geometry   = myCase.getGeometry();
+  const auto& converter  = sLatticeNS.getUnitConverter();
+
+  SuperLatticeDensity3D                                       phi(sLatticePF);
+  SuperLatticePhysVelocity3D                                  velocity(sLatticeNS, converter);
+  SuperLatticeExternalScalarField3D<T, NSDESCRIPTOR, RHO>     rho(sLatticeNS);
+  SuperLatticeField3D<T, NSDESCRIPTOR, EXTERNAL_FORCE>        external(sLatticeNS);
+  SuperIdentity3D<T, T>                                       waterFlux(phi * velocity);
+  SuperIdentity3D<T, T>                                       bodyForce(rho * external);
+  SuperEuklidNorm3D<T>                                        speed(velocity);
+  SuperSum3D<T>                                               sumPhi(phi, geometry, 1);
+  SuperSum3D<T>                                               sumWater(waterFlux, geometry, 1);
+  SuperSum3D<T>                                               sumFlow(velocity, geometry, 1);
+  SuperSum3D<T>                                               sumForce(bodyForce, geometry, 1);
+  SuperMin3D<T>                                               minRho(rho, geometry, 1);
+  SuperMin3D<T>                                               minPhi(phi, geometry, 1);
+  SuperMax3D<T>                                               maxPhi(phi, geometry, 1);
+  SuperMax3D<T>                                               maxSpeed(speed, geometry, 1);
+  SuperIndicatorFieldThreshold3D<T, PFDESCRIPTOR, PHIWETTING> gasRegion(geometry, sLatticePF, {1}, 0.5, "lower");
+  SuperAverage3D<T>                                           gasVelocity(velocity, gasRegion);
+
+  int input[4] {};
+  T   liquid[2] {}, water[4] {}, flow[4] {}, force[4] {}, inside[4] {};
+  T   low {}, high {}, density {}, peak {};
+  sumPhi(liquid, input);
+  sumWater(water, input);
+  sumFlow(flow, input);
+  sumForce(force, input);
+  minRho(&density, input);
+  minPhi(&low, input);
+  maxPhi(&high, input);
+  maxSpeed(&peak, input);
+  gasVelocity(inside, input);
+
+  const T        gas      = liquid[1] - liquid[0];
+  const T        uzGas    = (flow[2] - water[2]) / gas;
+  const T        uzLiquid = water[2] / liquid[0];
+  OstreamManager clout(std::cout, "rise");
+  clout << std::setprecision(12) << iT << " " << converter.getPhysTime(iT) << " " << gravity << " " << liquid[1] << " "
+        << gas << " " << inside[3] << " " << low << " " << high << " " << converter.getPhysDensity(density) << " "
+        << peak << " " << uzGas << " " << uzLiquid << " " << uzGas - uzLiquid << " " << inside[2] << " "
+        << converter.getPhysForce(force[2]) << std::endl;
+
+  return gas > 0. && inside[3] > 0. && density > 0. && std::isfinite(density) && std::isfinite(inside[2]) &&
+         std::isfinite(uzGas) && std::isfinite(uzLiquid) && std::isfinite(force[2]) && std::isfinite(peak) &&
+         converter.getLatticeVelocity(peak) < 0.1;
 }
 
 bool getResults(MyCase& myCase, std::size_t iT)
@@ -482,10 +567,49 @@ bool simulate(MyCase& myCase)
   util::Timer<T> timer(iTmax, myCase.getGeometry().getStatistics().getNvoxel());
   timer.start();
 
-  clout << "step time_s cells gas_cells min_phi max_phi min_density_kg_m3 max_speed_m_s max_liquid_speed_m_s"
-        << " mean_core_density_kg_m3 core_cells min_mu_Pa max_mu_Pa kinetic_energy_J" << std::endl;
-  updatePhaseAndCoupling(myCase);
-  if (!getResults(myCase, 0)) {
+  const T           g        = params.get<parameters::GRAVITY>()[2];
+  const bool        rise     = g != 0.;
+  const std::size_t start    = converter.getLatticeTime(params.get<parameters::PHYS_START_T>());
+  auto&             buoyancy = myCase.setCouplingOperator("Buoyancy", PeriodicBuoyancy {}, NavierStokes {}, sLatticeNS,
+                                                          Component1 {}, sLatticePF);
+  if (rise) {
+    // The phase integral is conserved in a periodic domain. Compute the
+    // pressure gradient once from the actual initialized density field.
+    SuperLatticeExternalScalarField3D<T, MyCase::descriptor_t, RHO> rho(sLatticeNS);
+    SuperAverage3D<T>                                               average(rho, myCase.getGeometry(), 1);
+    int                                                             input[4] {};
+    T                                                               mean[2] {};
+    average(mean, input);
+    buoyancy.setParameter<MixtureRules::RHOS>(
+        {params.get<parameters::RHO_VAPOR>() / params.get<parameters::RHO_LIQUID>(), 1.});
+    buoyancy.setParameter<PeriodicBuoyancy::MEAN_RHO>(mean[0]);
+    clout << std::setprecision(12) << "Mean density (kg/m3) = " << converter.getPhysDensity(mean[0]) << std::endl;
+    clout << "step time_s gravity_z_m_s2 cells gas_cells gas_voxels min_phi max_phi min_density_kg_m3 max_speed_m_s"
+          << " gas_z_m_s water_z_m_s slip_z_m_s inside_z_m_s net_body_force_N" << std::endl;
+  }
+  else {
+    clout << "step time_s cells gas_cells min_phi max_phi min_density_kg_m3 max_speed_m_s max_liquid_speed_m_s"
+          << " mean_core_density_kg_m3 core_cells min_mu_Pa max_mu_Pa kinetic_energy_J" << std::endl;
+  }
+
+  auto update = [&](std::size_t iT) {
+    updatePhaseField(myCase);
+    T acceleration = g;
+    if (rise) {
+      if (iT < start) {
+        PolynomialStartScale<T, std::size_t>(start, g)(&acceleration, &iT);
+      }
+      if (iT <= start) {
+        buoyancy.setParameter<parameters::GRAVITY>(
+            {0., 0., converter.getLatticeVelocity(acceleration * converter.getPhysDeltaT())});
+      }
+      buoyancy.apply();
+    }
+    applyPhaseCoupling(myCase);
+    return acceleration;
+  };
+  const T initialGravity = update(0);
+  if (!(rise ? getRiseResults(myCase, 0, initialGravity) : getResults(myCase, 0))) {
     return false;
   }
 
@@ -494,12 +618,12 @@ bool simulate(MyCase& myCase)
       sLatticeNS.collideAndStream();
     }
     sLatticePF.collideAndStream();
-    updatePhaseAndCoupling(myCase);
+    const T acceleration = update(iT);
 
     const bool finite = std::isfinite(phaseOnly ? sLatticePF.getStatistics().getAverageEnergy()
                                                 : sLatticeNS.getStatistics().getAverageEnergy());
     if (iT % statIter == 0 || iT == iTmax || (flat && (iT & (iT - 1)) == 0) || !finite) {
-      if (!getResults(myCase, iT) || !finite) {
+      if (!(rise ? getRiseResults(myCase, iT, acceleration) : getResults(myCase, iT)) || !finite) {
         clout << "Density, finiteness or lattice speed check failed at step " << iT << std::endl;
         return false;
       }
@@ -525,6 +649,8 @@ int main(int argc, char* argv[])
   {
     using namespace olb::parameters;
     myCaseParameters.set<RESOLUTION>(24);
+    myCaseParameters.set<GRAVITY>({0., 0., 0.});
+    myCaseParameters.set<PHYS_START_T>(0.);
     myCaseParameters.set<USE_INTERFACE_TRT>(true);
     myCaseParameters.set<USE_RLB>(false);
     myCaseParameters.set<MATCH_INITIAL_VOLUME>(false);
@@ -555,6 +681,14 @@ int main(int argc, char* argv[])
     myCaseParameters.set<LATTICE_STAT_ITER_T>(24);
   }
   myCaseParameters.fromCLI(argc, argv);
+  const auto gravity = myCaseParameters.get<parameters::GRAVITY>();
+  if (gravity[0] != 0. || gravity[1] != 0. || !std::isfinite(gravity[2]) ||
+      myCaseParameters.get<parameters::PHYS_START_T>() < 0. ||
+      (gravity[2] != 0. &&
+       (!myCaseParameters.get<parameters::USE_ALLEN_CAHN>() || myCaseParameters.get<parameters::PHASE_ONLY>() ||
+        myCaseParameters.get<parameters::FLAT_INTERFACE>()))) {
+    throw std::invalid_argument("Vertical gravity requires a coupled Allen-Cahn sphere and a nonnegative start time");
+  }
   if (myCaseParameters.get<parameters::USE_LIANG_SINGLE>() &&
       (!myCaseParameters.get<parameters::USE_ALLEN_CAHN>() || !myCaseParameters.get<parameters::PHASE_ONLY>())) {
     throw std::invalid_argument("LiangSingle requires a motionless Allen-Cahn case");
