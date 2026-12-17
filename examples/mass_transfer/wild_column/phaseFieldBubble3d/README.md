@@ -1,6 +1,6 @@
 # Air bubbles in water with OpenLB
 
-**[Gravity-on study](RISE.md)** compares the rising bubble at 48 and 72 cells per diameter. The 48-cell bubble was still accelerating at 50 ms.
+The **[gravity-on study](RISE.md)** reached 100 ms on both grids without a prescribed drag law. The bubble rose at 158–159 mm/s over the last 10 ms and was still accelerating. The [water velocity fields](reference/rise_water.png) show upward flow ahead of the bubble in the periodic box. A terminal drag coefficient remains undetermined.
 
 ## Can OpenLB keep an air bubble still in water?
 
